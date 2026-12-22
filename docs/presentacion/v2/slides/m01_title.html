@@ -1,0 +1,23 @@
+<!-- CHARLA 1 · guion/01_principal.md §1. Fuentes: tres ejes de CC y 200 Hz: informe/report_v2/sections/00_introduction.tex l.8–9,
+     firmware/include/config.h l.64 (CONTROL_HZ = 200). 162,47 EUR, ventana 150–180: informe/report_v2/generated/values.tex l.1,
+     sections/01_design.tex l.58–59 (hoja con precio; faltan finales, fuente, correa, filamento y MB102: anexo A1).
+     Pose de reposo 180°, 125 mm, 0°: sections/03 l.50–51. Foto: informe/report_v2/fig/photo_robot.jpg (recortada, sin GPS). -->
+<section class="st" data-title="SCARA R-P-R · overview" data-view="Iso · rest pose">
+  <div class="eyebrow rv"><b>01</b> · SCARA R-P-R · pick and stack</div>
+  <h2 class="h rv">Three closed-loop DC axes, designed from scratch</h2>
+  <ul class="list tight">
+    <li class="rv"><b>SCARA R-P-R:</b> rotating base, lead-screw column, elbow, servo gripper</li>
+    <li class="rv"><b>Three identical DC gearmotors</b> in closed loop; the assignment asks for two</li>
+    <li class="rv"><b>Own PID with feedforward</b> at 200 Hz on an ESP32</li>
+    <li class="rv"><b>Priced parts: 162.47 EUR,</b> inside the 150–180 EUR window</li>
+  </ul>
+  <div class="thumbrow rv">
+    <img class="thumb" src="assets/charla/photo_robot.jpg" alt="Photo of the built robot">
+    <p class="src">3D model: CAD (final assembly).<br>Photo: the built robot.<br>Budget: the team's priced sheet, docs/BOM/BOM.xlsx.</p>
+  </div>
+  <div class="mores rv">
+    <a class="more" data-go="a1">Bill of materials · @A</a>
+    <a class="more" data-go="a15">Timeline · @A</a>
+  </div>
+  <aside class="notes">Este es nuestro robot: un SCARA con base giratoria, columna vertical con husillo, codo y pinza. El enunciado pedía dos ejes de corriente continua en lazo cerrado; aquí hay tres, con el mismo motor. Lo diseñamos desde cero y el control es nuestro: un PID con feedforward en un ESP32. Las piezas compradas suman ciento sesenta y dos euros, dentro del presupuesto.</aside>
+</section>

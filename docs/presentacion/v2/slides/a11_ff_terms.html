@@ -1,0 +1,26 @@
+<!-- A11a · Feedforward, term by term (tabla). Guion: guion/03_anexos.md, A11.
+     Los estilos compartidos de A11–A20 (.tbl.t2, .foot.end, .x2-…) están en motor/motor.css desde el 14/12. -->
+<section style="--zf:1.3" class="st full zf x2" data-family="Control" data-annex="Feedforward, term by term" data-title="Feedforward, term by term">
+  <div class="eyebrow rv"><b>A11</b> · Control · feedforward</div>
+  <h2 class="h rv">Feedforward, term by term: not a PID problem</h2>
+  <!-- ecuación: informe/report_v2/sections/04_pid.tex -->
+  <p class="x2-eq rv">u = Kp·e + Ki·∫e dt − Kd·ẏ <b style="color:var(--orange-ink)">+ kv·ṙ + kf·sign(ṙ) + ka·r̈</b></p>
+  <!-- fig/figure_data.json: j3_ff (8.87/2.06, 3.06/1.58, 1.81/0.93, 0.52/0.18; kv 0.0123, 0.0163, 0.0158; ka 0.0012) · j1_ff (2.909, 0.673)
+       04_pid.tex: J1 kv 0.019 -> 0.022 y ka (0.0015 en la Tabla tab:gains). La etapa 3 es «término de rozamiento» según 05_curves.tex;
+       el resumen de la placa de ese registro solo muestra minduty 0.06 -> 0 (el valor de kf no consta). -->
+  <table class="tbl t2">
+    <tr class="rv"><th>Stage</th><th>What changed</th><th class="n">Max error</th><th class="n">RMS error</th></tr>
+    <tr class="rv"><td><b>J3 · 1</b></td><td>PID from the simulation, first kv (0.0123)</td><td class="n">8.9°</td><td class="n">2.1°</td></tr>
+    <tr class="rv"><td><b>J3 · 2</b></td><td>PID retuned by hand and better kv (0.0163); peak speed 46 °/s</td><td class="n">3.1°</td><td class="n">1.6°</td></tr>
+    <tr class="rv"><td><b>J3 · 3</b></td><td>+ friction term kf</td><td class="n">1.8°</td><td class="n">0.9°</td></tr>
+    <tr class="rv best"><td><b>J3 · 4</b></td><td>+ acceleration term ka (0.0012), kv trimmed (0.0158)</td><td class="n">0.5°</td><td class="n">0.2°</td></tr>
+    <tr class="rv"><td><b>J1 · first</b></td><td>kv from the line fit (0.019); simulation PID gains</td><td class="n">2.9°</td><td class="n">—</td></tr>
+    <tr class="rv best"><td><b>J1 · final</b></td><td>kv 0.022 + ka 0.0015; simulation PID gains</td><td class="n">0.67°</td><td class="n">—</td></tr>
+  </table>
+  <p class="x2-note rv">J3: same command in the four stages, a sine-like reference of ±37° (peak speed 46 °/s; 51 °/s in stage 1, where the PID also differs). J3 gains as typed that day, per provisional degree: ×1.22 gives the stored ones. J1: 152 ↔ 199° ramps at 40 °/s. A dash is a value not computed.</p>
+  <div class="foot end rv">
+    <b>With the PID fixed (stages 2 to 4), the error fell from 3.1° to 0.5° as the feedforward was completed: speed, friction, acceleration.</b>
+    <span class="src">Source: logs j3_ajuste/01_base, 03_kv, 04_ff, 05_fino; j1_lazo_cerrado.log, j1_lazo_cerrado_kv0.022.log · MEASURED</span>
+  </div>
+  <aside class="notes">Empezamos por el PID y escalones, y al pedirle al codo que siguiera una referencia en movimiento el error era de varios grados con cualquier PID. Solo desapareció al completar la anticipación término a término: velocidad, rozamiento y aceleración. Ojo con la primera fila: entre la etapa 1 y la 2 cambian a la vez el PID, kv y la velocidad de pico (51,3 frente a 46,4 °/s), así que esa mejora no es solo de la anticipación; de la etapa 2 a la 4 el PID y la referencia son los mismos. Por eso Z y J1 se ajustaron al revés, primero la anticipación. Las filas de J1 son con las ganancias PID de simulación. Si preguntan por la etapa 3: el informe la describe como el término de rozamiento; el valor exacto de kf de ese ensayo no quedó registrado.</aside>
+</section>

@@ -1,0 +1,7 @@
+// Habilita, hace el homing seguro (J1, J3, postura segura, Z) y aparca.
+// Necesita el punto "park" (EJEMPLO en points.csv: enseñarlo en el robot real).
+en
+home all
+speed 30
+grip open
+p go park

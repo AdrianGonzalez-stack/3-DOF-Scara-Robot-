@@ -1,0 +1,2318 @@
+{
+  "step": "cad\\Ensamblaje_Final\\SCARA_ensamblaje_final.stp",
+  "fecha": "2026-11-09 03:31",
+  "rows": [
+    {
+      "key": "length_unit",
+      "magnitud": "Unidad de longitud del STEP",
+      "valor": 1.0,
+      "unidad": "mm/unidad",
+      "origen": "SCARA_ensamblaje_final.stp",
+      "metodo": "SI_UNIT(.MILLI.,.METRE.) en la cabecera de unidades",
+      "confianza": "alta",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "j1_axis_x",
+      "magnitud": "Eje J1, x",
+      "valor": 5.440293064388088e-15,
+      "unidad": "mm",
+      "origen": "PlatoSuperior_Base_0 (corona)",
+      "metodo": "mediana de centros de caras cilíndricas verticales r>10 mm",
+      "confianza": "alta",
+      "conocido": 0.0,
+      "nota": "",
+      "discrepancia": 5.440293064388088e-15,
+      "coincide": true
+    },
+    {
+      "key": "j1_axis_y",
+      "magnitud": "Eje J1, y",
+      "valor": -4.880274329699624e-15,
+      "unidad": "mm",
+      "origen": "PlatoSuperior_Base_0 (corona)",
+      "metodo": "ídem",
+      "confianza": "alta",
+      "conocido": 0.0,
+      "nota": "",
+      "discrepancia": -4.880274329699624e-15,
+      "coincide": true
+    },
+    {
+      "key": "j3_axis_x",
+      "magnitud": "Eje J3, x",
+      "valor": -192.0599407766,
+      "unidad": "mm",
+      "origen": "Barra_150mm (eje de J3)",
+      "metodo": "centro de las caras cilíndricas del eje",
+      "confianza": "alta",
+      "conocido": -192.06,
+      "nota": "",
+      "discrepancia": 5.9223400000973925e-05,
+      "coincide": true
+    },
+    {
+      "key": "j3_axis_y",
+      "magnitud": "Eje J3, y",
+      "valor": 55.79407808169795,
+      "unidad": "mm",
+      "origen": "Barra_150mm (eje de J3)",
+      "metodo": "ídem",
+      "confianza": "alta",
+      "conocido": 55.79,
+      "nota": "",
+      "discrepancia": 0.004078081697947766,
+      "coincide": true
+    },
+    {
+      "key": "j3_shaft_d",
+      "magnitud": "Diámetro del eje de J3",
+      "valor": 8.0,
+      "unidad": "mm",
+      "origen": "Barra_150mm",
+      "metodo": "radio de la cara cilíndrica",
+      "confianza": "alta",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "L1",
+      "magnitud": "L1 (distancia J1-J3 en XY)",
+      "valor": 200.00000000024428,
+      "unidad": "mm",
+      "origen": "ejes J1 y J3",
+      "metodo": "distancia en el plano XY",
+      "confianza": "alta",
+      "conocido": 200.0,
+      "nota": "",
+      "discrepancia": 2.4428459255432244e-10,
+      "coincide": true
+    },
+    {
+      "key": "screw_d",
+      "magnitud": "Diámetro del husillo de Z",
+      "valor": 8.0,
+      "unidad": "mm",
+      "origen": "Tornillo_sin_fin",
+      "metodo": "radio máx. de caras cilíndricas",
+      "confianza": "alta",
+      "conocido": 8.0,
+      "nota": "",
+      "discrepancia": 0.0,
+      "coincide": true
+    },
+    {
+      "key": "screw_length",
+      "magnitud": "Longitud del husillo",
+      "valor": 400.00000020000004,
+      "unidad": "mm",
+      "origen": "Tornillo_sin_fin",
+      "metodo": "extensión en Z de la caja envolvente",
+      "confianza": "alta",
+      "conocido": 400.0,
+      "nota": "",
+      "discrepancia": 2.0000004496978363e-07,
+      "coincide": true
+    },
+    {
+      "key": "screw_offset",
+      "magnitud": "Excentricidad husillo - eje J1",
+      "valor": 9.340918851131214,
+      "unidad": "mm",
+      "origen": "Tornillo_sin_fin",
+      "metodo": "distancia XY al eje J1",
+      "confianza": "alta",
+      "conocido": null,
+      "nota": "el husillo no es coaxial con J1 (eje de salida excéntrico del JGB37)"
+    },
+    {
+      "key": "guide_radius",
+      "magnitud": "Radio de las 4 varillas guía",
+      "valor": 50.00000000005906,
+      "unidad": "mm",
+      "origen": "Columna x4",
+      "metodo": "distancia XY media al eje J1",
+      "confianza": "alta",
+      "conocido": 50.0,
+      "nota": "",
+      "discrepancia": 5.906031219637953e-11,
+      "coincide": true
+    },
+    {
+      "key": "guide_d",
+      "magnitud": "Diámetro de las varillas guía",
+      "valor": 12.0,
+      "unidad": "mm",
+      "origen": "Columna",
+      "metodo": "radio de la cara cilíndrica",
+      "confianza": "alta",
+      "conocido": 12.0,
+      "nota": "",
+      "discrepancia": 0.0,
+      "coincide": true
+    },
+    {
+      "key": "guide_length",
+      "magnitud": "Longitud de las varillas guía",
+      "valor": 400.00000020000004,
+      "unidad": "mm",
+      "origen": "Columna",
+      "metodo": "extensión en Z",
+      "confianza": "alta",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "gear_center_distance",
+      "magnitud": "Distancia entre centros piñón-corona (J1)",
+      "valor": 85.0,
+      "unidad": "mm",
+      "origen": "Pinion_Base / PlatoSuperior_Base_0",
+      "metodo": "distancia XY entre ejes",
+      "confianza": "alta",
+      "conocido": 85.0,
+      "nota": "",
+      "discrepancia": 0.0,
+      "coincide": true
+    },
+    {
+      "key": "gear_module",
+      "magnitud": "Módulo del engranaje de J1",
+      "valor": 2.0,
+      "unidad": "mm",
+      "origen": "radios de cabeza de piñón y corona",
+      "metodo": "módulo que da nº de dientes enteros y a = m(z1+z2)/2",
+      "confianza": "media",
+      "conocido": 2.0,
+      "nota": "",
+      "discrepancia": 0.0,
+      "coincide": true
+    },
+    {
+      "key": "gear_teeth_pinion",
+      "magnitud": "Dientes del piñón de J1",
+      "valor": 21.0,
+      "unidad": "-",
+      "origen": "Pinion_Base",
+      "metodo": "z = 2·r_cabeza/m − 2",
+      "confianza": "media",
+      "conocido": 21,
+      "nota": "",
+      "discrepancia": 0.0,
+      "coincide": true
+    },
+    {
+      "key": "gear_teeth_crown",
+      "magnitud": "Dientes de la corona de J1",
+      "valor": 64.0,
+      "unidad": "-",
+      "origen": "PlatoSuperior_Base_0",
+      "metodo": "z = 2·r_cabeza/m − 2",
+      "confianza": "media",
+      "conocido": 64,
+      "nota": "",
+      "discrepancia": 0.0,
+      "coincide": true
+    },
+    {
+      "key": "j1_transmission_ratio",
+      "magnitud": "Relación de transmisión de J1 (corona/piñón)",
+      "valor": 3.0476190476190474,
+      "unidad": "-",
+      "origen": "dientes",
+      "metodo": "z_corona / z_piñón",
+      "confianza": "media",
+      "conocido": 3.0476190476190474,
+      "nota": "",
+      "discrepancia": 0.0,
+      "coincide": true
+    },
+    {
+      "key": "belt_center_distance",
+      "magnitud": "Distancia entre centros de poleas (J3)",
+      "valor": 104.84856221646875,
+      "unidad": "mm",
+      "origen": "Polea_16mm / Polea44mm",
+      "metodo": "distancia XY entre ejes",
+      "confianza": "alta",
+      "conocido": 104.9,
+      "nota": "",
+      "discrepancia": -0.05143778353125583,
+      "coincide": true
+    },
+    {
+      "key": "pulley_small_d",
+      "magnitud": "Diámetro polea motriz J3",
+      "valor": 16.0,
+      "unidad": "mm",
+      "origen": "Polea_16mm",
+      "metodo": "radio máx. de caras cilíndricas",
+      "confianza": "alta",
+      "conocido": 16.0,
+      "nota": "",
+      "discrepancia": 0.0,
+      "coincide": true
+    },
+    {
+      "key": "pulley_big_d",
+      "magnitud": "Diámetro polea conducida J3",
+      "valor": 44.0,
+      "unidad": "mm",
+      "origen": "Polea44mm",
+      "metodo": "ídem",
+      "confianza": "alta",
+      "conocido": 44.0,
+      "nota": "",
+      "discrepancia": 0.0,
+      "coincide": true
+    },
+    {
+      "key": "j3_transmission_ratio",
+      "magnitud": "Relación de transmisión de J3",
+      "valor": 2.75,
+      "unidad": "-",
+      "origen": "diámetros de polea",
+      "metodo": "d_conducida / d_motriz (si el nº de dientes es proporcional)",
+      "confianza": "media",
+      "conocido": 2.75,
+      "nota": "",
+      "discrepancia": 0.0,
+      "coincide": true
+    },
+    {
+      "key": "pulley44_vs_j3",
+      "magnitud": "Desalineación polea 44 - eje J3",
+      "valor": 4.973799150320701e-14,
+      "unidad": "mm",
+      "origen": "Polea44mm",
+      "metodo": "distancia XY de su eje al eje J3",
+      "confianza": "alta",
+      "conocido": 0.0,
+      "nota": "",
+      "discrepancia": 4.973799150320701e-14,
+      "coincide": true
+    },
+    {
+      "key": "forearm_far_point",
+      "magnitud": "Punto del antebrazo más alejado del eje J3",
+      "valor": 215.00000000000045,
+      "unidad": "mm",
+      "origen": "antebrazo (malla 0,05 mm)",
+      "metodo": "máx. distancia XY al eje J3 de la superficie teselada",
+      "confianza": "alta",
+      "conocido": 215.0,
+      "nota": "",
+      "discrepancia": 4.547473508864641e-13,
+      "coincide": true
+    },
+    {
+      "key": "tcp_x_cad",
+      "magnitud": "TCP en la pose del CAD, x",
+      "valor": -343.94,
+      "unidad": "mm",
+      "origen": "Pinion_Pinza",
+      "metodo": "centro de su eje",
+      "confianza": "media",
+      "conocido": null,
+      "nota": "TCP = eje del piñón de la pinza (centro entre cremalleras) a la altura de la punta de los dedos"
+    },
+    {
+      "key": "tcp_y_cad",
+      "magnitud": "TCP en la pose del CAD, y",
+      "valor": -49.8,
+      "unidad": "mm",
+      "origen": "Pinion_Pinza",
+      "metodo": "centro de su eje",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "tcp_z_cad",
+      "magnitud": "TCP en la pose del CAD, z (punta de dedos)",
+      "valor": 146.36999999999298,
+      "unidad": "mm",
+      "origen": "Cremallera_Pinza x2",
+      "metodo": "z mín. de las cremalleras",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "L3",
+      "magnitud": "L3 (distancia J3-TCP en XY)",
+      "valor": 184.98016573575453,
+      "unidad": "mm",
+      "origen": "eje J3 / TCP",
+      "metodo": "distancia en el plano XY",
+      "confianza": "media",
+      "conocido": 215.0,
+      "nota": "el valor conocido 215 es el extremo del antebrazo; el TCP real (centro de la pinza) está más cerca",
+      "discrepancia": -30.019834264245475,
+      "coincide": false
+    },
+    {
+      "key": "tcp_vs_rack_mid",
+      "magnitud": "TCP vs centro de las cremalleras (XY)",
+      "valor": 5.1459622183728424e-11,
+      "unidad": "mm",
+      "origen": "Cremallera_Pinza",
+      "metodo": "comprobación",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "theta1_cad",
+      "magnitud": "θ1 en la pose del CAD",
+      "valor": 163.8012359911653,
+      "unidad": "deg",
+      "origen": "ejes J1/J3",
+      "metodo": "atan2 del vector J1->J3",
+      "confianza": "alta",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "theta3_cad",
+      "magnitud": "θ3 en la pose del CAD",
+      "valor": 51.00758641317228,
+      "unidad": "deg",
+      "origen": "eje J3 / TCP",
+      "metodo": "ángulo del vector J3->TCP menos θ1",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "z_clear_down",
+      "magnitud": "Holgura del carro Z hacia abajo (pose CAD)",
+      "valor": 186.96692657470703,
+      "unidad": "mm",
+      "origen": "Codo#1 contra FinalCarrera#3",
+      "metodo": "rasterizado XY 0,6 mm de nubes de superficie",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "z_clear_up",
+      "magnitud": "Holgura del carro Z hacia arriba (pose CAD)",
+      "valor": 59.633087158203125,
+      "unidad": "mm",
+      "origen": "Codo_superior#1 contra FinalCarrera#4",
+      "metodo": "ídem",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "z_travel",
+      "magnitud": "Carrera geométrica de Z",
+      "valor": 246.60001373291016,
+      "unidad": "mm",
+      "origen": "carro (codo+antebrazo+pinza) entre topes",
+      "metodo": "holgura abajo + holgura arriba",
+      "confianza": "media",
+      "conocido": 253.0,
+      "nota": "tope mecánico; los finales de carrera actúan antes (TODO(HW))",
+      "discrepancia": -6.399986267089844,
+      "coincide": false
+    },
+    {
+      "key": "d2_cad",
+      "magnitud": "d2 en la pose del CAD",
+      "valor": 186.96692657470703,
+      "unidad": "mm",
+      "origen": "carro Z",
+      "metodo": "altura sobre la posición geométrica más baja",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "tcp_z_at_d2_0",
+      "magnitud": "z del TCP con d2 = 0",
+      "valor": -40.59692657471405,
+      "unidad": "mm",
+      "origen": "TCP / carro Z",
+      "metodo": "z_TCP(CAD) − d2(CAD)",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "codo_z_at_d2_0",
+      "magnitud": "z inferior del codo con d2 = 0",
+      "valor": 36.399996893382934,
+      "unidad": "mm",
+      "origen": "Codo",
+      "metodo": "z mín. − d2(CAD)",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "d2_min_safe",
+      "magnitud": "d2 mínimo seguro (peor azimut de J1)",
+      "valor": 8.599998474121094,
+      "unidad": "mm",
+      "origen": "motor_dc#2 a θ1 = -11°",
+      "metodo": "barrido de θ1 cada 5° con el carro bajando hasta tocar",
+      "confianza": "media",
+      "conocido": null,
+      "nota": "sin margen; añadir margen en el límite blando de Z"
+    },
+    {
+      "key": "theta3_geom_max",
+      "magnitud": "θ3 máximo sin colisión (CAD)",
+      "valor": 117.00758641317228,
+      "unidad": "deg",
+      "origen": "antebrazo#1 toca la estructura",
+      "metodo": "barrido de θ3 cada 2° (KD-tree, contacto < 1 mm)",
+      "confianza": "media",
+      "conocido": null,
+      "nota": "los finales de J3 deben actuar antes"
+    },
+    {
+      "key": "theta3_geom_min",
+      "magnitud": "θ3 mínimo sin colisión (CAD)",
+      "valor": -116.99241358682772,
+      "unidad": "deg",
+      "origen": "antebrazo#1 toca la estructura",
+      "metodo": "ídem",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "gripper_radius",
+      "magnitud": "Radio de la pinza alrededor del TCP (XY), abierta",
+      "valor": 61.63205229650987,
+      "unidad": "mm",
+      "origen": "pinza",
+      "metodo": "máx. distancia XY de su superficie al TCP (mordazas a fondo de carrera)",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "base_top_z",
+      "magnitud": "z máxima de la base fija",
+      "valor": 27.0,
+      "unidad": "mm",
+      "origen": "grupo base",
+      "metodo": "máx. z de la nube de superficie",
+      "confianza": "alta",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "keep_xmin",
+      "magnitud": "Zona prohibida: x mín.",
+      "valor": -134.13205229650987,
+      "unidad": "mm",
+      "origen": "huella de la base + radio de la pinza",
+      "metodo": "caja XY inflada",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "keep_xmax",
+      "magnitud": "Zona prohibida: x máx.",
+      "valor": 239.13205229650987,
+      "unidad": "mm",
+      "origen": "ídem",
+      "metodo": "ídem",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "keep_ymin",
+      "magnitud": "Zona prohibida: y mín.",
+      "valor": -176.63205229650987,
+      "unidad": "mm",
+      "origen": "ídem",
+      "metodo": "ídem",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "keep_ymax",
+      "magnitud": "Zona prohibida: y máx.",
+      "valor": 176.63205229650987,
+      "unidad": "mm",
+      "origen": "ídem",
+      "metodo": "ídem",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "keep_z",
+      "magnitud": "Zona prohibida: z mínima del TCP sobre la base",
+      "valor": 37.0,
+      "unidad": "mm",
+      "origen": "base_top_z + 10 mm de margen",
+      "metodo": "el TCP es el punto más bajo de la pinza",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "reach_tcp_max",
+      "magnitud": "Alcance máximo del TCP (L1+L3)",
+      "valor": 384.9801657359988,
+      "unidad": "mm",
+      "origen": "L1, L3",
+      "metodo": "suma",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "reach_tcp_min",
+      "magnitud": "Alcance mínimo del TCP |L1−L3|",
+      "valor": 15.01983426448976,
+      "unidad": "mm",
+      "origen": "L1, L3",
+      "metodo": "diferencia",
+      "confianza": "media",
+      "conocido": null,
+      "nota": ""
+    },
+    {
+      "key": "max_envelope_radius",
+      "magnitud": "Radio máximo de la envolvente (L1 + punto lejano antebrazo)",
+      "valor": 415.00000000024477,
+      "unidad": "mm",
+      "origen": "L1, antebrazo",
+      "metodo": "suma",
+      "confianza": "alta",
+      "conocido": 415.0,
+      "nota": "",
+      "discrepancia": 2.447677616146393e-10,
+      "coincide": true
+    },
+    {
+      "key": "mass_z_carriage",
+      "magnitud": "Masa transportada por Z (carro+antebrazo+pinza)",
+      "valor": 1.169790426114684,
+      "unidad": "kg",
+      "origen": "volúmenes del CAD",
+      "metodo": "PLA 1.24 g/cm3 x relleno 0.45, acero 7.85, motores de catálogo",
+      "confianza": "baja",
+      "conocido": null,
+      "nota": "ESTIMADO"
+    },
+    {
+      "key": "mass_j3_link",
+      "magnitud": "Masa del antebrazo + pinza",
+      "valor": 0.39981698521188325,
+      "unidad": "kg",
+      "origen": "volúmenes del CAD",
+      "metodo": "ídem",
+      "confianza": "baja",
+      "conocido": null,
+      "nota": "ESTIMADO"
+    },
+    {
+      "key": "inertia_j1",
+      "magnitud": "Inercia respecto a J1 (todo lo que gira con J1, pose CAD)",
+      "valor": 0.045219096622466336,
+      "unidad": "kg·m²",
+      "origen": "volúmenes del CAD",
+      "metodo": "Izz en el CDM + Steiner",
+      "confianza": "baja",
+      "conocido": null,
+      "nota": "ESTIMADO"
+    },
+    {
+      "key": "inertia_j3",
+      "magnitud": "Inercia respecto a J3 (antebrazo + pinza)",
+      "valor": 0.005957783324620904,
+      "unidad": "kg·m²",
+      "origen": "volúmenes del CAD",
+      "metodo": "Izz en el CDM + Steiner",
+      "confianza": "baja",
+      "conocido": null,
+      "nota": "ESTIMADO"
+    }
+  ],
+  "azimuth_sweep": [
+    {
+      "dtheta1_deg": -180,
+      "theta1_deg": -16.1987640088347,
+      "holgura_base_mm": 183.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 3.5999984741210938,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -175,
+      "theta1_deg": -11.1987640088347,
+      "holgura_base_mm": 178.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 8.599998474121094,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -170,
+      "theta1_deg": -6.198764008834701,
+      "holgura_base_mm": 178.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 8.599998474121094,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -165,
+      "theta1_deg": -1.1987640088347007,
+      "holgura_base_mm": 178.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 8.599998474121094,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -160,
+      "theta1_deg": 3.8012359911652993,
+      "holgura_base_mm": 178.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 8.599998474121094,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -155,
+      "theta1_deg": 8.8012359911653,
+      "holgura_base_mm": 178.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 8.599998474121094,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -150,
+      "theta1_deg": 13.8012359911653,
+      "holgura_base_mm": 178.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 8.599998474121094,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -145,
+      "theta1_deg": 18.8012359911653,
+      "holgura_base_mm": 178.5369415283203,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 8.429985046386719,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -140,
+      "theta1_deg": 23.8012359911653,
+      "holgura_base_mm": 183.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 3.5999984741210938,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -135,
+      "theta1_deg": 28.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -130,
+      "theta1_deg": 33.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -125,
+      "theta1_deg": 38.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -120,
+      "theta1_deg": 43.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -115,
+      "theta1_deg": 48.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -110,
+      "theta1_deg": 53.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -105,
+      "theta1_deg": 58.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -100,
+      "theta1_deg": 63.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -95,
+      "theta1_deg": 68.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -90,
+      "theta1_deg": 73.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -85,
+      "theta1_deg": 78.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -80,
+      "theta1_deg": 83.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -75,
+      "theta1_deg": 88.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -70,
+      "theta1_deg": 93.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -65,
+      "theta1_deg": 98.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -60,
+      "theta1_deg": 103.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -55,
+      "theta1_deg": 108.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -50,
+      "theta1_deg": 113.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -45,
+      "theta1_deg": 118.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -40,
+      "theta1_deg": 123.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -35,
+      "theta1_deg": 128.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -30,
+      "theta1_deg": 133.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -25,
+      "theta1_deg": 138.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -20,
+      "theta1_deg": 143.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -15,
+      "theta1_deg": 148.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -10,
+      "theta1_deg": 153.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": -5,
+      "theta1_deg": 158.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 0,
+      "theta1_deg": 163.8012359911653,
+      "holgura_base_mm": 209.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "Codo#1"
+    },
+    {
+      "dtheta1_deg": 5,
+      "theta1_deg": 168.8012359911653,
+      "holgura_base_mm": 209.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "Codo#1"
+    },
+    {
+      "dtheta1_deg": 10,
+      "theta1_deg": 173.8012359911653,
+      "holgura_base_mm": 209.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "Codo#1"
+    },
+    {
+      "dtheta1_deg": 15,
+      "theta1_deg": 178.8012359911653,
+      "holgura_base_mm": 209.42140197753906,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "Codo#1"
+    },
+    {
+      "dtheta1_deg": 20,
+      "theta1_deg": 183.8012359911653,
+      "holgura_base_mm": 214.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "Codo#1"
+    },
+    {
+      "dtheta1_deg": 25,
+      "theta1_deg": 188.8012359911653,
+      "holgura_base_mm": 214.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "Codo#1"
+    },
+    {
+      "dtheta1_deg": 30,
+      "theta1_deg": 193.8012359911653,
+      "holgura_base_mm": 214.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "Codo#1"
+    },
+    {
+      "dtheta1_deg": 35,
+      "theta1_deg": 198.8012359911653,
+      "holgura_base_mm": 214.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "Codo#1"
+    },
+    {
+      "dtheta1_deg": 40,
+      "theta1_deg": 203.8012359911653,
+      "holgura_base_mm": 214.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "Codo#1"
+    },
+    {
+      "dtheta1_deg": 45,
+      "theta1_deg": 208.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 50,
+      "theta1_deg": 213.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 55,
+      "theta1_deg": 218.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 60,
+      "theta1_deg": 223.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 65,
+      "theta1_deg": 228.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 70,
+      "theta1_deg": 233.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 75,
+      "theta1_deg": 238.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 80,
+      "theta1_deg": 243.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 85,
+      "theta1_deg": 248.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 90,
+      "theta1_deg": 253.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 95,
+      "theta1_deg": 258.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 100,
+      "theta1_deg": 263.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 105,
+      "theta1_deg": 268.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 110,
+      "theta1_deg": 273.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 115,
+      "theta1_deg": 278.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 120,
+      "theta1_deg": 283.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 125,
+      "theta1_deg": 288.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 130,
+      "theta1_deg": 293.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 135,
+      "theta1_deg": 298.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 140,
+      "theta1_deg": 303.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 145,
+      "theta1_deg": 308.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 150,
+      "theta1_deg": 313.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 155,
+      "theta1_deg": 318.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 160,
+      "theta1_deg": 323.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 165,
+      "theta1_deg": 328.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 170,
+      "theta1_deg": 333.8012359911653,
+      "holgura_base_mm": 188.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 0.0,
+      "pieza_movil": "motor_dc#2"
+    },
+    {
+      "dtheta1_deg": 175,
+      "theta1_deg": 338.8012359911653,
+      "holgura_base_mm": 183.36692810058594,
+      "holgura_j1_mm": 186.96692657470703,
+      "d2_min_seguro_mm": 3.5999984741210938,
+      "pieza_movil": "motor_dc#2"
+    }
+  ],
+  "theta3_sweep": [
+    {
+      "dtheta3_deg": -180,
+      "theta3_deg": -128.99241358682772,
+      "dist_min_mm": 0.036692846194436524,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -178,
+      "theta3_deg": -126.99241358682772,
+      "dist_min_mm": 0.050850313416803516,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -176,
+      "theta3_deg": -124.99241358682772,
+      "dist_min_mm": 0.11233188942172005,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -174,
+      "theta3_deg": -122.99241358682772,
+      "dist_min_mm": 0.07438794709813412,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -172,
+      "theta3_deg": -120.99241358682772,
+      "dist_min_mm": 0.0974725029540361,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -170,
+      "theta3_deg": -118.99241358682772,
+      "dist_min_mm": 0.501264001645403,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -168,
+      "theta3_deg": -116.99241358682772,
+      "dist_min_mm": 1.825072014576175,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -166,
+      "theta3_deg": -114.99241358682772,
+      "dist_min_mm": 2.0000124555943453,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -164,
+      "theta3_deg": -112.99241358682772,
+      "dist_min_mm": 2.0000201360723096,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -162,
+      "theta3_deg": -110.99241358682772,
+      "dist_min_mm": 2.000011513980815,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -160,
+      "theta3_deg": -108.99241358682772,
+      "dist_min_mm": 2.000011860222929,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -158,
+      "theta3_deg": -106.99241358682772,
+      "dist_min_mm": 2.000052769762142,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -156,
+      "theta3_deg": -104.99241358682772,
+      "dist_min_mm": 2.0000616965381823,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -154,
+      "theta3_deg": -102.99241358682772,
+      "dist_min_mm": 2.0000963872229405,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -152,
+      "theta3_deg": -100.99241358682772,
+      "dist_min_mm": 2.0000492800336147,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -150,
+      "theta3_deg": -98.99241358682772,
+      "dist_min_mm": 2.0000030123115793,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -148,
+      "theta3_deg": -96.99241358682772,
+      "dist_min_mm": 2.0000436713234664,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -146,
+      "theta3_deg": -94.99241358682772,
+      "dist_min_mm": 2.000046384138215,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -144,
+      "theta3_deg": -92.99241358682772,
+      "dist_min_mm": 2.0000045192357097,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -142,
+      "theta3_deg": -90.99241358682772,
+      "dist_min_mm": 2.0001147984694563,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -140,
+      "theta3_deg": -88.99241358682772,
+      "dist_min_mm": 2.0000096584963747,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -138,
+      "theta3_deg": -86.99241358682772,
+      "dist_min_mm": 2.000075002651777,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -136,
+      "theta3_deg": -84.99241358682772,
+      "dist_min_mm": 2.000052410102147,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -134,
+      "theta3_deg": -82.99241358682772,
+      "dist_min_mm": 2.0000018741912555,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -132,
+      "theta3_deg": -80.99241358682772,
+      "dist_min_mm": 2.000109452704433,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -130,
+      "theta3_deg": -78.99241358682772,
+      "dist_min_mm": 2.0004792991244686,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -128,
+      "theta3_deg": -76.99241358682772,
+      "dist_min_mm": 2.0003371097853484,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -126,
+      "theta3_deg": -74.99241358682772,
+      "dist_min_mm": 2.0003941162380188,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -124,
+      "theta3_deg": -72.99241358682772,
+      "dist_min_mm": 2.0007326556582257,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -122,
+      "theta3_deg": -70.99241358682772,
+      "dist_min_mm": 2.0002041286637424,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -120,
+      "theta3_deg": -68.99241358682772,
+      "dist_min_mm": 2.00002348835817,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -118,
+      "theta3_deg": -66.99241358682772,
+      "dist_min_mm": 2.0000858379512425,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -116,
+      "theta3_deg": -64.99241358682772,
+      "dist_min_mm": 2.000522452874794,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -114,
+      "theta3_deg": -62.99241358682772,
+      "dist_min_mm": 2.000324196610147,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -112,
+      "theta3_deg": -60.99241358682772,
+      "dist_min_mm": 2.0008257218751644,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -110,
+      "theta3_deg": -58.99241358682772,
+      "dist_min_mm": 2.000596789022499,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -108,
+      "theta3_deg": -56.99241358682772,
+      "dist_min_mm": 2.001200386459169,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -106,
+      "theta3_deg": -54.99241358682772,
+      "dist_min_mm": 2.0100213703781393,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -104,
+      "theta3_deg": -52.99241358682772,
+      "dist_min_mm": 2.0314279457883835,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -102,
+      "theta3_deg": -50.99241358682772,
+      "dist_min_mm": 2.0008915991274683,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -100,
+      "theta3_deg": -48.99241358682772,
+      "dist_min_mm": 2.0351182488224215,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -98,
+      "theta3_deg": -46.99241358682772,
+      "dist_min_mm": 2.16166329416785,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -96,
+      "theta3_deg": -44.99241358682772,
+      "dist_min_mm": 2.1979342791350995,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -94,
+      "theta3_deg": -42.99241358682772,
+      "dist_min_mm": 2.510995179758632,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -92,
+      "theta3_deg": -40.99241358682772,
+      "dist_min_mm": 2.887332587964627,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -90,
+      "theta3_deg": -38.99241358682772,
+      "dist_min_mm": 3.2331545384234803,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -88,
+      "theta3_deg": -36.99241358682772,
+      "dist_min_mm": 3.7075479695405313,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -86,
+      "theta3_deg": -34.99241358682772,
+      "dist_min_mm": 3.995801931257029,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -84,
+      "theta3_deg": -32.99241358682772,
+      "dist_min_mm": 4.313173359579734,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -82,
+      "theta3_deg": -30.992413586827723,
+      "dist_min_mm": 4.604386752113456,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -80,
+      "theta3_deg": -28.992413586827723,
+      "dist_min_mm": 4.907361198068858,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -78,
+      "theta3_deg": -26.992413586827723,
+      "dist_min_mm": 5.090228791938352,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -76,
+      "theta3_deg": -24.992413586827723,
+      "dist_min_mm": 5.281677983257897,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -74,
+      "theta3_deg": -22.992413586827723,
+      "dist_min_mm": 5.379760275069312,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -72,
+      "theta3_deg": -20.992413586827723,
+      "dist_min_mm": 5.430663196866895,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -70,
+      "theta3_deg": -18.992413586827723,
+      "dist_min_mm": 5.431375603249828,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -68,
+      "theta3_deg": -16.992413586827723,
+      "dist_min_mm": 5.407282459388532,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -66,
+      "theta3_deg": -14.992413586827723,
+      "dist_min_mm": 5.407160478279451,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -64,
+      "theta3_deg": -12.992413586827723,
+      "dist_min_mm": 5.412409261550661,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -62,
+      "theta3_deg": -10.992413586827723,
+      "dist_min_mm": 5.433686009515374,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -60,
+      "theta3_deg": -8.992413586827723,
+      "dist_min_mm": 5.414308170324064,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -58,
+      "theta3_deg": -6.992413586827723,
+      "dist_min_mm": 5.404180524016994,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -56,
+      "theta3_deg": -4.992413586827723,
+      "dist_min_mm": 5.399401744941663,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -54,
+      "theta3_deg": -2.9924135868277233,
+      "dist_min_mm": 5.441282689751458,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -52,
+      "theta3_deg": -0.9924135868277233,
+      "dist_min_mm": 5.426606401531988,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -50,
+      "theta3_deg": 1.0075864131722767,
+      "dist_min_mm": 5.395885825666276,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -48,
+      "theta3_deg": 3.0075864131722767,
+      "dist_min_mm": 5.391687601711186,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -46,
+      "theta3_deg": 5.007586413172277,
+      "dist_min_mm": 5.444701250464947,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -44,
+      "theta3_deg": 7.007586413172277,
+      "dist_min_mm": 5.44415726594096,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -42,
+      "theta3_deg": 9.007586413172277,
+      "dist_min_mm": 5.392889183272688,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -40,
+      "theta3_deg": 11.007586413172277,
+      "dist_min_mm": 5.389284433015306,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -38,
+      "theta3_deg": 13.007586413172277,
+      "dist_min_mm": 5.44519613836471,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -36,
+      "theta3_deg": 15.007586413172277,
+      "dist_min_mm": 5.446497392973449,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -34,
+      "theta3_deg": 17.007586413172277,
+      "dist_min_mm": 5.39521438225793,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -32,
+      "theta3_deg": 19.007586413172277,
+      "dist_min_mm": 5.392198722850002,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -30,
+      "theta3_deg": 21.007586413172277,
+      "dist_min_mm": 5.388044328572175,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -28,
+      "theta3_deg": 23.007586413172277,
+      "dist_min_mm": 5.32485033589983,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -26,
+      "theta3_deg": 25.007586413172277,
+      "dist_min_mm": 5.263109245957205,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -24,
+      "theta3_deg": 27.007586413172277,
+      "dist_min_mm": 5.128238197893923,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -22,
+      "theta3_deg": 29.007586413172277,
+      "dist_min_mm": 4.794821258455737,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -20,
+      "theta3_deg": 31.007586413172277,
+      "dist_min_mm": 4.603250525257157,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -18,
+      "theta3_deg": 33.00758641317228,
+      "dist_min_mm": 4.244176813341134,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -16,
+      "theta3_deg": 35.00758641317228,
+      "dist_min_mm": 3.958150662958014,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -14,
+      "theta3_deg": 37.00758641317228,
+      "dist_min_mm": 3.632120228211043,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -12,
+      "theta3_deg": 39.00758641317228,
+      "dist_min_mm": 3.2063445292729558,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -10,
+      "theta3_deg": 41.00758641317228,
+      "dist_min_mm": 3.125216111968612,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -8,
+      "theta3_deg": 43.00758641317228,
+      "dist_min_mm": 2.4948906965650135,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -6,
+      "theta3_deg": 45.00758641317228,
+      "dist_min_mm": 2.292497608349741,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -4,
+      "theta3_deg": 47.00758641317228,
+      "dist_min_mm": 2.037435739165909,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": -2,
+      "theta3_deg": 49.00758641317228,
+      "dist_min_mm": 2.00054099402357,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 0,
+      "theta3_deg": 51.00758641317228,
+      "dist_min_mm": 2.0119738220573655,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 2,
+      "theta3_deg": 53.00758641317228,
+      "dist_min_mm": 2.0134779603003925,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 4,
+      "theta3_deg": 55.00758641317228,
+      "dist_min_mm": 2.0020396677834182,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 6,
+      "theta3_deg": 57.00758641317228,
+      "dist_min_mm": 2.003043188830609,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 8,
+      "theta3_deg": 59.00758641317228,
+      "dist_min_mm": 2.0046757959016297,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 10,
+      "theta3_deg": 61.00758641317228,
+      "dist_min_mm": 2.001439204956129,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 12,
+      "theta3_deg": 63.00758641317228,
+      "dist_min_mm": 2.001605631863011,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 14,
+      "theta3_deg": 65.00758641317228,
+      "dist_min_mm": 2.0004153524022397,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 16,
+      "theta3_deg": 67.00758641317228,
+      "dist_min_mm": 2.0009120856920006,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 18,
+      "theta3_deg": 69.00758641317228,
+      "dist_min_mm": 2.0002813746331287,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 20,
+      "theta3_deg": 71.00758641317228,
+      "dist_min_mm": 2.0005930493198383,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 22,
+      "theta3_deg": 73.00758641317228,
+      "dist_min_mm": 2.0002482238075356,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 24,
+      "theta3_deg": 75.00758641317228,
+      "dist_min_mm": 2.000164732659711,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 26,
+      "theta3_deg": 77.00758641317228,
+      "dist_min_mm": 2.000082582041176,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 28,
+      "theta3_deg": 79.00758641317228,
+      "dist_min_mm": 2.000100210238966,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 30,
+      "theta3_deg": 81.00758641317228,
+      "dist_min_mm": 2.000191916799919,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 32,
+      "theta3_deg": 83.00758641317228,
+      "dist_min_mm": 2.000029500581951,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 34,
+      "theta3_deg": 85.00758641317228,
+      "dist_min_mm": 2.000056213613217,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 36,
+      "theta3_deg": 87.00758641317228,
+      "dist_min_mm": 2.000029726293216,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 38,
+      "theta3_deg": 89.00758641317228,
+      "dist_min_mm": 2.00003916605528,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 40,
+      "theta3_deg": 91.00758641317228,
+      "dist_min_mm": 2.0002019144935397,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 42,
+      "theta3_deg": 93.00758641317228,
+      "dist_min_mm": 2.0000332362565207,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 44,
+      "theta3_deg": 95.00758641317228,
+      "dist_min_mm": 2.0000412473630393,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 46,
+      "theta3_deg": 97.00758641317228,
+      "dist_min_mm": 2.000009363146332,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 48,
+      "theta3_deg": 99.00758641317228,
+      "dist_min_mm": 2.0000213642865363,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 50,
+      "theta3_deg": 101.00758641317228,
+      "dist_min_mm": 2.000039171793387,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 52,
+      "theta3_deg": 103.00758641317228,
+      "dist_min_mm": 2.000018604859331,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 54,
+      "theta3_deg": 105.00758641317228,
+      "dist_min_mm": 2.0000328077989313,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 56,
+      "theta3_deg": 107.00758641317228,
+      "dist_min_mm": 2.000071861443612,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 58,
+      "theta3_deg": 109.00758641317228,
+      "dist_min_mm": 2.000001317025686,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 60,
+      "theta3_deg": 111.00758641317228,
+      "dist_min_mm": 2.0000496949004973,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 62,
+      "theta3_deg": 113.00758641317228,
+      "dist_min_mm": 2.0000290556520204,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 64,
+      "theta3_deg": 115.00758641317228,
+      "dist_min_mm": 2.0000217221128236,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 66,
+      "theta3_deg": 117.00758641317228,
+      "dist_min_mm": 1.3474339493134384,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 68,
+      "theta3_deg": 119.00758641317228,
+      "dist_min_mm": 0.03724520901216944,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 70,
+      "theta3_deg": 121.00758641317228,
+      "dist_min_mm": 0.09633490533125871,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 72,
+      "theta3_deg": 123.00758641317228,
+      "dist_min_mm": 0.04744792496129767,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 74,
+      "theta3_deg": 125.00758641317228,
+      "dist_min_mm": 0.06410243878072291,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 76,
+      "theta3_deg": 127.00758641317228,
+      "dist_min_mm": 0.07062200062690692,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 78,
+      "theta3_deg": 129.00758641317228,
+      "dist_min_mm": 0.041080346395176146,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 80,
+      "theta3_deg": 131.00758641317228,
+      "dist_min_mm": 0.030554668074682382,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 82,
+      "theta3_deg": 133.00758641317228,
+      "dist_min_mm": 0.08006549335604489,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 84,
+      "theta3_deg": 135.00758641317228,
+      "dist_min_mm": 0.08375904314236607,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 86,
+      "theta3_deg": 137.00758641317228,
+      "dist_min_mm": 0.045567310510688554,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 88,
+      "theta3_deg": 139.00758641317228,
+      "dist_min_mm": 0.05118294560381639,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 90,
+      "theta3_deg": 141.00758641317228,
+      "dist_min_mm": 0.016043142748805455,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 92,
+      "theta3_deg": 143.00758641317228,
+      "dist_min_mm": 0.022932672437229195,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 94,
+      "theta3_deg": 145.00758641317228,
+      "dist_min_mm": 0.05375241934912636,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 96,
+      "theta3_deg": 147.00758641317228,
+      "dist_min_mm": 0.046064450071390095,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 98,
+      "theta3_deg": 149.00758641317228,
+      "dist_min_mm": 0.024456696738202822,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 100,
+      "theta3_deg": 151.00758641317228,
+      "dist_min_mm": 0.006479200452601112,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 102,
+      "theta3_deg": 153.00758641317228,
+      "dist_min_mm": 0.02856567864310999,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 104,
+      "theta3_deg": 155.00758641317228,
+      "dist_min_mm": 0.015709018783603448,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 106,
+      "theta3_deg": 157.00758641317228,
+      "dist_min_mm": 0.021098197470177615,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 108,
+      "theta3_deg": 159.00758641317228,
+      "dist_min_mm": 0.00794977839650097,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 110,
+      "theta3_deg": 161.00758641317228,
+      "dist_min_mm": 0.019456391550912302,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 112,
+      "theta3_deg": 163.00758641317228,
+      "dist_min_mm": 0.020568880952427693,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 114,
+      "theta3_deg": 165.00758641317228,
+      "dist_min_mm": 0.02460280380401318,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 116,
+      "theta3_deg": 167.00758641317228,
+      "dist_min_mm": 0.004837505761412993,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 118,
+      "theta3_deg": 169.00758641317228,
+      "dist_min_mm": 0.022222864051740315,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 120,
+      "theta3_deg": 171.00758641317228,
+      "dist_min_mm": 0.012375988884317774,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 122,
+      "theta3_deg": 173.00758641317228,
+      "dist_min_mm": 0.019072111289416757,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 124,
+      "theta3_deg": 175.00758641317228,
+      "dist_min_mm": 0.012831700854312547,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 126,
+      "theta3_deg": 177.00758641317228,
+      "dist_min_mm": 0.005784838241338566,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 128,
+      "theta3_deg": 179.00758641317228,
+      "dist_min_mm": 0.01111608081243546,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 130,
+      "theta3_deg": 181.00758641317228,
+      "dist_min_mm": 0.021715671839815456,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 132,
+      "theta3_deg": 183.00758641317228,
+      "dist_min_mm": 0.014871171111274275,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 134,
+      "theta3_deg": 185.00758641317228,
+      "dist_min_mm": 0.015722894282084888,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 136,
+      "theta3_deg": 187.00758641317228,
+      "dist_min_mm": 0.008740582168304107,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 138,
+      "theta3_deg": 189.00758641317228,
+      "dist_min_mm": 0.0166605904940857,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 140,
+      "theta3_deg": 191.00758641317228,
+      "dist_min_mm": 0.01805279750229475,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 142,
+      "theta3_deg": 193.00758641317228,
+      "dist_min_mm": 0.0037830300107642317,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 144,
+      "theta3_deg": 195.00758641317228,
+      "dist_min_mm": 0.015112066912389836,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 146,
+      "theta3_deg": 197.00758641317228,
+      "dist_min_mm": 0.014137158156128373,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 148,
+      "theta3_deg": 199.00758641317228,
+      "dist_min_mm": 0.01140172300187413,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 150,
+      "theta3_deg": 201.00758641317228,
+      "dist_min_mm": 0.017814559913153987,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 152,
+      "theta3_deg": 203.00758641317228,
+      "dist_min_mm": 0.021115348036621094,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 154,
+      "theta3_deg": 205.00758641317228,
+      "dist_min_mm": 0.021370608303459396,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 156,
+      "theta3_deg": 207.00758641317228,
+      "dist_min_mm": 0.03261928262185247,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 158,
+      "theta3_deg": 209.00758641317228,
+      "dist_min_mm": 0.030751557930629208,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 160,
+      "theta3_deg": 211.00758641317228,
+      "dist_min_mm": 0.034547272310548834,
+      "pieza": "Carcasa_v2#1"
+    },
+    {
+      "dtheta3_deg": 162,
+      "theta3_deg": 213.00758641317228,
+      "dist_min_mm": 0.04919713464165886,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 164,
+      "theta3_deg": 215.00758641317228,
+      "dist_min_mm": 0.026643394977316846,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 166,
+      "theta3_deg": 217.00758641317228,
+      "dist_min_mm": 0.04574070540373313,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 168,
+      "theta3_deg": 219.00758641317228,
+      "dist_min_mm": 0.05762320262568879,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 170,
+      "theta3_deg": 221.00758641317228,
+      "dist_min_mm": 0.015943819554849626,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 172,
+      "theta3_deg": 223.00758641317228,
+      "dist_min_mm": 0.026078773435032527,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 174,
+      "theta3_deg": 225.00758641317228,
+      "dist_min_mm": 0.06084046814136459,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 176,
+      "theta3_deg": 227.00758641317228,
+      "dist_min_mm": 0.05002382728021807,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 178,
+      "theta3_deg": 229.00758641317228,
+      "dist_min_mm": 0.06446547227647063,
+      "pieza": "antebrazo#1"
+    },
+    {
+      "dtheta3_deg": 180,
+      "theta3_deg": 231.00758641317228,
+      "dist_min_mm": 0.036692846194448514,
+      "pieza": "antebrazo#1"
+    }
+  ],
+  "link_map_ambiguous": [
+    "SCARA_final/RodAxial_104x80mm#1",
+    "SCARA_final/RodAxial_104x80mm#2",
+    "SCARA_final/Barra_150mm#1"
+  ],
+  "elapsed_s": 373.0
+}

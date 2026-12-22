@@ -1,0 +1,31 @@
+<!-- CHARLA 7 (extras 2) · guion/01_principal.md §7. Fuentes: mismo C++ en placa, tests y simulador: informe/report_v2/sections/06 l.36–38,
+     docs/GUIA_CODIGO.md l.150–151; 54 tests de firmware y «more than 300» de PC: sections/06 l.39; arranque deshabilitado, límites,
+     paro desde cualquier canal: sections/06 l.19–20, l.43–45; calado 0,4 s: sections/06 l.44, params_finales_2217.log l.25 (stallms 400).
+     Suceso real: datos/raw/2026-12-13_pruebas/home_all.log l.317–318 (leído). Causa (final de J1 sin señal): docs/ESTADO_2026-12-13.md.
+     Imagen: docs/imagenes_2026-12-13/interfaz/05_apilar_secuencia_2x4.png (SIMULADOR) copiada a assets/charla/sim_apilar_secuencia.png. -->
+<section class="st full" data-title="Extras · simulator and protections">
+  <div class="eyebrow rv"><b>07</b> · Extras you cannot see</div>
+  <h2 class="h rv">Tested in simulation, protected on the robot</h2>
+  <div class="side even">
+    <figure class="fig rv">
+      <img src="assets/charla/sim_apilar_secuencia.png" alt="Eight frames of the simulated twin running the stacking program">
+      <figcaption>
+        <span class="tag sim">Simulator · same firmware built for the PC</span>
+        <span class="src">Screenshots: SIMULATOR — not the real robot. Test counts: repository.</span>
+      </figcaption>
+    </figure>
+    <div class="txt" style="zoom:1.3">
+      <ul class="list tight">
+        <li class="rv"><b>Hardware-independent C++:</b> ESP32, unit tests and PC simulator</li>
+        <li class="rv"><b>54 firmware tests;</b> more than 300 for the PC tools</li>
+        <li class="rv"><b>Motors start disabled;</b> software limits; stop from any channel</li>
+        <li class="rv"><b>Stall check:</b> 0.4 s without encoder motion releases the motors</li>
+      </ul>
+      <div class="mores rv">
+        <a class="more" data-go="a6">Firmware and safety · @A</a>
+        <a class="more" data-go="a18">Extras and their status · @A</a>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Y dos que no se ven. El mismo código de control corre en el ESP32, en los tests y en un simulador en el PC; estas imágenes son del simulador. Y las protecciones: arranca deshabilitado, tiene límites por software y detección de calado: si un motor recibe tensión y no se mueve durante 0,4 segundos, se sueltan los motores. No hay seta de emergencia: los doce voltios se cortan a mano.</aside>
+</section>

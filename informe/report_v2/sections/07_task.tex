@@ -1,0 +1,36 @@
+\section{The stacking task}\label{sec:task}
+
+\paragraph{How the cubes are located.} The places were marked with the robot itself, on a map of the table with numbered cells. The arm was sent to the joint angles of four cells of that
+map and lowered, and the place of the cube in the gripper was marked on the table: three pick places and
+one for the pile, on the other side of the arm (angles in Table~\ref{tab:points},
+Annex~\ref{anx:curves}). The pick cells first designed asked for elbow angles of up to
+85.5$^\circ$, beyond the measured limit of $+76.9^\circ$, so the next cells outwards were used. Places marked
+where the robot really goes depend only on its repeatability, not on the accuracy of the kinematic model. The gripper (servo at 92$^\circ$ open and 59$^\circ$ closed, found on a real cube: at 64$^\circ$ the jaws just touch
+it and below 57$^\circ$ the servo buzzes) takes a cube with Z at 25\,mm and,
+the cube being 25\,mm high, releases the three cubes at 25, 50 and 75\,mm.
+
+\paragraph{Trajectory.} A script on the PC sends the moves with the commands of Section~\ref{sec:extras}. The cubes are
+taken in the order 3, 2, 1, the farthest first, so that a carried cube never passes over one still waiting. Between
+points there is one joint move of the three axes at once at full speed, straight to a point just above the target,
+with no common travel height, because every millimetre of Z costs 0.25\,s. Only four short segments
+move Z alone: 23\,mm down over the cube, 8\,mm to lift it off its support, 12\,mm to set it on the pile (at half
+speed) and 26\,mm to take the fingers out. To release, the gripper opens slowly, in 3$^\circ$ steps over about 1\,s,
+so that it does not disturb the pile.
+
+\begin{table}[H]\centering\small
+\caption{Complete stacking runs, three cubes each; time per cube is the total divided by three. Both started with Z at
+70\,mm. \src{Source: stacking logs at 60\,\% and 100\,\%.}}\label{tab:task}
+\begin{tabular}{@{}lcccl@{}}\toprule
+Run & Speed & Total time & Per cube & Result \\\midrule
+1 & 60\,\% & 169\,s & 56\,s & three cubes stacked \\
+2 & 100\,\% & 119\,s & 40\,s & three cubes stacked \\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Result.} The robot stacked the three cubes at 60\,\% speed and again at full speed, in 119\,s (40\,s per
+cube; Figure~\ref{fig:stacking} in Annex~\ref{anx:curves}). In that last run the largest errors were 0.38$^\circ$ in
+J1, 0.37\,mm in Z and 1.5$^\circ$ in J3, whose duty reaches the 0.95 limit.
+
+\paragraph{Limitations.} The scale of J1 is the theoretical one, not checked against a measured angle. Z is slow
+(4\,mm/s) and works close to the duty limit. The tests of Section~\ref{sec:curves} used the simulation gains of J1 and Z; the stacking run used the ones tuned on the robot. The PID simulation study was not repeated with the
+measured plant, and Bluetooth was not tested. There is no hardware emergency stop.

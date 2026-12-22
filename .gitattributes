@@ -1,0 +1,23 @@
+# Sin conversión de finales de línea: lo que se clona es byte a byte lo que se probó
+# (firmware/data/*.rbt y points.csv se suben tal cual a la placa).
+* -text
+
+# CAD y otros binarios: sin diff
+*.stp -diff
+*.step -diff
+*.stl binary
+*.3mf binary
+*.par binary
+*.asm binary
+*.dft binary
+*.cfg binary
+*.npz binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.xlsx binary
+
+# Archivos generados: fuera de las estadísticas de lenguaje de GitHub
+pc/sim/viewer/robot_data.js linguist-generated
+docs/**/*.html linguist-documentation

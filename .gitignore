@@ -1,0 +1,44 @@
+# Notas de preparación del repositorio (no se publican)
+_PREPARACION.md
+
+# Python
+pc/.venv/
+pc/.venv-cad/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# PlatformIO
+.pio/
+firmware/.vscode/
+.vscode/
+
+# LaTeX (el PDF final informe/report_v2/build/Report.pdf sí se versiona)
+informe/report_v2/build/*
+!informe/report_v2/build/Report.pdf
+!informe/report_v2/build/page_count.txt
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.out
+docs/guia_codigo/*.log
+
+# Datos nuevos que genera la consola (los registros que usa el informe ya están versionados)
+datos/puntos/
+
+# Solid Edge: copias de seguridad, temporales y registros de exportación (llevan la ruta del PC)
+*.bak
+~$*
+*.tmp
+cad/**/*.log
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

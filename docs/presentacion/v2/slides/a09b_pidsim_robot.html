@@ -1,0 +1,27 @@
+<!-- A9b · Lo que prometía la simulación y lo que hizo el robot. Guion: guion/03_anexos.md, A9b.
+     Fuentes: informe/report_v2/annexes/c_pid_study.tex, Tabla tab:simpid (ITAE: J1 0,06118/0,04182/0,00379, 0 %, 0,26 s;
+     J2 0,381/0,9161/0,0152, 0 %, 0,71 s; J3 0,03782/0,04864/0,00115, 0 %, 0,12 s; escalón de 10 unidades) y párrafo «What the robot said»
+     (ganancias realmente usadas en J1 y Z: 0,0612/0,0419/0,00379 y 0,371/0,919/0,0146); sections/05_curves.tex, Tabla tab:results
+     (13 %/3,8 s; 8 %/2,2 s; 20 %/2,9 s); fig/figure_data.json (j1_z_step: escalones de 8° y 3 mm; j3_step: 8,16°, 20,1 %, 2,86 s).
+     Kd de J3: 0,00115 en el estudio (aquí, redondeado a 0,0012 como en el guion); 0,00116 en el resumen de la placa (A10). -->
+<section style="--zf:1.15" class="st full zf" data-title="Simulation against the robot, in numbers">
+  <div class="eyebrow rv"><b>A9b</b> · Control · Theoretical study</div>
+  <h2 class="h rv">What the simulation promised and what the robot did</h2>
+  <table class="tbl" style="font-size:calc(var(--u)*1.5)">
+    <tr class="rv"><th>Joint</th><th>ITAE gains selected in simulation (Kp / Ki / Kd)</th><th>Simulation: overshoot, settling</th><th>Robot, simulation gains: overshoot, settling</th></tr>
+    <tr class="rv"><td><b>J1</b></td><td>0.0612 / 0.0418 / 0.0038</td><td>0 %, 0.26 s</td><td><b>13 %, 3.8 s</b></td></tr>
+    <tr class="rv"><td><b>J2 (Z)</b></td><td>0.381 / 0.916 / 0.0152</td><td>0 %, 0.71 s</td><td><b>8 %, 2.2 s</b></td></tr>
+    <tr class="rv"><td><b>J3</b></td><td>0.0378 / 0.0486 / 0.0012</td><td>0 %, 0.12 s</td><td><b>20 %, 2.9 s</b></td></tr>
+  </table>
+  <ul class="list" style="margin-top:calc(var(--u)*.8)">
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>No overshoot in simulation; 8 to 20 % on the robot,</b> with too much integral action on the three joints.</li>
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>The steps are not identical:</b> 10 units simulated; 8° (J1, J3) and 3 mm (Z) on the robot.</li>
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>The gains run on J1 and Z</b> (0.0612 / 0.0419 / 0.00379 and 0.371 / 0.919 / 0.0146) differ slightly from this row; the reason is not known.</li>
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>J3 gains are per provisional degree:</b> its scale was corrected afterwards (factor 1.22).</li>
+  </ul>
+  <div class="foot rv" style="margin-top:auto">
+    <span class="src">Simulation columns: SIMULATION (earlier model), report Annex C · Robot column: MEASURED on the robot</span>
+    <a class="more" data-go="pidsim_step">J1 step, simulated against measured · @A</a>
+  </div>
+  <aside class="notes">En simulación las ganancias ITAE no sobrepasaban; en el robot sobrepasaron entre el 8 y el 20 por ciento, con demasiada acción integral. Las ganancias que llevaron J1 y Z difieren un poco de esta fila, sin motivo conocido. Los escalones no son idénticos: 10 unidades simuladas frente a 8 grados y 3 milímetros.</aside>
+</section>

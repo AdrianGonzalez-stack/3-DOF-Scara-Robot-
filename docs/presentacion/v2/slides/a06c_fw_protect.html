@@ -1,0 +1,29 @@
+<!-- A6c · Protecciones y dónde se ha visto actuar cada una. Guion: guion/03_anexos.md, A6c.
+     Fuentes: datos/raw/2026-12-13_pruebas/home_all.log (l.117 stallms=400; l.317-318 calado 19:26:21; l.331 «J1 inicio … conectado=NO»
+     19:28:40; l.532 home_fail reason=wrong_dir 19:48:38), docs/ESTADO_2026-12-13.md (causa del calado; no_switch y arreglos «solo
+     probados en el simulador»), firmware/include/config.h (DEADMAN_MS 300), informe/report_v2/sections/06_extras.tex (0,4 s; 37 mm; 3°).
+     Estado de cada fila recomprobado el 14/12 en el código (Axis.cpp, Robot.cpp, firmware/test) y en los registros: límites blandos =
+     evt j2 soft_min/soft_max en z_final_a_final_095.log l.15, 205, 468; arranque DISABLED = fw_nuevo_arranque.log l.135, home_all.log l.210;
+     «stop» contestado ok = j1_finales.log l.23–24; sin registro de estop, jog_timeout, follow ni watchdog en datos/raw; tests: jog_timeout,
+     no_switch, homing que tolera el final contrario, keep-out y singular; ninguno para follow ni watchdog.
+     Cambio respecto al guion: la hora del wrong_dir es 19:48 (registro), no 19:50. -->
+<section class="st full" data-title="Protections and how each one was checked">
+  <div class="eyebrow rv"><b>A6c</b> · Electronics and firmware · Safety</div>
+  <h2 class="h rv">Protections, and where each one has been checked</h2>
+  <table class="tbl" style="zoom:1">
+    <tr class="rv"><th style="width:23%">Protection</th><th style="width:30%">What it does</th><th style="width:11%">Checked on</th><th>Evidence</th></tr>
+    <tr class="rv"><td><b>Stall detection</b></td><td>duty applied and no encoder motion for 0.4 s → fault, motors released</td><td><span class="tag cad">Implemented</span></td><td class="v">threshold stored on the robot (stallms 400)</td></tr>
+    <tr class="rv"><td><b>Software limits</b></td><td>out-of-range targets refused; warning near a limit</td><td><span class="tag real">Robot</span></td><td class="v">Z held at its limits in robot logs (soft_min / soft_max); warning in the real screenshot</td></tr>
+    <tr class="rv"><td><b>Homing direction check</b></td><td>homing fails if the opposite switch is met first</td><td><span class="tag real">Robot</span></td><td class="v">seen in the robot logs; the start with Z resting on its top switch is now tolerated (simulator)</td></tr>
+    <tr class="rv"><td><b>Motors start disabled</b></td><td>nothing moves without enable</td><td><span class="tag real">Robot</span></td><td class="v">state DISABLED at every power-up in the robot logs</td></tr>
+    <tr class="rv"><td><b>STOP and Esc, jog dead-man</b> (300 ms)</td><td>stop from any channel; jog stops without heartbeat</td><td><span class="tag sim">Simulator</span></td><td class="v">stop command answered ok on the robot; no log of the pendant STOP or of the dead-man</td></tr>
+    <tr class="rv"><td><b>No homing without a switch</b></td><td>homing is not started if the home switch reads as unplugged</td><td><span class="tag sim">Simulator</span></td><td class="v">not provoked on the robot</td></tr>
+    <tr class="rv"><td><b>Keep-out zone over the base</b> (below 37 mm); <b>singularity</b> (3°)</td><td>Cartesian targets refused</td><td><span class="tag sim">Simulator</span></td><td class="v">unit tests</td></tr>
+    <tr class="rv"><td><b>Following error; watchdog</b> on the control task</td><td>fault or stop</td><td><span class="tag cad">Implemented</span></td><td class="v">not tested</td></tr>
+    <tr class="rv"><td><b>Hardware emergency stop</b></td><td>—</td><td><span class="tag ph">None</span></td><td class="v">the 12 V supply is cut by hand</td></tr>
+  </table>
+  <div class="foot rv" style="margin-top:auto">
+    <span class="src">Status column: robot logs and the SIMULATOR (same firmware built for the PC)</span>
+  </div>
+  <aside class="notes">La columna «Checked on» dice dónde se ha comprobado cada protección: en el robot, en el simulador, o solo programada. La detección de calado suelta los motores si hay tensión y el encoder no se mueve durante 0,4 segundos. El vigilante y el error de seguimiento están programados, sin prueba. No hay parada de emergencia por hardware: los 12 voltios se cortan a mano.</aside>
+</section>

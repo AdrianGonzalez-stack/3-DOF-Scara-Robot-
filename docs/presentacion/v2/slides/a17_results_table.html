@@ -1,0 +1,26 @@
+<!-- A17 · Measured results at a glance (tabla). Guion: guion/03_anexos.md, A17. Estilos: a11_ff_terms.html. -->
+<section style="--zf:1.25" class="st full zf x2" data-family="Control" data-annex="Measured results at a glance"
+         data-title="Measured results at a glance" data-desc="One table per joint: step, tracking, three joints, stacking">
+  <div class="eyebrow rv"><b>A17</b> · Control · all the results in one table</div>
+  <h2 class="h rv">Measured results at a glance</h2>
+  <!-- informe/report_v2/sections/05_curves.tex, Tabla tab:results (filas 1–6) · fig/figure_data.json: j1_ff 2.909 → 0.673; z_track 0.338;
+       j3_ff 8.87 → 0.52; trio máx. 0.73° / 0.42 mm / 2.24°; j1_z_step, j3_step · docs/imagenes_2026-12-13/graficas/numeros_apilado.json:
+       max_err 0.38° / 0.368 mm / 1.507°; err_at_grip ≤ 0.197° / 0.155 mm / 0.157°. -->
+  <table class="tbl t2 dense">
+    <tr class="rv"><th>Test</th><th class="n">J1 base</th><th class="n">J2 column (Z)</th><th class="n">J3 elbow</th></tr>
+    <tr class="rv"><td>Profile speed</td><td class="n">40 °/s</td><td class="n">4.0 mm/s</td><td class="n">49 °/s</td></tr>
+    <tr class="rv"><td>Step, simulation gains <span class="src">· overshoot / settling</span></td><td class="n">13 % / 3.8 s</td><td class="n">8 % / 2.2 s</td><td class="n">20 % / 2.9 s</td></tr>
+    <tr class="rv"><td>Step, gains tuned on the robot</td><td class="n">0 % / 0.60 s</td><td class="n">0 % / 1.0 s</td><td class="n">0 % / 0.85 s</td></tr>
+    <tr class="rv"><td>Maximum tracking error <span class="src">· first → final settings</span></td><td class="n">2.9° → 0.67°</td><td class="n">— → 0.34 mm</td><td class="n">8.9° → 0.5°</td></tr>
+    <tr class="rv"><td>Error at rest after a move</td><td class="n">0.18°</td><td class="n">0.09 mm</td><td class="n">0.4–0.6°</td></tr>
+    <tr class="rv"><td>Three joints at once <span class="src">· maximum error, 30 to 100 %</span></td><td class="n">0.73°</td><td class="n">0.42 mm</td><td class="n">2.2°</td></tr>
+    <tr class="rv"><td>Stacking run at 100 % <span class="src">· maximum error</span></td><td class="n">0.38°</td><td class="n">0.37 mm</td><td class="n">1.51°</td></tr>
+    <tr class="rv best"><td>Stacking run <span class="src">· error when gripping and releasing</span></td><td class="n">≤ 0.20°</td><td class="n">≤ 0.16 mm</td><td class="n">≤ 0.16°</td></tr>
+  </table>
+  <p class="x2-note rv">A dash is a test not recorded. Steps: J1 and Z on 13/12 (duty limit 0.95, dead-band settling); J3 on 08/12 (0.35, 2 % band). Tracking, rest and three-joint rows: J1 and Z with the simulation PID gains (the tuned ones were stored later, at 21:59, and those tests were not repeated). Stacking rows: stored gains. All errors are reference minus encoder.</p>
+  <div class="foot end rv">
+    <b>The report's results table plus two rows from the stacking run.</b>
+    <span class="src">Source: report, Section 5 results table; apilar_2206.log; 08/12 (J3 steps) and 13/12 · MEASURED</span>
+  </div>
+  <aside class="notes">Es la tabla de resultados del informe con dos filas más del apilado. Para leerla bien hay que saber con qué ganancias se midió cada fila: los escalones comparan las de simulación con las ajustadas; el seguimiento y los tres ejes a la vez son anteriores al guardado de las nuevas; el apilado ya las lleva. El dato más útil para la tarea es la última fila.</aside>
+</section>

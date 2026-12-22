@@ -1,0 +1,25 @@
+<!-- A12c · Z and J1 following the profile at full speed (figura + 3 viñetas). Guion: guion/03_anexos.md, A12 (vista añadida). -->
+<section class="st full x2" data-title="Z and J1 following the profile at full speed">
+  <div class="eyebrow rv"><b>A12c</b> · Control · tracking</div>
+  <h2 class="h rv">Z and J1 following the profile at full speed</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/tracking.png" alt="Tracking of Z over its working stroke and of J1 over its window: reference, position and error">
+      <figcaption>
+        <b>Reference, position and error of Z (12 ↔ 246.6 mm) and J1 (152 ↔ 199°).</b>
+        <span class="src">Source: z_recorrido_completo_vmax4b.log, j1_lazo_cerrado_kv0.022.log · MEASURED</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <!-- fig/figure_data.json: z_track (0.338 sube, 0.199 baja, 58.7 s, 0.87 / 0.82) · j1_track 0.673° · j1_pid: z230_sim 0.81°, z230_kp12 0.31°.
+           sections/05_curves.tex: 47° en unos 1.3 s, 0.18° en reposo, zona muerta 0.2° ≈ 1.2 mm en la punta (corregido a 1.3: 0.2° × 385 mm = 1.34 mm, 14/12); el texto del informe dice
+           «0.8 to 1.2°» para las rampas con ganancias de simulación (figure_data: 0.81° en el registro de la figura). -->
+      <ul class="list">
+        <li class="rv"><b>Z</b> at 4.0 mm/s, 58.7 s each way. Maximum error 0.34 mm going up and 0.20 mm going down, at a mean duty of 0.87 and 0.82.</li>
+        <li class="rv"><b>J1</b> at 40 °/s, about 1.3 s per crossing. Maximum error 0.67°; at rest it stays 0.18° from the target, inside its 0.2° dead band (about 1.3 mm at the tip of the stretched arm).</li>
+        <li class="rv"><b>Gains.</b> Both with the final feedforward and the simulation PID gains. The J1 ramps repeated with Z at 230 mm and the gripper mounted: 0.81° with those gains, 0.31° with the ones stored later. The Z stroke was not repeated.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Z recorre su carrera útil a velocidad máxima y J1 cruza su ventana a 40 grados por segundo. El error de Z no pasa de un tercio de milímetro. J1 se queda a 0,18 grados del destino al parar porque su zona muerta es de 0,2. Son con las ganancias de simulación; repetidas con la pinza montada, las rampas de J1 dieron 0,81 grados con esas (el informe dice entre 0,8 y 1,2 según la repetición) y 0,31 con las guardadas después.</aside>
+</section>

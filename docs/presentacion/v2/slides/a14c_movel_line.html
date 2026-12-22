@@ -1,0 +1,26 @@
+<!-- A14c · Straight-line move over 363 mm (figura + 3 viñetas). Guion: guion/03_anexos.md, A14 (vista añadida). -->
+<section class="st full x2" data-title="Straight-line move over 363 mm">
+  <div class="eyebrow rv"><b>A14c</b> · Kinematics · movel against movej</div>
+  <h2 class="h rv">Straight-line move over 363 mm</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/movel_recta.png" alt="A 363 mm line with movel and with movej: tip path in plan and perpendicular deviation along the line">
+      <figcaption>
+        <b>Tip path in plan and deviation from the line, with movel and with movej.</b>
+        <span class="src">Source: straight-line demo log. Tip position computed from the encoders, not measured from outside · MEASURED</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <!-- docs/imagenes_2026-12-13/graficas/numeros_movel.json, movel_demo_2215.log: line_mm 363.2; A (−376.0, 80.3), B (−222.1, −248.7);
+           movel 1.97 y 2.86 mm (eficaz 0.99 y 1.08), referencia ≤ 0.03 mm, 13.88 y 14.08 s; movej 59.74 y 58.70 mm, 1.36 y 1.46 s.
+           Dato corregido: movej ~1.4 s (no 1.2 s). -->
+      <ul class="list">
+        <li class="rv"><b>Longest line inside the joint limits:</b> 363 mm, from (−376, 80) to (−222, −249) mm and back.</li>
+        <li class="rv"><b>movel:</b> the tip stays within 2.9 mm of the line (2.0 mm on the way out; about 1.0 mm RMS). The path the planner asks for is within 0.03 mm: the deviation is tracking error of the joints.</li>
+        <li class="rv"><b>movej</b> between the same two points: the tip leaves the line by 60 mm. The price of the straight line is time: 13.9 and 14.1 s per leg against about 1.4 s.</li>
+      </ul>
+      <p class="small rv">Backlash and bending are not included: the deviation is what the encoders see.</p>
+    </div>
+  </div>
+  <aside class="notes">Con el movimiento articular la punta hace un arco de seis centímetros. Con el lineal, la placa resuelve la cinemática inversa en cada ciclo y la punta queda a menos de tres milímetros de la recta. La trayectoria pedida es recta a tres centésimas; lo demás es error de seguimiento. Es diez veces más lento: unos 14 segundos frente a 1,4. La desviación sale de los encoders, no incluye holguras ni flexión.</aside>
+</section>

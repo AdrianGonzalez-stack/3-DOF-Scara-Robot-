@@ -1,0 +1,79 @@
+\section{CAD: own design and what we had to change}\label{sec:cad}
+
+The assignment suggests adapting an existing arm. We designed ours from scratch in Solid Edge around the DC
+gearmotors.\todo{the team's own reason for designing from scratch: see MISSING.md} A printed base turns J1 through a
+64/21 ring gear on needle thrust bearings; guide shafts and the lead screw carry the elbow block up and down; a GT2
+belt inside that block drives the forearm, which holds the gripper. Selected drawings are in Annex~\ref{anx:drawings}.
+
+\paragraph{Printing.} All parts are PETG at 0.20\,mm layers. The slicing plan gives 12 plates, 69\,h and 2.0\,kg, with
+four profiles by function: 3 walls and 10\,\% infill for the large structural parts, 4 walls and 25\,\% where bearings
+and captive nuts are clamped, 6 walls and 60\,\% for the gears so that the teeth come out solid, and 4 walls and
+40\,\% for the small precise parts. The elbow block and its cover are 310\,mm long and do not fit a
+256\,mm bed, so they were sliced for a larger printer.
+
+\paragraph{Iterations.} No part worked first time in the places where the CAD did not contain something real: a
+connector, a cable, the lever of a switch, or the tolerance of a printed fit. Table~\ref{tab:iterations} lists the
+changes; Figures~\ref{fig:actuator}--\ref{fig:parts} show the three that cost us most time.
+
+\begin{table}[H]\centering\small
+\caption{CAD iterations: what was changed and why.}\label{tab:iterations}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth} >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X@{}}\toprule
+Part & Problem found & Change \\\midrule
+Base lid (new) & J1 had nowhere to mount its two limit switches; the elbow motor sweeps most of the base top &
+  Lid in two halves (it has to fit the printer bed) with two switch seats adjustable by $\pm15^\circ$, outside the
+  swept radius \\
+J1 switch actuator v1\,→\,v3 & v2 (re-modelled in Solid Edge, taller, straight inner face) jammed at the home switch:
+  its arm passed over the connector end of the switch board with only 10.4\,mm free, and the skirt rubbed the board
+  corner & v3: the arm goes round the boards on an arc and reaches the skirt from the side; skirt concentric with J1
+  again, with 20$^\circ$ entry ramps. Both switches now trip on every pass \\
+Gripper v1\,→\,v2 & Three stops met at once, so the fingers never closed; about 3.7\,N per jaw & New rack-and-pinion
+  (module 1.5, 18 teeth): one finger-to-finger stop, 36\,mm opening, about 6.5\,N per jaw \\
+Pinion v2\,→\,v2.2 & The 42\,mm hub could not pass the 31.2\,mm mouth of the housing; printed in PETG it still
+  did not go in with 0.3\,mm clearance & Disc with two ears, 0.6\,mm clearance; the stock servo horn is pressed into a
+  pocket, no screws \\
+Gripper housing v2.1\,→\,v2.3 & With the servo mounted the pinion rubbed inside its chamber and the SG90 could not turn
+  it: loose, the pinion centres itself; fixed to the servo shaft, 0.5\,mm of misalignment is enough to touch & Chamber
+  opened to a single cylinder of radius 22.5\,mm: wall clearance 0.6\,→\,1.6\,mm, narrow mouth and cone removed; only
+  the housing was reprinted \\
+J3 belt tensioner & The 300\,mm belt is longer than the 291\,mm path and the centre distance is fixed in parts
+  already printed; a first tensioner limited J3 to $-102^\circ$ & S-shaped tensioner with two 608 bearings on the lower
+  belt run, mounted on existing holes \\
+Base shims & The Z motor hangs under the base with a nominal 2.5\,mm to the table; on the real robot it touched &
+  Four printed corner shims lift the base 5\,mm (7.5\,mm nominal clearance) \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[height=5.4cm]{cad_actuator_problem_en}\hspace{0.02\linewidth}%
+\includegraphics[height=5.4cm]{cad_actuator_v3_en}
+\caption{J1 switch actuator. Left: section of v2 over the home switch; the arm leaves 10.4\,mm above the
+board, less than a plugged connector. Right: plan of v3 (solid) over v2 (dashed); blue is new material.
+\src{Source: CAD.}}\label{fig:actuator}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.93\linewidth]{cad_gripper_v23_en}
+\caption{Gripper housing, section through the pinion chamber: v2.1 as printed (left) and v2.3 (right), with the removed
+material in green. Pinion in orange, servo horn in yellow; clearances in mm. \src{Source: CAD.}}\label{fig:gripper}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[height=4.2cm]{cad_lid}\hfill
+\includegraphics[height=4.2cm]{cad_tensor}\hfill
+\includegraphics[height=4.2cm]{cad_shim}
+\caption{Left: base lid with the two J1 switches and the actuator. Centre: J3 belt with the S-shaped tensioner inside
+the elbow. Right: clearance of the Z motor without and with the 5\,mm shims. \src{Source: CAD.}}\label{fig:parts}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.235\linewidth,height=3.4cm,keepaspectratio]{photo_j1_lid}\hfill
+\includegraphics[width=0.235\linewidth,height=3.4cm,keepaspectratio]{photo_gripper_cube}\hfill
+\includegraphics[width=0.235\linewidth,height=3.4cm,keepaspectratio]{photo_elbow}\hfill
+\includegraphics[width=0.235\linewidth,height=3.4cm,keepaspectratio]{photo_base_shim}
+\caption{The same parts on the built robot: J1 actuator v3 on the base lid with both
+switches; gripper with housing v2.3 holding a 25\,mm cube; elbow without its cover, with the belt and the tensioner;
+shim under a base corner. \src{Source: photographs of the robot; background and table retouched with AI (Gemini), parts unchanged.}}\label{fig:photos}
+\end{figure}
+
+\paragraph{CAD and robot.} The joint limits and the gripper angles stored in the firmware are the ones measured on the robot.

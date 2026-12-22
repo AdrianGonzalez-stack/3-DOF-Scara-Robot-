@@ -1,0 +1,28 @@
+<!-- CHARLA 8 (opcional, transición a la demo) · guion/01_principal.md §8. Fuentes: por cubo 33,9 / 35,9 / 46,4 s:
+     docs/imagenes_2026-12-13/graficas/numeros_apilado.json compare.per_cube_s_100; 119 s: informe/report_v2/sections/07 l.31, l.35
+     (registro 118,8 s); Z en movimiento 91,8 %: numeros_apilado.json speed.z.moving_pct; orden 3, 2, 1: sections/07 l.13–15.
+     Gráfica: assets/graficas/apilado_xy_fases.png (apilar_2206.log). Si sobra tiempo se quita: basta borrar este archivo. -->
+<section class="st full" data-title="Live demo · three cubes">
+  <div class="eyebrow rv"><b>08</b> · Demo</div>
+  <h2 class="h rv">Live: three cubes in about two minutes</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/apilado_xy_fases.png" alt="Tip path in plan view and time of each phase per cube, measured">
+      <figcaption>
+        <span class="src">MEASURED on the robot, run at 100 % speed. Tip path computed from the encoders. Today's time depends on the starting height of Z.</span>
+      </figcaption>
+    </figure>
+    <div class="txt" style="zoom:1.35">
+      <ul class="list">
+        <li class="rv"><b>Farthest cube first:</b> a carried cube never crosses a waiting one</li>
+        <li class="rv"><b>Z is the slow axis:</b> it moves 92 % of the run</li>
+        <li class="rv"><b>Measured:</b> 33.9, 35.9, 46.4 s per cube; 119 s</li>
+      </ul>
+      <div class="mores rv">
+        <a class="more" data-go="a13">Stacking time · @A</a>
+        <a class="more" data-go="a14b">Task points · @A</a>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Ahora lo vais a ver apilar tres cubos. Fijaos en dos cosas. Coge primero el cubo más lejano, para que un cubo en la pinza nunca pase sobre otro que espera. Y mirad la columna: Z es el eje lento y se mueve casi todo el tiempo. La pasada que medimos duró ciento diecinueve segundos.</aside>
+</section>

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-scara-pc"
+version = "1.0.0"
+description = "Software de PC del robot SCARA R-P-R: robotctl, simuladores, GUI, análisis y herramientas CAD"
+requires-python = ">=3.11"
+dependencies = [
+  "pyserial==3.5",
+  "numpy==2.4.6",
+  "scipy==1.17.1",
+  "pandas==3.1.0",
+  "matplotlib==3.11.2",
+  "PyYAML==6.0.3",
+  "sympy==1.14.0",
+  "pillow==13.0.0",
+  "shapely==2.2.0",
+]
+
+[project.optional-dependencies]
+cad = ["cadquery==2.8.0", "pypdf==7.0.0"]
+test = ["pytest==9.1.1"]
+mando = ["pygame"]
+
+[project.scripts]
+robotctl = "robotctl.cli:main"
+
+[tool.setuptools]
+packages = ["robotctl", "sim", "gui", "analysis", "cad_tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "cad: usa el STEP real del ensamblaje (cad/As_Base_STEP.stp)",
+  "slow: pruebas largas (Monte Carlo completo)",
+]

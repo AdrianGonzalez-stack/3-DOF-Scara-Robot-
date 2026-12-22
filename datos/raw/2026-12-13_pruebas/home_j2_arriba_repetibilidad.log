@@ -1,0 +1,170 @@
+21:13:02.771 >>> stream off
+21:13:02.824 <<< ok
+21:13:02.824 >>> lim
+21:13:02.886 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+21:13:02.886 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+21:13:02.886 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+21:13:02.886 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=0 nivel=1 conectado=si
+21:13:02.886 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+21:13:02.887 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+21:13:02.898 <<< ok pulsados=0 active_low=1
+21:13:02.898 >>> en
+21:13:02.949 <<< ok
+21:13:02.949 <<< evt ctrl taken usb
+21:13:02.949 >>> speed 100
+21:13:03.012 <<< ok speed=100
+21:13:03.012 >>> move j2 125
+21:13:03.073 <<< ok t=30.62
+21:13:03.073 <<< evt robot state MOVING
+21:13:33.853 <<< evt robot move_done settled=1
+21:13:33.853 <<< evt robot state READY
+21:13:33.853 <<< evt ctrl released usb
+21:13:34.913 >>> home j2
+21:13:34.975 <<< ok
+21:13:34.975 <<< evt ctrl taken usb
+21:13:34.975 <<< evt robot state HOMING
+21:14:07.695 <<< evt j2 home_done off=253.900 shift=0.1993
+21:14:07.695 <<< evt robot state MOVING
+21:14:10.191 <<< evt j2 move_done pos=246.395 err=-0.205
+21:14:10.191 <<< evt ctrl released usb
+21:14:10.191 <<< evt robot state READY
+21:14:11.196 >>> lim
+21:14:11.258 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+21:14:11.258 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+21:14:11.258 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+21:14:11.258 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=0 nivel=1 conectado=si
+21:14:11.258 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+21:14:11.258 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+21:14:11.259 <<< ok pulsados=0 active_low=1
+21:14:11.259 >>> move j2 125
+21:14:11.320 <<< ok t=30.64
+21:14:11.320 <<< evt ctrl taken usb
+21:14:11.320 <<< evt robot state MOVING
+21:14:41.906 <<< evt robot move_done settled=1
+21:14:41.968 <<< evt robot state READY
+21:14:41.968 <<< evt ctrl released usb
+21:14:42.968 >>> home j2
+21:14:43.031 <<< ok
+21:14:43.031 <<< evt ctrl taken usb
+21:14:43.031 <<< evt robot state HOMING
+21:15:15.610 <<< evt j2 home_done off=253.900 shift=0.0189
+21:15:15.610 <<< evt robot state MOVING
+21:15:17.611 <<< evt j2 move_done pos=245.495 err=-1.105
+21:15:17.611 <<< evt ctrl released usb
+21:15:17.611 <<< evt robot state READY
+21:15:18.673 >>> lim
+21:15:18.734 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+21:15:18.734 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+21:15:18.734 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+21:15:18.734 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=0 nivel=1 conectado=si
+21:15:18.734 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+21:15:18.734 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+21:15:18.734 <<< ok pulsados=0 active_low=1
+21:15:18.736 >>> move j2 125
+21:15:18.798 <<< ok t=30.66
+21:15:18.798 <<< evt ctrl taken usb
+21:15:18.798 <<< evt robot state MOVING
+21:15:49.425 <<< evt robot move_done settled=1
+21:15:49.425 <<< evt robot state READY
+21:15:49.425 <<< evt ctrl released usb
+21:15:50.486 >>> home j2
+21:15:50.548 <<< ok
+21:15:50.548 <<< evt ctrl taken usb
+21:15:50.548 <<< evt robot state HOMING
+21:16:22.646 <<< evt j2 home_done off=253.900 shift=-0.1993
+21:16:22.646 <<< evt robot state MOVING
+21:16:24.647 <<< evt j2 move_done pos=245.478 err=-1.122
+21:16:24.647 <<< evt ctrl released usb
+21:16:24.647 <<< evt robot state READY
+21:16:25.708 >>> lim
+21:16:25.770 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+21:16:25.770 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+21:16:25.770 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+21:16:25.770 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=0 nivel=1 conectado=si
+21:16:25.770 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+21:16:25.771 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+21:16:25.771 <<< ok pulsados=0 active_low=1
+21:16:25.772 >>> move j2 125
+21:16:25.832 <<< ok t=30.66
+21:16:25.832 <<< evt ctrl taken usb
+21:16:25.832 <<< evt robot state MOVING
+21:16:56.441 <<< evt robot move_done settled=1
+21:16:56.441 <<< evt robot state READY
+21:16:56.441 <<< evt ctrl released usb
+21:16:57.500 >>> home j2
+21:16:57.563 <<< ok
+21:16:57.563 <<< evt ctrl taken usb
+21:16:57.563 <<< evt robot state HOMING
+21:17:29.584 <<< evt j2 home_done off=253.900 shift=0.1441
+21:17:29.584 <<< evt robot state MOVING
+21:17:32.075 <<< evt j2 move_done pos=246.397 err=-0.203
+21:17:32.075 <<< evt ctrl released usb
+21:17:32.075 <<< evt robot state READY
+21:17:33.078 >>> lim
+21:17:33.140 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+21:17:33.140 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+21:17:33.141 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+21:17:33.141 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=0 nivel=1 conectado=si
+21:17:33.141 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+21:17:33.141 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+21:17:33.141 <<< ok pulsados=0 active_low=1
+21:17:33.141 >>> move j2 125
+21:17:33.203 <<< ok t=30.64
+21:17:33.203 <<< evt ctrl taken usb
+21:17:33.203 <<< evt robot state MOVING
+21:18:03.824 <<< evt robot move_done settled=1
+21:18:03.824 <<< evt robot state READY
+21:18:03.824 <<< evt ctrl released usb
+21:18:04.883 >>> home j2
+21:18:04.946 <<< ok
+21:18:04.946 <<< evt ctrl taken usb
+21:18:04.946 <<< evt robot state HOMING
+21:18:36.853 <<< evt j2 home_done off=253.900 shift=-0.0525
+21:18:36.853 <<< evt robot state MOVING
+21:18:38.851 <<< evt j2 move_done pos=245.455 err=-1.145
+21:18:38.851 <<< evt ctrl released usb
+21:18:38.852 <<< evt robot state READY
+21:18:39.856 >>> lim
+21:18:39.917 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+21:18:39.917 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+21:18:39.917 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+21:18:39.917 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=0 nivel=1 conectado=si
+21:18:39.917 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+21:18:39.917 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+21:18:39.917 <<< ok pulsados=0 active_low=1
+21:18:39.918 >>> move j2 125
+21:18:39.979 <<< ok t=30.65
+21:18:39.979 <<< evt ctrl taken usb
+21:18:39.979 <<< evt robot state MOVING
+21:19:10.629 <<< evt robot move_done settled=1
+21:19:10.629 <<< evt robot state READY
+21:19:10.629 <<< evt ctrl released usb
+21:19:11.631 >>> home j2
+21:19:11.693 <<< ok
+21:19:11.693 <<< evt ctrl taken usb
+21:19:11.693 <<< evt robot state HOMING
+21:19:43.420 <<< evt j2 home_done off=253.900 shift=0.0195
+21:19:43.420 <<< evt robot state MOVING
+21:19:45.862 <<< evt j2 move_done pos=246.307 err=-0.293
+21:19:45.862 <<< evt ctrl released usb
+21:19:45.862 <<< evt robot state READY
+21:19:46.921 >>> lim
+21:19:46.984 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+21:19:46.984 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+21:19:46.984 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+21:19:46.984 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=0 nivel=1 conectado=si
+21:19:46.984 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+21:19:46.985 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+21:19:46.985 <<< ok pulsados=0 active_low=1
+21:19:46.985 >>> move j2 125
+21:19:47.045 <<< ok t=30.63
+21:19:47.045 <<< evt ctrl taken usb
+21:19:47.045 <<< evt robot state MOVING
+21:20:17.676 <<< evt robot move_done settled=1
+21:20:17.676 <<< evt robot state READY
+21:20:17.677 <<< evt ctrl released usb
+21:20:17.677 >>> status
+21:20:17.737 <<< # j1 mode=TRACK pos=180.193 ref=180.000 duty=-0.003 homed=1 min=0 max=0 fault=none cal=0
+21:20:17.737 <<< # j2 mode=TRACK pos=124.737 ref=125.000 duty=0.292 homed=1 min=0 max=0 fault=none cal=1
+21:20:17.737 <<< # j3 mode=TRACK pos=0.152 ref=0.152 duty=0.000 homed=1 min=0 max=0 fault=none cal=1
+21:20:17.737 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=off/0.0 prog=- line=0 planner=IDLE

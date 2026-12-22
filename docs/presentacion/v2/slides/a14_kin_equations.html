@@ -1,0 +1,27 @@
+<!-- A14a · Forward and inverse kinematics (figura + ecuaciones + 3 viñetas). Guion: guion/03_anexos.md, A14.
+     Imagen: docs/imagenes_2026-12-13/cad/04_task_layout_plan.png reducida a 1600 px -> assets/anx_kin_layout_plan.png (dibujo 2D del modelo, no foto). -->
+<section class="st full x2" data-family="The stacking task" data-annex="Kinematics, singularity and task points" data-title="Forward and inverse kinematics">
+  <div class="eyebrow rv"><b>A14</b> · Kinematics on the microcontroller</div>
+  <h2 class="h rv">Forward and inverse kinematics, solved on the ESP32</h2>
+  <div class="side">
+    <figure class="fig rv" style="flex:1.25">
+      <img src="assets/anx_kin_layout_plan.png" alt="Plan drawing of the arm at pick 3 (elbow on one side) and at the pile (elbow on the other side)">
+      <figcaption>
+        <span class="tag cad">Drawing from the kinematic model</span>
+        <span class="src">Plan view, nominal points of the table map · CAD / model, not a photograph</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <!-- informe/report_v2/sections/06_extras.tex (ecuaciones, det J = L1·L3·sin θ3, 3°, cada ciclo de control) · docs/KINEMATICS.md
+           · firmware/include/geometry.h: GEOM_L1 200.000, GEOM_L3 184.980 (J3 al centro de la pinza). 200 Hz: HECHOS.md. -->
+      <p class="x2-eq rv" style="font-size:calc(var(--u)*.92)"><b>Forward</b><br>x = L1·cos θ1 + L3·cos(θ1 + θ3)<br>y = L1·sin θ1 + L3·sin(θ1 + θ3)<br>z = d2 + z0<br><b>Inverse</b><br>θ3 = ± arccos[(x² + y² − L1² − L3²) / (2·L1·L3)]<br>θ1 = atan2(y, x) − atan2(L3·sin θ3, L1 + L3·cos θ3)</p>
+      <ul class="list">
+        <li class="rv"><b>Two signs of θ3, two elbow sides:</b> the picks use one and the pile the other; a Cartesian move keeps the current side.</li>
+        <li class="rv"><b>Singularity:</b> det J = L1·L3·sin θ3 vanishes with the arm stretched; Cartesian moves are refused within 3° of that pose.</li>
+        <li class="rv"><b>Solved at every control tick</b> (200 Hz): that is what allows straight-line moves and Cartesian jog.</li>
+      </ul>
+      <p class="small rv">L1 = 200 mm · L3 = 184.98 mm (joint 3 to the centre of the gripper)</p>
+    </div>
+  </div>
+  <aside class="notes">Es la cinemática de un brazo plano de dos eslabones más la altura. El signo del codo elige el lado: cogidas y pila usan codos distintos. Cerca del brazo estirado el determinante se anula y el firmware rechaza el movimiento cartesiano. El dibujo sale del modelo cinemático, no es una foto. El jog cartesiano está implementado pero no probado en el robot; las rectas sí.</aside>
+</section>

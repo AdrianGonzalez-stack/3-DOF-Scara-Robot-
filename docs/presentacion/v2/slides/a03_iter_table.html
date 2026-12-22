@@ -1,0 +1,24 @@
+<!-- A3a · Iteraciones de diseño. Guion: guion/03_anexos.md, A3.
+     Fuente: informe/report_v2/sections/02_cad.tex, Tabla tab:iterations (las siete filas y sus cotas) y párrafo «Where the CAD was
+     wrong» (241° frente a 191,3°; 246,6 mm frente a 258 mm; 72° frente a 59°). El motivo del rediseño v1 → v2 del accionador no consta
+     (MISSING.md §3): la fila solo cuenta v2 → v3. -->
+<section style="--zf:1.2" class="st full zf" data-family="Design and cost" data-annex="Design iterations: what we changed and why"
+         data-title="What we changed and why">
+  <div class="eyebrow rv"><b>A3</b> · Design and cost · CAD iterations</div>
+  <h2 class="h rv">Design iterations: where the CAD was missing something real</h2>
+  <table class="tbl" style="font-size:calc(var(--u)*1.25)">
+    <tr class="rv"><th style="width:17%">Part</th><th style="width:41%">Problem found on the robot</th><th>Change</th></tr>
+    <tr class="rv"><td><b>Base lid</b> (new part)</td><td>J1 had nowhere to mount its two limit switches</td><td>Lid in two halves with two switch seats, adjustable by ±15°</td></tr>
+    <tr class="rv"><td><b>J1 switch actuator</b> v2 → v3</td><td>Arm passed 10.4 mm above the switch board, less than a plugged connector; skirt rubbed the board corner</td><td>Arm goes round the boards on an arc; 20° entry ramps. Both switches trip on every pass</td></tr>
+    <tr class="rv"><td><b>Gripper</b> v1 → v2</td><td>Three stops met at once, fingers never closed; about 3.7 N per jaw</td><td>New rack and pinion (module 1.5, 18 teeth), 36 mm opening, about 6.5 N per jaw</td></tr>
+    <tr class="rv"><td><b>Pinion</b> v2 → v2.2</td><td>42 mm hub could not pass the 31.2 mm mouth of the housing</td><td>Disc with two ears, 0.6 mm clearance; stock servo horn pressed into a pocket</td></tr>
+    <tr class="rv"><td><b>Gripper housing</b> v2.1 → v2.3</td><td>Pinion rubbed in its chamber once fixed to the servo; the SG90 could not turn it</td><td>Single cylindrical chamber of radius 22.5 mm: wall clearance 0.6 → 1.6 mm</td></tr>
+    <tr class="rv"><td><b>J3 belt tensioner</b></td><td>300 mm belt on a 291 mm path; a first tensioner limited J3 to −102°</td><td>S-shaped tensioner with two 608 bearings on existing holes</td></tr>
+    <tr class="rv"><td><b>Base shims</b></td><td>Z motor under the base touched the table (2.5 mm nominal)</td><td>Four corner shims lift the base 5 mm (7.5 mm nominal)</td></tr>
+  </table>
+  <div class="foot rv" style="margin-top:auto">
+    <span class="src">Source: report, Section 2, table of CAD iterations · dimensions from the CAD</span>
+    <div class="mores"><a class="more" data-go="iter_cad">Actuator v3 in CAD · @A</a><a class="more" data-go="iter_housing">Housing v2.3 in CAD · @A</a></div>
+  </div>
+  <aside class="notes">Ninguna pieza salió bien a la primera donde el CAD no tenía algo real, como un conector, la palanca de un final de carrera o la tolerancia de un ajuste impreso. Si preguntan por una en concreto, las cotas están en la fila.</aside>
+</section>

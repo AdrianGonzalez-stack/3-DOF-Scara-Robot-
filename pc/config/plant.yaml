@@ -1,0 +1,80 @@
+# Modelo físico del robot para la simulación (SIL C++ y simulador Python).
+# Todo lo marcado ESTIMADO / TODO(HW) se calibra con datos reales: pc/analysis/fit_plant.py
+# Procedencia: CAD = docs/cad/medidas_cad.md · TIP = valor típico de catálogo · EST = estimación
+vs: 12.0                 # V, fuente de laboratorio
+substep_us: 250          # paso de integración de la planta
+seed: 1
+servo_speed_deg_s: 600   # SG90 ~0,1 s/60° (TIP)
+
+defaults:                # motor JGB37-520 12 V (TIP, ESTIMADO, TODO(HW))
+  R: 3.0                 # ohm
+  L: 0.0015              # H
+  Ke: 0.0111             # V·s/rad  (≈10000 rpm en vacío a 12 V en el eje del motor)
+  Kt: 0.0111             # N·m/A
+  Jm: 2.0e-6             # kg·m² rotor + reductora (lado motor)
+  bm: 1.0e-6             # N·m·s/rad
+  Tcm: 0.001             # N·m Coulomb lado motor
+  static_factor: 1.3
+  gear_ratio: 30.0       # PENDING:t07 reducción real del JGB37 (EJEMPLO 1:30; cal mide las cuentas por unidad)
+  gear_eff: 0.7
+  cpr: 44                # PENDING:t07 cuentas x4 por vuelta de motor (11 PPR típicos, sin medir)
+  ipeak: 3.2             # A, TB6612 pico por canal (un canal: J1 y J2)
+  icont: 1.2             # A, TB6612 continuo por canal
+  sw_hyst: 0.2
+  bounce_ms: 2.0
+  hard_margin: 3.0
+  enc_sign: 1
+  mot_sign: 1
+  active_low: 1          # medido el 08/11/2026: pulsado = BAJO (= LIMIT_ACTIVE_LOW 1 de config.h)
+
+axes:
+  j1:
+    trans_ratio: 3.047619   # CAD: corona 64 / piñón 21
+    Jload: 0.0436           # kg·m², CAD (ESTIMADO con PLA relleno 45 %)
+    Tcout: 0.08             # N·m rozamiento rodamientos axiales (EST)
+    backlash: 0.3           # deg holgura del engranaje (EST)
+    sw_min: 153.6           # finales de la tapa de la base (D17) = homeoff del firmware (TODO(HW): t06)
+    sw_max: 196.7
+    q0: 175.0               # dentro de la ventana entre finales
+  j2:
+    linear: 1
+    lead_mm: 8.0            # PENDING:t07 avance del husillo: TR8x8 (8) o TR8x2 (2; Z no cae con el motor libre, 08/11)
+    screw_eff: 0.6          # EST (TR8x8 ~0,6; TR8x2 ~0,35)
+    Jload: 1.10             # kg, CAD: carro + antebrazo + pinza (ESTIMADO)
+    gravity_mass: 1.10
+    Tcout: 4.0              # N rozamiento de las guías (EST)
+    backlash: 0.05          # mm (EST)
+    # J2 = driver 1, canal B (un solo canal desde el 08/11/2026): hereda ipeak 3,2 A / icont 1,2 A de defaults
+    sw_min: 0.0
+    sw_max: 244.6           # CAD z_travel - 2 (EJEMPLO)
+    q0: 120.0
+  j3:
+    trans_ratio: 2.75       # Relación de J3: 2,75 provisional (pestañas 44/16); 3,00 esperada (GT2 20/60). PENDING:t07
+    Jload: 0.0058           # kg·m², CAD (ESTIMADO)
+    Tcout: 0.03             # N·m (EST)
+    backlash: 0.2           # deg (EST)
+    belt_tau: 0.004         # s elasticidad de la correa como retardo (EST)
+    ipeak: 6.4              # J3 = driver 2, canales A+B en paralelo (desde el 08/11/2026)
+    icont: 2.4
+    sw_min: -117.5          # EJEMPLO = homeoff j3 del firmware; fuera de theta3_min del CAD (-116,99): ver PROPUESTAS_FIRMWARE P1
+    sw_max: 116.0
+    q0: 60.0
+
+# Velocidad REAL de Z en lazo abierto, medida con t12_z_ciclo el 08/11/2026 (datos/raw/consola/sesion.log;
+# informe/tablas/z_ciclo.csv la regenera build_results). En CUENTAS/s: no se pasa a mm/s hasta que t07 mida las
+# cuentas por mm (PENDING:t07). La usa pc/sim/task_sim.py para limitar la velocidad de Z en la simulación de la tarea.
+z_medida_t12:
+  fuente: "datos/raw/consola/sesion.log (t12_z_ciclo, 08/11/2026)"
+  carrera_cuentas: 383000          # entre las conmutaciones de "J2 abajo" y "J2 arriba" (±800 entre tramos)
+  cps_por_duty:                    # media de cada tramo [cuentas/s]
+    0.35: {sube: 1838, baja: 1984}
+    0.95: {sube: 5875, baja: 6346}
+  cuentas_por_mm: null             # PENDING:t07 (metro + recorrido en cuentas)
+  # Hipótesis mientras tanto: carrera = la geométrica del CAD (246,6 mm) -> 383000 / 246,6 = 1553 c/mm.
+  # Si los finales actúan antes de los topes (lo esperable), las c/mm reales son MAYORES y Z es aún más lento.
+  cuentas_por_mm_hipotesis: 1553
+
+bluetooth:                  # para la simulación del enlace (EST)
+  latency_ms: 30
+  jitter_ms: 15
+  loss: 0.0

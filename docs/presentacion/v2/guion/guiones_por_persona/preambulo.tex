@@ -1,0 +1,19 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{parskip}
+\definecolor{acento}{RGB}{200,80,30}
+\definecolor{gris}{RGB}{110,110,110}
+\titleformat{\section}{\Large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{acento}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{14pt}{4pt}
+\newcommand{\diapo}[2]{\subsection{Diapositiva #1 · #2}}
+\newcommand{\accion}[1]{{\small\itshape\color{gris}[#1]}\par}
+\newcommand{\pregunta}[1]{\par\medskip\noindent\textbf{#1}\par}
+\raggedright
+\pagestyle{empty}

@@ -1,0 +1,27 @@
+<!-- A20b · What would and would not shorten the task (figura + 3 viñetas). Guion: guion/03_anexos.md, A20.
+     PROPUESTA CALCULADA, NO PROBADA EN EL ROBOT: debe verse en pantalla. -->
+<section class="st full x2" data-title="What would and would not shorten the task">
+  <div class="eyebrow rv"><b>A19b</b> · Proposal · <b>computed, not tested on the robot</b></div>
+  <h2 class="h rv">What would shorten the task: estimates, not tested</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/layout_time_levers.png" alt="Estimated task time in twelve cases, current and proposed layout with program changes, split by kind of segment; computed, not tested on the robot">
+      <figcaption>
+        <b>Estimated task time, current and proposed layout, with three possible changes (A, B, C).</b>
+        <span class="src">Source: docs/mapa_mesa_v2/ (timing model) · COMPUTED — not tested on the robot</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <span class="x2-flag rv">Estimates · computed · not tested on the robot</span>
+      <!-- docs/mapa_mesa_v2/LEEME.md: validación 119.1 s (modelo) frente a 118.8 s (medido); reparto 119.1 / 119.4 s, Z 347 mm en ambas;
+           palancas (propuesta): A + B 101.0 s, C 105.9 s, A + B + C 94.4 s; «ninguna está aplicada ni probada». -->
+      <ul class="list">
+        <li class="rv"><b>Moving the points changes what is seen, not the time:</b> 119.4 s estimated against 119.1 s, because Z travels the same 347 mm.</li>
+        <li class="rv"><b>The timing model reproduces the measured run:</b> 119.1 s computed against 118.8 s measured.</li>
+        <li class="rv"><b>Changes to the PC script, none applied:</b> shorter approaches with Z split from the joint moves (A + B), 101 s; pick supports at three heights (C, two new parts to print), 106 s; all together, 94 s.</li>
+      </ul>
+      <p class="small rv">Some cases fail the clearance check of the script (marked in the figure).</p>
+    </div>
+  </div>
+  <aside class="notes">El tiempo no cambia al mover los puntos, porque lo marca Z, que recorre los mismos milímetros. El modelo de tiempos reproduce la pasada medida con tres décimas de diferencia. Para bajar el tiempo habría que tocar el programa del PC o imprimir soportes escalonados; el cálculo da unos 94 segundos con todo. Nada de esto está aplicado ni probado.</aside>
+</section>

@@ -1,0 +1,27 @@
+<!-- A19b · Programs tab (captura del SIMULADOR + 3 viñetas). Guion: guion/03_anexos.md, A19.
+     Imagen: docs/imagenes_2026-12-13/interfaz/04_programas_apilar.png -> assets/anx_sim_pendant_programs.png. Es del SIMULADOR (HECHOS n.º 9). -->
+<section class="st full x2" data-title="Programs tab">
+  <div class="eyebrow rv"><b>A18b</b> · Teach pendant · programs</div>
+  <h2 class="h rv">Teach pendant: the Programs tab</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/anx_sim_pendant_programs.png" alt="Simulator screenshot of the teach pendant, Programs tab, showing the text of the stored stacking program">
+      <figcaption>
+        <span class="tag sim">Simulator</span>
+        <span class="src">Screenshot: SIMULATOR — not the real robot (UI in Spanish). Programs on the robot: uploaded, not run</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <span class="x2-flag sim rv">Simulator screenshot · not the real robot</span>
+      <!-- docs/imagenes_2026-12-13/interfaz/INDICE.md (apilar 63 líneas; «recta» no se ejecutó en el simulador); HECHOS n.º 13;
+           guion/02_extras.md §1 fila 8 (SIM ejecutado / ROBOT solo leídos); docs/GUIA_CODIGO.md §5 (ProgramRunner). -->
+      <ul class="list">
+        <li class="rv"><b>A program is a text file on the board:</b> one console command per line, plus loops, waits and calls to other programs.</li>
+        <li class="rv"><b>Three are stored:</b> stacking («apilar», 63 lines), a straight line and a gripper test.</li>
+        <li class="rv"><b>Status:</b> only «apilar» has been run, and only in the simulator. On the robot the three were checked by reading them back, not run. The measured stacking was launched from the PC.</li>
+      </ul>
+      <p class="small rv">The stored «apilar» opens the gripper in fewer steps than the PC script: it is not the same run.</p>
+    </div>
+  </div>
+  <aside class="notes">Los programas están guardados en la placa y comprobados leyéndolos de vuelta, pero no los hemos ejecutado en el robot. De los tres, solo el de apilar se ha ejecutado, y solo en el simulador. El apilado medido se lanzó desde el PC con un script, que además abre la pinza de otra manera, así que no es la misma pasada.</aside>
+</section>

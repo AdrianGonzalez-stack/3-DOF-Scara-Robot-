@@ -1,0 +1,26 @@
+<!-- A2a · Transmisiones: calculado frente a medido. Guion: guion/03_anexos.md, A2a.
+     Fuente de la tabla: informe/report_v2/sections/01_selection.tex, Tabla tab:calc (todas las celdas).
+     Medidas a duty 0,95: fig/figure_data.json (z_speed 4,07 / 4,46 mm/s; j1_speed 47,6-49,2 °/s; j3_speed 60,2 / 56,7 °/s).
+     Cuentas: sections/03_sensors.tex (44 × 270 = 11 880; 11 880 × 64/21/360 = 100,57; 11 880/8 = 1485; correa 20/60 → 99,0). -->
+<section class="st full" data-family="Design and cost" data-annex="Transmissions: speed and resolution, calculated and measured"
+         data-title="Calculated against measured">
+  <div class="eyebrow rv"><b>A2</b> · Design and cost · Transmissions</div>
+  <h2 class="h rv">Transmissions: what the numbers predict, what the robot does</h2>
+  <p class="eq rv" style="font-size:calc(var(--u)*1.15)">counts per unit = 44 counts per motor turn × 270 (gearbox) ÷ travel per output turn = 11 880 ÷ travel per turn</p>
+  <table class="tbl" style="font-size:calc(var(--u)*1.4)">
+    <tr class="rv"><th>Joint</th><th>Transmission</th><th>Counts per unit</th><th>Speed at 37 rpm (no load)</th><th>Measured at duty 0.95</th><th>Resolution at the tool</th></tr>
+    <tr class="rv"><td><b>J1 base</b></td><td>printed ring gear 64/21</td><td>100.57 per degree</td><td>73 °/s</td><td>48–49 °/s</td><td>0.07 mm at 385 mm</td></tr>
+    <tr class="rv best"><td><b>J2 column (Z)</b></td><td>lead screw, 8 mm per turn</td><td>1485 per mm</td><td>4.9 mm/s</td><td>4.1 up, 4.5 down mm/s</td><td>0.7 µm</td></tr>
+    <tr class="rv"><td><b>J3 elbow</b></td><td>GT2 belt 20/60</td><td>99.0 per degree</td><td>74 °/s</td><td>57–60 °/s</td><td>0.03 mm at 185 mm</td></tr>
+  </table>
+  <ul class="list" style="margin-top:calc(var(--u)*.8)">
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>Same gearmotor on the three joints</b> (JGB37-520, 1:270, 37 rpm): the transmission alone sets speed and resolution.</li>
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>Z is the slow axis:</b> an 8 mm screw at 37 rpm gives less than 5 mm/s. Resolution is far finer than the task needs.</li>
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>J1 sits further below its no-load value</b> because its figure is a mean over a 58° stroke that includes the start.</li>
+  </ul>
+  <div class="foot rv" style="margin-top:auto">
+    <span class="src">Source: robot · report, Table 1 · MEASURED (duty 0.95 column); the other columns are COMPUTED</span>
+    <a class="more" data-go="trans_speed">Speed against PWM and scale checks · @A</a>
+  </div>
+  <aside class="notes">Las cuentas por unidad salen de 44 cuentas por vuelta de motor, la reductora 1:270 y la transmisión de cada eje. Lo comprobamos con metro en Z y con un folio en J3; la de J1 es teórica y lo decimos. La resolución sobra; lo que falta es velocidad en Z, porque el husillo de 8 milímetros con 37 revoluciones por minuto da menos de 5 milímetros por segundo.</aside>
+</section>

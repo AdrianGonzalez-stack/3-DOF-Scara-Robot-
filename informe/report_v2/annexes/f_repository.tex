@@ -1,0 +1,38 @@
+\clearpage
+\section{Repository structure}\label{anx:repo}
+
+Table~\ref{tab:repo} lists what the project repository contains, so that any part of the work can be inspected. The
+assignment asks for this report, a video and the source code. The code is split into what runs on the robot and what
+runs on the PC, and only the code used in the demonstration is published.
+
+\begin{table}[htbp]\centering\small
+\caption{Contents of the repository (paths from its root). Internal documents are in Spanish.}\label{tab:repo}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth} >{\raggedright\arraybackslash}X@{}}\toprule
+Path & What it is \\\midrule
+\multicolumn{2}{@{}l}{\textit{Code}} \\
+\file{robot_esp32/} & Code that runs on the robot: ESP32 firmware (C++, PlatformIO) with the control task at 200\,Hz,
+  PID and feedforward, encoders, homing, protections, trajectories, kinematics, text protocol, points and programs \\
+\file{pc/} & Code that runs on the PC (Python): serial link and command-line client (\file{robotctl/}), teach pendant
+  with a live twin (\file{gui/}), the stacking task and the straight-line demo (\file{demo/}), and the scripts to set up
+  the PC and upload the firmware \\
+\addlinespace[2pt]\multicolumn{2}{@{}l}{\textit{Design}} \\
+\file{cad/} & Solid Edge parts and assemblies, STEP exports, the final assembly, the redesigned parts with their
+  print-ready files (base lid, J1 actuator v3, gripper v2.1 to v2.4, J3 tensioner, shims and cube fixtures) and STL files \\
+\file{docs/anexo_planos/} & Complete drawing set: 36 A3 sheets (10 of them in Annex~\ref{anx:drawings}) \\
+\file{docs/cad/} & Design notes and validation figures of each redesigned part \\
+\file{docs/montaje/} & Step-by-step assembly instructions generated from the assembly (24 steps) \\
+\file{docs/impresion/} & Printing plan: profiles, plates, orientation, time and material per plate \\
+\addlinespace[2pt]\multicolumn{2}{@{}l}{\textit{Electronics}} \\
+\file{docs/PINOUT.md} & Pin map of the robot \\
+\file{docs/electronica/} & Pinout and wiring PDFs and the step-by-step rewiring guide \\
+\addlinespace[2pt]\multicolumn{2}{@{}l}{\textit{Documentation and results}} \\
+\file{docs/GUIA_CODIGO.md}, \file{docs/PROTOCOLO.md} & Guide to the code and the text protocol \\
+\file{docs/presentacion/} & The presentation of the project (one HTML file, with annexes) \\
+\file{docs/mapa_mesa/}, \file{docs/mapa_mesa_v2/} & Table map used in the stacking task (A2, scale 1:1), and a proposed layout that is computed, not tested \\
+\file{datos/raw/} & Raw logs of the sessions with the robot, the ones this report uses \\
+\file{informe/report_v2/} & Sources and PDF of this report \\
+\file{docs/DECISIONES.md} & Log of design decisions with the alternatives considered \\
+\file{docs/SEGURIDAD.md}, \file{docs/CALIBRACION.md} & Safety measures of the firmware and the calibration procedure \\
+\file{docs/BOM/}, \file{docs/BOM.csv} & Priced and design bills of materials (Annex~\ref{anx:bom}) \\\bottomrule
+\end{tabularx}
+\end{table}

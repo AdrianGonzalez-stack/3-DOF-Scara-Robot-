@@ -1,0 +1,94 @@
+<!-- CHARLA 4 · guion/01_principal.md §4. Esquema dibujado a partir del firmware (solo lectura):
+     firmware/src/Axis.cpp l.414–422 (motionFf: kv·v + kf·sg + ka·acc, con v = velocidad de la REFERENCIA) y l.427 (pid_.update(r, pos, dt, ff));
+     firmware/include/config.h l.64 (CONTROL_HZ = 200) y l.66 (MOTOR_PWM_FREQ = 20000); docs/GUIA_CODIGO.md l.99–118 (Axis::tick, homing:
+     cero en el flanco de suelta del final). Números: J3 8,9° → 0,5°: informe/report_v2/sections/05 l.22–24 y fig/figure_data.json
+     j3_ff[0].max_err_deg 8,87, j3_ff[3].max_err_deg 0,52 (entre ambas etapas cambió también el PID: 3,1° con el PID a mano).
+     Ganancias de feedforward desde la recta velocidad–PWM: sections/04 l.22–26. Gráfica: assets/graficas/j3_feedforward.png. -->
+<section class="st full" data-title="Control loop · PID + feedforward">
+  <div class="eyebrow rv"><b>04</b> · Programming · the control loop</div>
+  <h2 class="h rv">Feedforward does the work; PID corrects the rest</h2>
+  <div class="side even">
+    <figure class="fig rv">
+      <svg class="dia" viewBox="0 0 960 600" role="img" aria-label="Control loop of one joint: trapezoid profile, PID plus feedforward, PWM, driver, motor, encoder feedback, homing">
+        <defs>
+          <marker id="ctrlArK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a232d"/></marker>
+          <marker id="ctrlArO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e2531f"/></marker>
+        </defs>
+        <rect class="zone" x="12" y="40" width="590" height="420"/>
+        <text class="cap" x="26" y="64">ESP32 · every 5 ms (200 Hz) · one loop per joint</text>
+
+        <!-- feedforward branch -->
+        <rect class="bx hot" x="210" y="96" width="370" height="84"/>
+        <text class="t o" x="395" y="130" text-anchor="middle">Feedforward</text>
+        <text x="395" y="158" text-anchor="middle">kv·ṙ + kf·sign(ṙ) + ka·r̈</text>
+        <path class="ar hot" d="M95,250 V138 H208" marker-end="url(#ctrlArO)"/>
+        <path class="ar hot" d="M425,180 V292" marker-end="url(#ctrlArO)"/>
+        <text class="s" x="104" y="200">ṙ, r̈</text>
+
+        <!-- main chain -->
+        <rect class="bx" x="24" y="252" width="142" height="116"/>
+        <text class="t" x="95" y="290" text-anchor="middle">Trapezoid</text>
+        <text class="t" x="95" y="312" text-anchor="middle">profile</text>
+        <text class="s" x="95" y="342" text-anchor="middle">r, ṙ, r̈</text>
+        <path class="ar" d="M166,310 H212" marker-end="url(#ctrlArK)"/>
+        <text class="s" x="180" y="300">r</text>
+        <circle class="bx" cx="232" cy="310" r="18"/>
+        <text x="232" y="315" text-anchor="middle">Σ</text>
+        <text class="s" x="246" y="346">−</text>
+        <path class="ar" d="M250,310 H288" marker-end="url(#ctrlArK)"/>
+        <text class="s" x="256" y="300">e</text>
+        <rect class="bx" x="290" y="272" width="86" height="76"/>
+        <text class="t" x="333" y="316" text-anchor="middle">PID</text>
+        <path class="ar" d="M376,310 H405" marker-end="url(#ctrlArK)"/>
+        <circle class="bx" cx="425" cy="310" r="18"/>
+        <text x="425" y="315" text-anchor="middle">Σ</text>
+        <path class="ar" d="M443,310 H474" marker-end="url(#ctrlArK)"/>
+        <rect class="bx" x="476" y="272" width="108" height="76"/>
+        <text class="t" x="530" y="306" text-anchor="middle">PWM</text>
+        <text class="s" x="530" y="328" text-anchor="middle">20 kHz</text>
+        <path class="ar" d="M584,310 H628" marker-end="url(#ctrlArK)"/>
+        <rect class="bx" x="630" y="272" width="104" height="76"/>
+        <text class="t" x="682" y="306" text-anchor="middle">TB6612</text>
+        <text class="s" x="682" y="328" text-anchor="middle">H-bridge</text>
+        <path class="ar" d="M734,310 H768" marker-end="url(#ctrlArK)"/>
+        <rect class="bx" x="770" y="272" width="166" height="76"/>
+        <text class="t" x="853" y="306" text-anchor="middle">Motor + gearbox</text>
+        <text class="s" x="853" y="328" text-anchor="middle">12 V · 1:270</text>
+
+        <!-- feedback -->
+        <path class="ar" d="M853,348 V410 H564" marker-end="url(#ctrlArK)"/>
+        <rect class="bx" x="362" y="378" width="200" height="64"/>
+        <text class="t" x="462" y="408" text-anchor="middle">Hall encoder</text>
+        <text class="s" x="462" y="428" text-anchor="middle">counted in hardware</text>
+        <path class="ar" d="M362,410 H232 V330" marker-end="url(#ctrlArK)"/>
+        <text class="s" x="246" y="430">y (position)</text>
+
+        <!-- homing -->
+        <rect class="bx dk" x="24" y="500" width="912" height="64"/>
+        <text class="t w" x="44" y="528">Homing on every start</text>
+        <text class="s w" x="44" y="550">the encoders are incremental: a limit-switch edge sets the zero of each joint</text>
+        <path class="ar dash" d="M462,498 V446" marker-end="url(#ctrlArK)"/>
+      </svg>
+      <figcaption>
+        <span class="src">DIAGRAM drawn from the firmware (Axis, Pid, Trajectory). Curve: MEASURED on the robot; logs j3_ajuste/01_base … 05_fino.</span>
+        <div class="mores">
+          <a class="more" data-go="a11">Feedforward · @A</a>
+          <a class="more" data-go="a10">PID gains · @A</a>
+          <a class="more" data-go="a9">Simulation · @A</a>
+          <a class="more" data-go="a8">Homing · @A</a>
+          <a class="more" data-go="a12">Speed limits · @A</a>
+        </div>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <img class="mini rv" src="assets/graficas/j3_feedforward.png" alt="J3 tracking error in four tuning stages, measured">
+      <ul class="list tight">
+        <li class="rv"><b>Every 5 ms, per joint:</b> trapezoid reference → PID + feedforward → PWM</li>
+        <li class="rv"><b>Feedforward gains</b> come from a measured speed-against-PWM line</li>
+        <li class="rv"><b>Homing on every start:</b> zero taken at a limit-switch edge</li>
+        <li class="rv"><b>J3 tracking error:</b> 8.9° with first gains, 0.5° with full feedforward</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Cada eje ejecuta nuestro controlador cada cinco milisegundos. La referencia nunca salta: sale de un perfil trapezoidal. Al PID se le suma un feedforward cuyas ganancias salen de una recta medida de velocidad frente a PWM; así el PID solo corrige lo que queda. En el codo, el error de seguimiento bajó de casi nueve grados a medio. Como los encoders son relativos, cada arranque empieza con el homing.</aside>
+</section>

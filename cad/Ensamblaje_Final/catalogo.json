@@ -1,0 +1,1025 @@
+{
+ "pose": {
+  "theta1_deg": 163.801,
+  "d2_mm": 186.967,
+  "theta3_deg": 51.008
+ },
+ "subconjuntos": {
+  "1": "Base y articulación J1",
+  "2": "Columna y eje Z",
+  "3": "Codo, antebrazo y J3",
+  "4": "Pinza v2"
+ },
+ "rutas_step": {
+  "PlatoBase#1": "SCARA_final/PlatoBase#1",
+  "PlatoInferior_Base#1": "SCARA_final/PlatoInferior_Base#1",
+  "RodAxial_104x80mm#1": "SCARA_final/RodAxial_104x80mm#1",
+  "RodAxial_104x80mm#2": "SCARA_final/RodAxial_104x80mm#2",
+  "Rod_22x8mm#1": "SCARA_final/Rod_22x8mm#1",
+  "Rod_22x8mm#2": "SCARA_final/Rod_22x8mm#2",
+  "Barra_150mm#1": "SCARA_final/Barra_150mm#1",
+  "Base#1": "SCARA_final/Base#1",
+  "Columna#1": "SCARA_final/Columna#1",
+  "Columna#2": "SCARA_final/Columna#2",
+  "Columna#3": "SCARA_final/Columna#3",
+  "Columna#4": "SCARA_final/Columna#4",
+  "RodAxial_42x25mm#1": "SCARA_final/RodAxial_42x25mm#1",
+  "Pinion_Base#1": "SCARA_final/Pinion_Base#1",
+  "Codo#1": "SCARA_final/Codo#1",
+  "acoplador#1": "SCARA_final/acoplador#1",
+  "Tornillo_sin_fin#1": "SCARA_final/Tornillo_sin_fin#1",
+  "LimiteSuperoior#1": "SCARA_final/LimiteSuperoior#1",
+  "motor_dc#1": "SCARA_final/motor_dc#1",
+  "antebrazo#1": "SCARA_final/antebrazo#1",
+  "SoporteMotor#1": "SCARA_final/SoporteMotor#1",
+  "RodAxial_42x25mm#2": "SCARA_final/RodAxial_42x25mm#2",
+  "Polea44mm#1": "SCARA_final/Polea44mm#1",
+  "Polea_16mm#1": "SCARA_final/Polea_16mm#1",
+  "motor_dc#2": "SCARA_final/motor_dc#2",
+  "SoporteMotor#2": "SCARA_final/SoporteMotor#2",
+  "PlatoSuperior_Base_0#1": "SCARA_final/PlatoSuperior_Base_0#1",
+  "Cobertura_Codo#1": "SCARA_final/Cobertura_Codo#1",
+  "Codo_superior#1": "SCARA_final/Codo_superior#1",
+  "motor_dc#3": "SCARA_final/motor_dc#3",
+  "SoporteMotor#3": "SCARA_final/SoporteMotor#3",
+  "Rod_22x8mm#3": "SCARA_final/Rod_22x8mm#3",
+  "fin_carrera_soporte_superior#1": "SCARA_final/fin_carrera_soporte_superior#1",
+  "FinalCarrera#1": "SCARA_final/FinalCarrera#1",
+  "FinalCarrera#2": "SCARA_final/FinalCarrera#2",
+  "FinalCarrera#3": "SCARA_final/FinalCarrera#3",
+  "FinalCarrera#4": "SCARA_final/FinalCarrera#4",
+  "Tapa_Base_mitad_A": "SCARA_final/Tapa_Base_mitad_A#1",
+  "Tapa_Base_mitad_B": "SCARA_final/Tapa_Base_mitad_B#1",
+  "Accionador_J1": "SCARA_final/Accionador_J1#1",
+  "FinalCarrera_J1_inicio": "SCARA_final/FinalCarrera#5",
+  "FinalCarrera_J1_fin": "SCARA_final/FinalCarrera#6",
+  "Tensor_Soporte_superior": "SCARA_final/Tensor_Soporte_superior#1",
+  "Tensor_Soporte_inferior": "SCARA_final/Tensor_Soporte_inferior#1",
+  "Tensor_Buje_O": "SCARA_final/Tensor_Buje_O#1",
+  "Tensor_Anillo_O": "SCARA_final/Tensor_Anillo_O#1",
+  "Tensor_Buje_I": "SCARA_final/Tensor_Buje_I#1",
+  "Tensor_Anillo_I": "SCARA_final/Tensor_Anillo_I#1",
+  "Rod_22x8mm#4": "SCARA_final/Rod_22x8mm#4",
+  "Rod_22x8mm#5": "SCARA_final/Rod_22x8mm#5",
+  "Correa_J3": "SCARA_final/Correa_J3#1",
+  "Torn_base_ISO4762M5x16_1": "SCARA_final/Torn_base_ISO4762M5x16_1#1",
+  "Torn_base_ISO4762M5x16_2": "SCARA_final/Torn_base_ISO4762M5x16_2#1",
+  "Torn_base_ISO4762M5x16_3": "SCARA_final/Torn_base_ISO4762M5x16_3#1",
+  "Torn_base_ISO4762M5x16_4": "SCARA_final/Torn_base_ISO4762M5x16_4#1",
+  "Torn_j1_ISO4762M5x20_5": "SCARA_final/Torn_j1_ISO4762M5x20_5#1",
+  "Tuer_j1_ISO4032M5_1": "SCARA_final/Tuer_j1_ISO4032M5_1#1",
+  "Torn_j1_ISO4762M5x20_6": "SCARA_final/Torn_j1_ISO4762M5x20_6#1",
+  "Tuer_j1_ISO4032M5_2": "SCARA_final/Tuer_j1_ISO4032M5_2#1",
+  "Torn_j1_ISO4762M5x20_7": "SCARA_final/Torn_j1_ISO4762M5x20_7#1",
+  "Tuer_j1_ISO4032M5_3": "SCARA_final/Tuer_j1_ISO4032M5_3#1",
+  "Torn_j1_ISO4762M5x20_8": "SCARA_final/Torn_j1_ISO4762M5x20_8#1",
+  "Tuer_j1_ISO4032M5_4": "SCARA_final/Tuer_j1_ISO4032M5_4#1",
+  "Torn_j1_ISO4762M3x10_9": "SCARA_final/Torn_j1_ISO4762M3x10_9#1",
+  "Tuer_j1_ISO4032M3_5": "SCARA_final/Tuer_j1_ISO4032M3_5#1",
+  "Torn_j1_ISO4762M3x10_10": "SCARA_final/Torn_j1_ISO4762M3x10_10#1",
+  "Tuer_j1_ISO4032M3_6": "SCARA_final/Tuer_j1_ISO4032M3_6#1",
+  "Torn_j1_ISO4762M3x12_11": "SCARA_final/Torn_j1_ISO4762M3x12_11#1",
+  "Tuer_j1_ISO4032M3_7": "SCARA_final/Tuer_j1_ISO4032M3_7#1",
+  "Torn_j1_ISO4762M3x12_12": "SCARA_final/Torn_j1_ISO4762M3x12_12#1",
+  "Tuer_j1_ISO4032M3_8": "SCARA_final/Tuer_j1_ISO4032M3_8#1",
+  "Torn_base_ISO10642M6x20_13": "SCARA_final/Torn_base_ISO10642M6x20_13#1",
+  "Tuer_base_ISO4032M6_9": "SCARA_final/Tuer_base_ISO4032M6_9#1",
+  "Torn_base_ISO10642M6x20_14": "SCARA_final/Torn_base_ISO10642M6x20_14#1",
+  "Tuer_base_ISO4032M6_10": "SCARA_final/Tuer_base_ISO4032M6_10#1",
+  "Torn_base_ISO4762M3x16_15": "SCARA_final/Torn_base_ISO4762M3x16_15#1",
+  "Tuer_base_ISO4032M3_11": "SCARA_final/Tuer_base_ISO4032M3_11#1",
+  "Torn_base_ISO4762M3x16_16": "SCARA_final/Torn_base_ISO4762M3x16_16#1",
+  "Tuer_base_ISO4032M3_12": "SCARA_final/Tuer_base_ISO4032M3_12#1",
+  "Torn_base_ISO4762M3x16_17": "SCARA_final/Torn_base_ISO4762M3x16_17#1",
+  "Tuer_base_ISO4032M3_13": "SCARA_final/Tuer_base_ISO4032M3_13#1",
+  "Torn_base_ISO4762M3x16_18": "SCARA_final/Torn_base_ISO4762M3x16_18#1",
+  "Tuer_base_ISO4032M3_14": "SCARA_final/Tuer_base_ISO4032M3_14#1",
+  "Torn_base_ISO10642M6x20_19": "SCARA_final/Torn_base_ISO10642M6x20_19#1",
+  "Tuer_base_ISO4032M6_15": "SCARA_final/Tuer_base_ISO4032M6_15#1",
+  "Torn_base_ISO10642M6x20_20": "SCARA_final/Torn_base_ISO10642M6x20_20#1",
+  "Tuer_base_ISO4032M6_16": "SCARA_final/Tuer_base_ISO4032M6_16#1",
+  "Torn_j2_ISO4762M3x10_21": "SCARA_final/Torn_j2_ISO4762M3x10_21#1",
+  "Tuer_j2_ISO4032M3_17": "SCARA_final/Tuer_j2_ISO4032M3_17#1",
+  "Torn_j2_ISO4762M3x10_22": "SCARA_final/Torn_j2_ISO4762M3x10_22#1",
+  "Tuer_j2_ISO4032M3_18": "SCARA_final/Tuer_j2_ISO4032M3_18#1",
+  "Torn_j2_ISO4762M3x10_23": "SCARA_final/Torn_j2_ISO4762M3x10_23#1",
+  "Tuer_j2_ISO4032M3_19": "SCARA_final/Tuer_j2_ISO4032M3_19#1",
+  "Torn_j2_ISO4762M3x10_24": "SCARA_final/Torn_j2_ISO4762M3x10_24#1",
+  "Tuer_j2_ISO4032M3_20": "SCARA_final/Tuer_j2_ISO4032M3_20#1",
+  "Torn_j2_ISO4762M5x90_25": "SCARA_final/Torn_j2_ISO4762M5x90_25#1",
+  "Tuer_j2_ISO4032M5_21": "SCARA_final/Tuer_j2_ISO4032M5_21#1",
+  "Torn_j2_ISO4762M5x90_26": "SCARA_final/Torn_j2_ISO4762M5x90_26#1",
+  "Tuer_j2_ISO4032M5_22": "SCARA_final/Tuer_j2_ISO4032M5_22#1",
+  "Torn_j2_ISO4762M5x90_27": "SCARA_final/Torn_j2_ISO4762M5x90_27#1",
+  "Tuer_j2_ISO4032M5_23": "SCARA_final/Tuer_j2_ISO4032M5_23#1",
+  "Torn_j2_ISO4762M5x90_28": "SCARA_final/Torn_j2_ISO4762M5x90_28#1",
+  "Tuer_j2_ISO4032M5_24": "SCARA_final/Tuer_j2_ISO4032M5_24#1",
+  "Torn_j2_ISO4762M4x15_29": "SCARA_final/Torn_j2_ISO4762M4x15_29#1",
+  "Tuer_j2_ISO4032M4_25": "SCARA_final/Tuer_j2_ISO4032M4_25#1",
+  "Torn_j2_ISO4762M4x15_30": "SCARA_final/Torn_j2_ISO4762M4x15_30#1",
+  "Tuer_j2_ISO4032M4_26": "SCARA_final/Tuer_j2_ISO4032M4_26#1",
+  "Torn_j2_ISO4762M4x10_31": "SCARA_final/Torn_j2_ISO4762M4x10_31#1",
+  "Tuer_j2_ISO4032M4_27": "SCARA_final/Tuer_j2_ISO4032M4_27#1",
+  "Torn_j2_ISO4762M4x10_32": "SCARA_final/Torn_j2_ISO4762M4x10_32#1",
+  "Tuer_j2_ISO4032M4_28": "SCARA_final/Tuer_j2_ISO4032M4_28#1",
+  "Torn_j3_ISO4762M4x25_33": "SCARA_final/Torn_j3_ISO4762M4x25_33#1",
+  "Tuer_j3_ISO4032M4_29": "SCARA_final/Tuer_j3_ISO4032M4_29#1",
+  "Torn_j3_ISO4762M4x25_34": "SCARA_final/Torn_j3_ISO4762M4x25_34#1",
+  "Tuer_j3_ISO4032M4_30": "SCARA_final/Tuer_j3_ISO4032M4_30#1",
+  "Torn_j3_ISO4762M4x25_35": "SCARA_final/Torn_j3_ISO4762M4x25_35#1",
+  "Tuer_j3_ISO4032M4_31": "SCARA_final/Tuer_j3_ISO4032M4_31#1",
+  "Torn_j3_ISO4762M4x25_36": "SCARA_final/Torn_j3_ISO4762M4x25_36#1",
+  "Tuer_j3_ISO4032M4_32": "SCARA_final/Tuer_j3_ISO4032M4_32#1",
+  "Torn_j1_ISO4762M3x6_37": "SCARA_final/Torn_j1_ISO4762M3x6_37#1",
+  "Torn_j1_ISO4762M3x6_38": "SCARA_final/Torn_j1_ISO4762M3x6_38#1",
+  "Torn_j1_ISO4762M3x6_39": "SCARA_final/Torn_j1_ISO4762M3x6_39#1",
+  "Torn_j1_ISO4762M3x6_40": "SCARA_final/Torn_j1_ISO4762M3x6_40#1",
+  "Torn_j1_ISO4762M3x6_41": "SCARA_final/Torn_j1_ISO4762M3x6_41#1",
+  "Torn_j1_ISO4762M3x6_42": "SCARA_final/Torn_j1_ISO4762M3x6_42#1",
+  "Torn_j2_ISO4762M3x6_43": "SCARA_final/Torn_j2_ISO4762M3x6_43#1",
+  "Torn_j2_ISO4762M3x6_44": "SCARA_final/Torn_j2_ISO4762M3x6_44#1",
+  "Torn_j2_ISO4762M3x6_45": "SCARA_final/Torn_j2_ISO4762M3x6_45#1",
+  "Torn_j2_ISO4762M3x6_46": "SCARA_final/Torn_j2_ISO4762M3x6_46#1",
+  "Torn_j2_ISO4762M3x6_47": "SCARA_final/Torn_j2_ISO4762M3x6_47#1",
+  "Torn_j2_ISO4762M3x6_48": "SCARA_final/Torn_j2_ISO4762M3x6_48#1",
+  "Torn_j1_ISO4762M4x12_49": "SCARA_final/Torn_j1_ISO4762M4x12_49#1",
+  "Tuer_j1_ISO4032M4_33": "SCARA_final/Tuer_j1_ISO4032M4_33#1",
+  "Torn_j1_ISO4762M4x12_50": "SCARA_final/Torn_j1_ISO4762M4x12_50#1",
+  "Tuer_j1_ISO4032M4_34": "SCARA_final/Tuer_j1_ISO4032M4_34#1",
+  "Torn_j2_ISO4762M4x15_51": "SCARA_final/Torn_j2_ISO4762M4x15_51#1",
+  "Tuer_j2_ISO4032M4_35": "SCARA_final/Tuer_j2_ISO4032M4_35#1",
+  "Torn_j2_ISO4762M4x15_52": "SCARA_final/Torn_j2_ISO4762M4x15_52#1",
+  "Tuer_j2_ISO4032M4_36": "SCARA_final/Tuer_j2_ISO4032M4_36#1",
+  "Torn_base_ISO4762M3x6_53": "SCARA_final/Torn_base_ISO4762M3x6_53#1",
+  "Torn_base_ISO4762M3x6_54": "SCARA_final/Torn_base_ISO4762M3x6_54#1",
+  "Torn_base_ISO4762M3x6_55": "SCARA_final/Torn_base_ISO4762M3x6_55#1",
+  "Torn_base_ISO4762M3x6_56": "SCARA_final/Torn_base_ISO4762M3x6_56#1",
+  "Torn_base_ISO4762M3x6_57": "SCARA_final/Torn_base_ISO4762M3x6_57#1",
+  "Torn_base_ISO4762M3x6_58": "SCARA_final/Torn_base_ISO4762M3x6_58#1",
+  "Torn_j1_ISO4762M4x12_59": "SCARA_final/Torn_j1_ISO4762M4x12_59#1",
+  "Tuer_j1_ISO4032M4_37": "SCARA_final/Tuer_j1_ISO4032M4_37#1",
+  "Torn_j1_ISO4762M4x12_60": "SCARA_final/Torn_j1_ISO4762M4x12_60#1",
+  "Tuer_j1_ISO4032M4_38": "SCARA_final/Tuer_j1_ISO4032M4_38#1",
+  "Torn_base_ISO4762M3x8_61": "SCARA_final/Torn_base_ISO4762M3x8_61#1",
+  "Tuer_base_ISO4032M3_39": "SCARA_final/Tuer_base_ISO4032M3_39#1",
+  "Torn_base_ISO4762M3x8_62": "SCARA_final/Torn_base_ISO4762M3x8_62#1",
+  "Tuer_base_ISO4032M3_40": "SCARA_final/Tuer_base_ISO4032M3_40#1",
+  "Torn_j1_ISO4762M3x30_63": "SCARA_final/Torn_j1_ISO4762M3x30_63#1",
+  "Tuer_j1_ISO4032M3_41": "SCARA_final/Tuer_j1_ISO4032M3_41#1",
+  "Torn_base_ISO4762M3x10_64": "SCARA_final/Torn_base_ISO4762M3x10_64#1",
+  "Tuer_base_ISO4032M3_42": "SCARA_final/Tuer_base_ISO4032M3_42#1",
+  "Torn_base_ISO4762M3x10_65": "SCARA_final/Torn_base_ISO4762M3x10_65#1",
+  "Tuer_base_ISO4032M3_43": "SCARA_final/Tuer_base_ISO4032M3_43#1",
+  "Torn_base_ISO4762M3x10_66": "SCARA_final/Torn_base_ISO4762M3x10_66#1",
+  "Tuer_base_ISO4032M3_44": "SCARA_final/Tuer_base_ISO4032M3_44#1",
+  "Torn_base_ISO4762M3x10_67": "SCARA_final/Torn_base_ISO4762M3x10_67#1",
+  "Tuer_base_ISO4032M3_45": "SCARA_final/Tuer_base_ISO4032M3_45#1",
+  "Torn_gripper_ISO4762M3x10_68": "SCARA_final/Torn_gripper_ISO4762M3x10_68#1",
+  "Tuer_gripper_ISO4032M3_46": "SCARA_final/Tuer_gripper_ISO4032M3_46#1",
+  "Torn_gripper_ISO4762M3x10_69": "SCARA_final/Torn_gripper_ISO4762M3x10_69#1",
+  "Tuer_gripper_ISO4032M3_47": "SCARA_final/Tuer_gripper_ISO4032M3_47#1",
+  "Torn_gripper_ISO4762M3x10_70": "SCARA_final/Torn_gripper_ISO4762M3x10_70#1",
+  "Tuer_gripper_ISO4032M3_48": "SCARA_final/Tuer_gripper_ISO4032M3_48#1",
+  "Torn_gripper_ISO4762M3x10_71": "SCARA_final/Torn_gripper_ISO4762M3x10_71#1",
+  "Tuer_gripper_ISO4032M3_49": "SCARA_final/Tuer_gripper_ISO4032M3_49#1",
+  "Torn_gripper_ISO4762M3x10_72": "SCARA_final/Torn_gripper_ISO4762M3x10_72#1",
+  "Tuer_gripper_ISO4032M3_50": "SCARA_final/Tuer_gripper_ISO4032M3_50#1",
+  "Torn_gripper_ISO4762M3x10_73": "SCARA_final/Torn_gripper_ISO4762M3x10_73#1",
+  "Tuer_gripper_ISO4032M3_51": "SCARA_final/Tuer_gripper_ISO4032M3_51#1",
+  "Torn_gripper_ISO4762M3x10_74": "SCARA_final/Torn_gripper_ISO4762M3x10_74#1",
+  "Tuer_gripper_ISO4032M3_52": "SCARA_final/Tuer_gripper_ISO4032M3_52#1",
+  "Torn_gripper_ISO4762M3x10_75": "SCARA_final/Torn_gripper_ISO4762M3x10_75#1",
+  "Tuer_gripper_ISO4032M3_53": "SCARA_final/Tuer_gripper_ISO4032M3_53#1",
+  "Torn_gripper_ISO4762M3x10_76": "SCARA_final/Torn_gripper_ISO4762M3x10_76#1",
+  "Tuer_gripper_ISO4032M3_54": "SCARA_final/Tuer_gripper_ISO4032M3_54#1",
+  "Torn_gripper_ISO4762M3x10_77": "SCARA_final/Torn_gripper_ISO4762M3x10_77#1",
+  "Tuer_gripper_ISO4032M3_55": "SCARA_final/Tuer_gripper_ISO4032M3_55#1",
+  "Torn_gripper_ISO4762M3x10_78": "SCARA_final/Torn_gripper_ISO4762M3x10_78#1",
+  "Tuer_gripper_ISO4032M3_56": "SCARA_final/Tuer_gripper_ISO4032M3_56#1",
+  "Torn_gripper_ISO4762M3x10_79": "SCARA_final/Torn_gripper_ISO4762M3x10_79#1",
+  "Tuer_gripper_ISO4032M3_57": "SCARA_final/Tuer_gripper_ISO4032M3_57#1",
+  "Aran_j2_ISO7089M4_1": "SCARA_final/Aran_j2_ISO7089M4_1#1",
+  "Torn_j2_ISO4762M4x30_80": "SCARA_final/Torn_j2_ISO4762M4x30_80#1",
+  "Aran_j2_ISO7089M4_2": "SCARA_final/Aran_j2_ISO7089M4_2#1",
+  "Tuer_j2_ISO4032M4_58": "SCARA_final/Tuer_j2_ISO4032M4_58#1",
+  "Aran_j2_ISO7089M4_3": "SCARA_final/Aran_j2_ISO7089M4_3#1",
+  "Torn_j2_ISO4762M4x30_81": "SCARA_final/Torn_j2_ISO4762M4x30_81#1",
+  "Aran_j2_ISO7089M4_4": "SCARA_final/Aran_j2_ISO7089M4_4#1",
+  "Tuer_j2_ISO4032M4_59": "SCARA_final/Tuer_j2_ISO4032M4_59#1",
+  "Pinza_Carcasa": "SCARA_final/pinza_v2#1/Carcasa_v2#1",
+  "Pinza_Tapa": "SCARA_final/pinza_v2#1/Tapa_pinza_v2#1",
+  "Pinza_Pinon": "SCARA_final/pinza_v2#1/Pinon_v2#1",
+  "Pinza_Cremallera_1": "SCARA_final/pinza_v2#1/Cremallera_v2#1",
+  "Pinza_Cremallera_2": "SCARA_final/pinza_v2#1/Cremallera_v2#2",
+  "Pinza_Mordaza_1": "SCARA_final/pinza_v2#1/Mordaza_v2#1",
+  "Pinza_Mordaza_2": "SCARA_final/pinza_v2#1/Mordaza_v2#2",
+  "Pinza_Brazo_SG90": "SCARA_final/pinza_v2#1/Brazo_SG90#1",
+  "Servomotor#1": "SCARA_final/pinza_v2#1/Servomotor#1"
+ },
+ "items": [
+  {
+   "marca": 1,
+   "nombre": "Base",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 1,
+   "material": "PLA/PETG",
+   "fuente": "cad/Part/Base.par",
+   "instancias": [
+    "Base#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 1397.75
+  },
+  {
+   "marca": 2,
+   "nombre": "Tapa de la base, mitad A",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 1,
+   "material": "PLA/PETG",
+   "fuente": "cad/Tapa_Base/Impresion_P1S/Tapa_Base_mitad_A.stp",
+   "instancias": [
+    "Tapa_Base_mitad_A"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 65.64
+  },
+  {
+   "marca": 3,
+   "nombre": "Tapa de la base, mitad B",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 1,
+   "material": "PLA/PETG",
+   "fuente": "cad/Tapa_Base/Impresion_P1S/Tapa_Base_mitad_B.stp",
+   "instancias": [
+    "Tapa_Base_mitad_B"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 64.86
+  },
+  {
+   "marca": 4,
+   "nombre": "Plato base (fijo)",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 1,
+   "material": "PLA/PETG",
+   "fuente": "cad/Part/PlatoBase.par",
+   "instancias": [
+    "PlatoBase#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 110.69
+  },
+  {
+   "marca": 5,
+   "nombre": "Plato inferior (gira con J1)",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 1,
+   "material": "PLA/PETG",
+   "fuente": "cad/Part/PlatoInferior_Base.par",
+   "instancias": [
+    "PlatoInferior_Base#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 75.44
+  },
+  {
+   "marca": 6,
+   "nombre": "Corona J1, z = 64",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 1,
+   "material": "PLA/PETG",
+   "fuente": "cad/Part/PlatoSuperior_Base_0.par",
+   "instancias": [
+    "PlatoSuperior_Base_0#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 115.38
+  },
+  {
+   "marca": 7,
+   "nombre": "Piñón J1, z = 21",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 1,
+   "material": "PLA/PETG",
+   "fuente": "cad/Part/Pinion_Base.par",
+   "instancias": [
+    "Pinion_Base#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 10.46
+  },
+  {
+   "marca": 8,
+   "nombre": "Accionador de finales J1 (faldón)",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 1,
+   "material": "PLA/PETG",
+   "fuente": "cad/Tapa_Base/Accionador_J1.stp",
+   "instancias": [
+    "Accionador_J1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 17.12
+  },
+  {
+   "marca": 9,
+   "nombre": "Rodamiento axial 104 × 80",
+   "tipo": "Comercial",
+   "sub": 1,
+   "material": "Acero",
+   "fuente": "cad/Part/PiezasExternas/RodAxial_104x80mm.par",
+   "instancias": [
+    "RodAxial_104x80mm#1",
+    "RodAxial_104x80mm#2"
+   ],
+   "nota": "",
+   "cantidad": 2,
+   "volumen_cm3": 21.17
+  },
+  {
+   "marca": 10,
+   "nombre": "Motorreductor JGB37-520 12 V con encoder",
+   "tipo": "Comercial",
+   "sub": 1,
+   "material": "—",
+   "fuente": "cad/Part/PiezasExternas/motor_dc.par",
+   "instancias": [
+    "motor_dc#3",
+    "motor_dc#1",
+    "motor_dc#2"
+   ],
+   "nota": "J1, Z y J3",
+   "cantidad": 3,
+   "volumen_cm3": 57.32
+  },
+  {
+   "marca": 11,
+   "nombre": "Escuadra del motor JGB37-520",
+   "tipo": "Comercial",
+   "sub": 1,
+   "material": "Acero (chapa ≈ 1,4 mm)",
+   "fuente": "cad/Part/PiezasExternas/SoporteMotor.par",
+   "instancias": [
+    "SoporteMotor#3",
+    "SoporteMotor#1",
+    "SoporteMotor#2"
+   ],
+   "nota": "se suministra con el motor",
+   "cantidad": 3,
+   "volumen_cm3": 4.31
+  },
+  {
+   "marca": 12,
+   "nombre": "Módulo final de carrera",
+   "tipo": "Comercial",
+   "sub": 1,
+   "material": "—",
+   "fuente": "cad/Part/PiezasExternas/FinalCarrera.par",
+   "instancias": [
+    "FinalCarrera_J1_inicio",
+    "FinalCarrera_J1_fin",
+    "FinalCarrera#3",
+    "FinalCarrera#4",
+    "FinalCarrera#1",
+    "FinalCarrera#2"
+   ],
+   "nota": "J1 ×2, Z ×2, J3 ×2",
+   "cantidad": 6,
+   "volumen_cm3": 2.47
+  },
+  {
+   "marca": 13,
+   "nombre": "Varilla lisa Ø12 × 400",
+   "tipo": "Comercial",
+   "sub": 2,
+   "material": "Acero",
+   "fuente": "cad/Part/PiezasExternas/Columna.par",
+   "instancias": [
+    "Columna#1",
+    "Columna#2",
+    "Columna#3",
+    "Columna#4"
+   ],
+   "nota": "",
+   "cantidad": 4,
+   "volumen_cm3": 34.85
+  },
+  {
+   "marca": 14,
+   "nombre": "Husillo TR8 × 400 con tuerca",
+   "tipo": "Comercial",
+   "sub": 2,
+   "material": "Acero / latón",
+   "fuente": "cad/Part/PiezasExternas/Tornillo_sin_fin.par",
+   "instancias": [
+    "Tornillo_sin_fin#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 20.11
+  },
+  {
+   "marca": 15,
+   "nombre": "Acoplamiento motor–husillo",
+   "tipo": "Comercial",
+   "sub": 2,
+   "material": "Aluminio",
+   "fuente": "cad/Part/PiezasExternas/acoplador.par",
+   "instancias": [
+    "acoplador#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 6.11
+  },
+  {
+   "marca": 16,
+   "nombre": "Placa superior de columnas",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 2,
+   "material": "PLA/PETG",
+   "fuente": "cad/Part/LimiteSuperoior.par",
+   "instancias": [
+    "LimiteSuperoior#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 138.41
+  },
+  {
+   "marca": 17,
+   "nombre": "Soporte del final de Z superior",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 2,
+   "material": "PLA/PETG",
+   "fuente": "cad/Part/fin_carrera_soporte_superior.par",
+   "instancias": [
+    "fin_carrera_soporte_superior#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 5.43
+  },
+  {
+   "marca": 18,
+   "nombre": "Rodamiento 22 × 8 × 7 (608)",
+   "tipo": "Comercial",
+   "sub": 2,
+   "material": "Acero",
+   "fuente": "cad/Part/PiezasExternas/Rod_22x8mm.par",
+   "instancias": [
+    "Rod_22x8mm#3",
+    "Rod_22x8mm#1",
+    "Rod_22x8mm#2",
+    "Rod_22x8mm#4",
+    "Rod_22x8mm#5"
+   ],
+   "nota": "husillo ×1, eje J3 ×2, tensor J3 ×2",
+   "cantidad": 5,
+   "volumen_cm3": 1.91
+  },
+  {
+   "marca": 19,
+   "nombre": "Codo (carro Z)",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 3,
+   "material": "PLA/PETG",
+   "fuente": "cad/Part/Codo.par",
+   "instancias": [
+    "Codo#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 332.67
+  },
+  {
+   "marca": 20,
+   "nombre": "Tapa superior del codo",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 3,
+   "material": "PLA/PETG",
+   "fuente": "cad/Part/Codo_superior.par",
+   "instancias": [
+    "Codo_superior#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 304.78
+  },
+  {
+   "marca": 21,
+   "nombre": "Cubierta del codo",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 3,
+   "material": "PLA/PETG",
+   "fuente": "cad/Part/Cobertura_Codo.par",
+   "instancias": [
+    "Cobertura_Codo#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 150.85
+  },
+  {
+   "marca": 22,
+   "nombre": "Antebrazo",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 3,
+   "material": "PLA/PETG",
+   "fuente": "cad/Part/antebrazo .par",
+   "instancias": [
+    "antebrazo#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 450.45
+  },
+  {
+   "marca": 23,
+   "nombre": "Polea dentada 16 (motriz J3)",
+   "tipo": "Comercial",
+   "sub": 3,
+   "material": "Aluminio",
+   "fuente": "cad/Part/PiezasExternas/Polea_16mm.par",
+   "instancias": [
+    "Polea_16mm#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 2.1
+  },
+  {
+   "marca": 24,
+   "nombre": "Polea dentada 44 (conducida J3)",
+   "tipo": "Comercial",
+   "sub": 3,
+   "material": "Aluminio",
+   "fuente": "cad/Part/PiezasExternas/Polea44mm.par",
+   "instancias": [
+    "Polea44mm#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 14.43
+  },
+  {
+   "marca": 25,
+   "nombre": "Rodamiento axial 42 × 25",
+   "tipo": "Comercial",
+   "sub": 3,
+   "material": "Acero",
+   "fuente": "cad/Part/PiezasExternas/RodAxial_42x25mm.par",
+   "instancias": [
+    "RodAxial_42x25mm#1",
+    "RodAxial_42x25mm#2"
+   ],
+   "nota": "",
+   "cantidad": 2,
+   "volumen_cm3": 3.54
+  },
+  {
+   "marca": 26,
+   "nombre": "Eje J3, barra 150 mm",
+   "tipo": "Comercial",
+   "sub": 3,
+   "material": "Acero",
+   "fuente": "cad/Part/PiezasExternas/Barra_150mm.par",
+   "instancias": [
+    "Barra_150mm#1"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 7.6
+  },
+  {
+   "marca": 27,
+   "nombre": "Correa GT2 cerrada, 6 mm, 300 mm (J3)",
+   "tipo": "Comercial",
+   "sub": 3,
+   "material": "Caucho / fibra",
+   "fuente": "pc/cad_tools/design/tensor_j3_v2.py",
+   "instancias": [
+    "Correa_J3"
+   ],
+   "nota": "banda lisa en el CAD; 150 dientes TODO(HW)",
+   "cantidad": 1,
+   "volumen_cm3": 1.22
+  },
+  {
+   "marca": 28,
+   "nombre": "Carcasa de la pinza",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 4,
+   "material": "PETG",
+   "fuente": "cad/Pinza/Rediseno_v2_1/Imprimir/Pinza_v2_Carcasa_imprimir.stp",
+   "instancias": [
+    "Pinza_Carcasa"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 63.35
+  },
+  {
+   "marca": 29,
+   "nombre": "Tapa de la pinza",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 4,
+   "material": "PETG",
+   "fuente": "cad/Pinza/Rediseno_v2_1/Imprimir/Pinza_v2_Tapa_imprimir.stp",
+   "instancias": [
+    "Pinza_Tapa"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 11.9
+  },
+  {
+   "marca": 30,
+   "nombre": "Piñón de la pinza v2.2, m 1,5 z 18",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 4,
+   "material": "PETG",
+   "fuente": "cad/Pinza/Rediseno_v2_2/Imprimir/Pinza_v2_2_Pinon_imprimir.stp",
+   "instancias": [
+    "Pinza_Pinon"
+   ],
+   "nota": "holgura del bolsillo según la galga (Variantes_holgura/)",
+   "cantidad": 1,
+   "volumen_cm3": 7.17
+  },
+  {
+   "marca": 31,
+   "nombre": "Cremallera de la pinza",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 4,
+   "material": "PETG",
+   "fuente": "cad/Pinza/Rediseno_v2_1/Imprimir/Pinza_v2_Cremallera_imprimir.stp",
+   "instancias": [
+    "Pinza_Cremallera_1",
+    "Pinza_Cremallera_2"
+   ],
+   "nota": "",
+   "cantidad": 2,
+   "volumen_cm3": 3.54
+  },
+  {
+   "marca": 32,
+   "nombre": "Mordaza",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 4,
+   "material": "PETG",
+   "fuente": "cad/Pinza/Rediseno_v2_1/Imprimir/Pinza_v2_Mordaza_imprimir.stp",
+   "instancias": [
+    "Pinza_Mordaza_1",
+    "Pinza_Mordaza_2"
+   ],
+   "nota": "",
+   "cantidad": 2,
+   "volumen_cm3": 14.57
+  },
+  {
+   "marca": 33,
+   "nombre": "Servo SG90",
+   "tipo": "Comercial",
+   "sub": 4,
+   "material": "—",
+   "fuente": "cad/Pinza/Servomotor.par",
+   "instancias": [
+    "Servomotor#1"
+   ],
+   "nota": "con 2 tornillos de oreja y 3 brazos",
+   "cantidad": 1,
+   "volumen_cm3": 7.15
+  },
+  {
+   "marca": 90,
+   "nombre": "Brazo en cruz del SG90",
+   "tipo": "Comercial",
+   "sub": 4,
+   "material": "Plástico",
+   "fuente": "incluido con el servo (modelo: pinon_pinza_v2_2.py)",
+   "instancias": [
+    "Pinza_Brazo_SG90"
+   ],
+   "nota": "encajado a presión en el piñón, sin tornillo",
+   "cantidad": 1,
+   "volumen_cm3": 0.47
+  },
+  {
+   "marca": 91,
+   "nombre": "Suplemento del brazo del servo (0,4 … 2,4)",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 4,
+   "material": "PETG",
+   "fuente": "cad/Pinza/Rediseno_v2_2/Imprimir/Pinza_v2_2_Suplementos_imprimir.stp",
+   "instancias": [],
+   "nota": "solo si hace falta: espesor = D − 7,63 (docs/cad/pinza_v2.md § 9.6)",
+   "cantidad": 1,
+   "volumen_cm3": null
+  },
+  {
+   "marca": 44,
+   "nombre": "Soporte superior del tensor J3",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 3,
+   "material": "PETG",
+   "fuente": "cad/Tensor_J3_v2/Imprimir/Tensor_J3_v2_Soporte_superior_imprimir.stp",
+   "instancias": [
+    "Tensor_Soporte_superior"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 18.8
+  },
+  {
+   "marca": 45,
+   "nombre": "Soporte inferior del tensor J3",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 3,
+   "material": "PETG",
+   "fuente": "cad/Tensor_J3_v2/Imprimir/Tensor_J3_v2_Soporte_inferior_imprimir.stp",
+   "instancias": [
+    "Tensor_Soporte_inferior"
+   ],
+   "nota": "",
+   "cantidad": 1,
+   "volumen_cm3": 17.98
+  },
+  {
+   "marca": 46,
+   "nombre": "Buje del rodillo tensor",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 3,
+   "material": "PETG",
+   "fuente": "cad/Tensor_J3_v2/Imprimir/Tensor_J3_v2_Buje_imprimir.stp",
+   "instancias": [
+    "Tensor_Buje_O",
+    "Tensor_Buje_I"
+   ],
+   "nota": "",
+   "cantidad": 2,
+   "volumen_cm3": 0.49
+  },
+  {
+   "marca": 47,
+   "nombre": "Anillo del rodillo tensor",
+   "tipo": "Impresa 3D (FDM)",
+   "sub": 3,
+   "material": "PETG",
+   "fuente": "cad/Tensor_J3_v2/Imprimir/Tensor_J3_v2_Anillo_imprimir.stp",
+   "instancias": [
+    "Tensor_Anillo_O",
+    "Tensor_Anillo_I"
+   ],
+   "nota": "",
+   "cantidad": 2,
+   "volumen_cm3": 0.1
+  }
+ ],
+ "normalizados": [
+  {
+   "marca": 34,
+   "nombre": "Tornillo avellanado ISO 10642 M6 × 20",
+   "cantidad": 4,
+   "sub": 1,
+   "uso": "tapa → base"
+  },
+  {
+   "marca": 35,
+   "nombre": "Tuerca ISO 4032 M3",
+   "cantidad": 10,
+   "sub": 1,
+   "uso": "escuadra del motor J1 → base; pestañas de las mitades de la tapa; final J1 → peana de la tapa"
+  },
+  {
+   "marca": 36,
+   "nombre": "Tuerca ISO 4032 M6",
+   "cantidad": 4,
+   "sub": 1,
+   "uso": "tapa → base"
+  },
+  {
+   "marca": 37,
+   "nombre": "Tornillo ISO 4762 M3 × 10",
+   "cantidad": 4,
+   "sub": 1,
+   "uso": "final J1 → peana de la tapa"
+  },
+  {
+   "marca": 38,
+   "nombre": "Tornillo ISO 4762 M3 × 16",
+   "cantidad": 4,
+   "sub": 1,
+   "uso": "escuadra del motor J1 → base"
+  },
+  {
+   "marca": 39,
+   "nombre": "Tornillo ISO 4762 M3 × 6",
+   "cantidad": 6,
+   "sub": 1,
+   "uso": "motor J1 → escuadra"
+  },
+  {
+   "marca": 40,
+   "nombre": "Tornillo ISO 4762 M3 × 8",
+   "cantidad": 2,
+   "sub": 1,
+   "uso": "pestañas de las mitades de la tapa"
+  },
+  {
+   "marca": 41,
+   "nombre": "Tornillo ISO 4762 M5 × 16",
+   "cantidad": 4,
+   "sub": 1,
+   "uso": "plato fijo → base"
+  },
+  {
+   "marca": 42,
+   "nombre": "Tuerca ISO 4032 M3",
+   "cantidad": 5,
+   "sub": 2,
+   "uso": "escuadra del motor Z → plato; cierre del accionador J1"
+  },
+  {
+   "marca": 43,
+   "nombre": "Tuerca ISO 4032 M4",
+   "cantidad": 4,
+   "sub": 2,
+   "uso": "final Z abajo → corona; final Z arriba → soporte"
+  },
+  {
+   "marca": 48,
+   "nombre": "Tuerca ISO 4032 M5",
+   "cantidad": 4,
+   "sub": 2,
+   "uso": "corona → plato inferior"
+  },
+  {
+   "marca": 49,
+   "nombre": "Tornillo ISO 4762 M3 × 10",
+   "cantidad": 2,
+   "sub": 2,
+   "uso": "escuadra del motor Z → plato"
+  },
+  {
+   "marca": 50,
+   "nombre": "Tornillo ISO 4762 M3 × 12",
+   "cantidad": 2,
+   "sub": 2,
+   "uso": "escuadra del motor Z → plato"
+  },
+  {
+   "marca": 51,
+   "nombre": "Tornillo ISO 4762 M3 × 30",
+   "cantidad": 1,
+   "sub": 2,
+   "uso": "cierre del accionador J1"
+  },
+  {
+   "marca": 52,
+   "nombre": "Tornillo ISO 4762 M3 × 6",
+   "cantidad": 6,
+   "sub": 2,
+   "uso": "motor Z → escuadra"
+  },
+  {
+   "marca": 53,
+   "nombre": "Tornillo ISO 4762 M4 × 12",
+   "cantidad": 4,
+   "sub": 2,
+   "uso": "final Z abajo → corona; final Z arriba → soporte"
+  },
+  {
+   "marca": 54,
+   "nombre": "Tornillo ISO 4762 M5 × 20",
+   "cantidad": 4,
+   "sub": 2,
+   "uso": "corona → plato inferior"
+  },
+  {
+   "marca": 55,
+   "nombre": "Tuerca ISO 4032 M3",
+   "cantidad": 4,
+   "sub": 3,
+   "uso": "escuadra del motor J3 → codo"
+  },
+  {
+   "marca": 56,
+   "nombre": "Tuerca ISO 4032 M4",
+   "cantidad": 12,
+   "sub": 3,
+   "uso": "soporte inferior del tensor → codo; tapa del codo → cuerpo; final J3 → antebrazo; soporte superior del tensor → tapa; ejes del tensor J3"
+  },
+  {
+   "marca": 57,
+   "nombre": "Tuerca ISO 4032 M5",
+   "cantidad": 4,
+   "sub": 3,
+   "uso": "pasante del codo: tapa, cubierta y cuerpo"
+  },
+  {
+   "marca": 58,
+   "nombre": "Tornillo ISO 4762 M3 × 10",
+   "cantidad": 4,
+   "sub": 3,
+   "uso": "escuadra del motor J3 → codo"
+  },
+  {
+   "marca": 59,
+   "nombre": "Tornillo ISO 4762 M3 × 6",
+   "cantidad": 6,
+   "sub": 3,
+   "uso": "motor J3 → escuadra"
+  },
+  {
+   "marca": 60,
+   "nombre": "Tornillo ISO 4762 M4 × 10",
+   "cantidad": 2,
+   "sub": 3,
+   "uso": "tapa del codo → cuerpo"
+  },
+  {
+   "marca": 61,
+   "nombre": "Tornillo ISO 4762 M4 × 15",
+   "cantidad": 4,
+   "sub": 3,
+   "uso": "soporte inferior del tensor → codo; soporte superior del tensor → tapa"
+  },
+  {
+   "marca": 62,
+   "nombre": "Tornillo ISO 4762 M4 × 25",
+   "cantidad": 4,
+   "sub": 3,
+   "uso": "final J3 → antebrazo"
+  },
+  {
+   "marca": 63,
+   "nombre": "Tornillo ISO 4762 M4 × 30",
+   "cantidad": 2,
+   "sub": 3,
+   "uso": "ejes del tensor J3"
+  },
+  {
+   "marca": 64,
+   "nombre": "Tornillo ISO 4762 M5 × 90",
+   "cantidad": 4,
+   "sub": 3,
+   "uso": "pasante del codo: tapa, cubierta y cuerpo"
+  },
+  {
+   "marca": 65,
+   "nombre": "Arandela ISO 7089 M4",
+   "cantidad": 4,
+   "sub": 3,
+   "uso": "ejes del tensor J3"
+  },
+  {
+   "marca": 66,
+   "nombre": "Tuerca ISO 4032 M3",
+   "cantidad": 12,
+   "sub": 4,
+   "uso": "carcasa de la pinza → antebrazo; tapa → carcasa de la pinza; mordaza → cremallera"
+  },
+  {
+   "marca": 67,
+   "nombre": "Tornillo ISO 4762 M3 × 10",
+   "cantidad": 12,
+   "sub": 4,
+   "uso": "carcasa de la pinza → antebrazo; tapa → carcasa de la pinza; mordaza → cremallera"
+  },
+  {
+   "marca": 68,
+   "nombre": "Brida de nailon (ancho ≤ 3,6)",
+   "cantidad": 2,
+   "sub": 1,
+   "uso": "cables de los finales J1"
+  },
+  {
+   "marca": 69,
+   "nombre": "Tornillo autorroscante del SG90 (2 × 8)",
+   "cantidad": 2,
+   "sub": 4,
+   "uso": "orejas del servo → repisa de la carcasa (vienen con el servo)"
+  }
+ ],
+ "comprobacion_tapa": {
+  "Tapa_Base_mitad_A": {
+   "vol_mm3": 65642.4,
+   "vol_division_geometrica_mm3": 66349.3,
+   "comun_mm3": 65642.4
+  },
+  "Tapa_Base_mitad_B": {
+   "vol_mm3": 64860.7,
+   "vol_division_geometrica_mm3": 64860.7,
+   "comun_mm3": 64860.7
+  }
+ }
+}

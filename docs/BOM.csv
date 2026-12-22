@@ -1,0 +1,43 @@
+componente;cantidad;precio_unitario_eur;total_eur;proveedor;enlace;estado;dentro_presupuesto;ref;grupo;origen_cantidad;nota
+ESP32 DevKitC (38 pines, ESP32-D0WD-V3, USB CP2102);1;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (montado y probado);si;E1;Electronica;SESION_2026-11-02.md;Controlador: PCNT para 3 encoders y Bluetooth
+Driver TB6612FNG (doble puente H 1,2 A / 3,2 A pico);2;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (montado y probado);si;E2;Electronica;PINOUT.md;J1+J2 en el driver 1 y J3 con A+B en paralelo en el driver 2
+Motorreductor JGB37-520 12 V con encoder Hall;3;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (montados, J1 J2 J3 probados con t01);si;E3;Electronica;catalogo.json (motor_dc x3);Reduccion PENDING:t07, incluye la escuadra metalica (SoporteMotor x3, PENDING:confirmar)
+Modulo final de carrera (tipo RAMPS 1.4);6;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (los 6 conectados el 01/12);si;E4;Electronica;catalogo.json (FinalCarrera x6);2 por eje
+Servo SG90;1;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (probado el 01/12: no se mueve);si;E5;Electronica;catalogo.json (Servomotor);Pinza (el profesor lo admite: D25)
+Fuente de alimentacion 12 V;1;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (candidato: fuente del laboratorio);PENDING:status;E6;Electronica;plant.yaml (fuente de laboratorio);Si es la fuente de laboratorio va a 0 EUR y hay que avisar al profesor
+Protoboard;1;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (candidato: laboratorio);PENDING:status;E7;Electronica;PINOUT.md;Reparto de 3,3 V y GND de la logica
+Cables Dupont (M-M y M-H);1 lote;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (candidato: laboratorio);PENDING:status;E8;Electronica;PINOUT.md;
+Cable USB de datos;1;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (candidato: propio o laboratorio);PENDING:status;E9;Electronica;PINOUT.md;Programacion, consola y alimentacion de la logica
+Seta / interruptor de emergencia en serie con los 12 V;1;PENDING:price;PENDING:price;PENDING:price;PENDING:price;por comprar (opcional: decision pendiente);PENDING:status;E10;Electronica;PENDIENTES_HW.md §1;Recomendada (STBY a VCC: no hay corte por software)
+Rodamiento 608 (22 x 8 x 7);5;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;M1;Mecanica;catalogo.json (Rod_22x8mm x5);3 del CAD original (husillo y eje de J3) + 2 del tensor de J3 v2 (D20). Ancho 7 mm PENDING:calibre
+Rodamiento axial 104 x 80;2;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;M2;Mecanica;catalogo.json (RodAxial_104x80mm x2);Giro de la base (J1)
+Rodamiento axial 42 x 25;2;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;M3;Mecanica;catalogo.json (RodAxial_42x25mm x2);
+Varilla lisa D12 x 400 mm;4;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;M4;Mecanica;catalogo.json (Columna x4);Columnas de Z
+Barra 150 mm (eje de J3);1;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;M5;Mecanica;catalogo.json (Barra_150mm);Diametro PENDING:calibre
+Husillo TR8 x 400 con tuerca;1;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;M6;Mecanica;catalogo.json (Tornillo_sin_fin);Avance PENDING:t07 (indicios de TR8x2)
+Acoplamiento motor-husillo;1;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;M7;Mecanica;catalogo.json (acoplador);
+Polea dentada GT2 motriz (J3);1;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;M8;Mecanica;catalogo.json (Polea_16mm);Se esperan 20 dientes (PENDING:t07 contar), 16 mm es la pestana
+Polea dentada GT2 conducida (J3);1;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;M9;Mecanica;catalogo.json (Polea44mm);Se esperan 60 dientes (PENDING:t07 contar), 44 mm es la pestana
+Correa GT2 cerrada 6 mm x 300 mm;1;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (montada);si;M10;Mecanica;catalogo.json (Correa_J3);150 dientes PENDING:t07
+Tornillo ISO 4762 M3 x 6;18;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;T1;Tornilleria;catalogo.json (normalizados);Cantidades del ensamblaje final (tornilleria.py sobre los agujeros reales): contar en el montaje
+Tornillo ISO 4762 M3 x 8;2;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;T2;Tornilleria;catalogo.json (normalizados);
+Tornillo ISO 4762 M3 x 10;22;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (hay algunos: PENDIENTES_HW §3);si;T3;Tornilleria;catalogo.json (normalizados);Incluye pinza v2.1 (12) y finales de J1 (4)
+Tornillo ISO 4762 M3 x 12;2;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;T4;Tornilleria;catalogo.json (normalizados);
+Tornillo ISO 4762 M3 x 16;4;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;T5;Tornilleria;catalogo.json (normalizados);
+Tornillo ISO 4762 M3 x 30;1;PENDING:price;PENDING:price;PENDING:price;PENDING:price;por comprar (PENDIENTES_HW §3);si;T6;Tornilleria;catalogo.json (normalizados);Cierre del accionador de J1
+Tornillo ISO 4762 M4 x 10;2;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (hay M4x10: PENDIENTES_HW §3);si;T7;Tornilleria;catalogo.json (normalizados);
+Tornillo ISO 4762 M4 x 12;4;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;T8;Tornilleria;catalogo.json (normalizados);
+Tornillo ISO 4762 M4 x 15;4;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (hay M4x15: PENDIENTES_HW §3);si;T9;Tornilleria;catalogo.json (normalizados);Soportes del tensor de J3
+Tornillo ISO 4762 M4 x 25;4;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;T10;Tornilleria;catalogo.json (normalizados);
+Tornillo ISO 4762 M4 x 30;2;PENDING:price;PENDING:price;PENDING:price;PENDING:price;por comprar (PENDIENTES_HW §3);si;T11;Tornilleria;catalogo.json (normalizados);Ejes de los rodillos del tensor de J3
+Tornillo ISO 4762 M5 x 16;4;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;T12;Tornilleria;catalogo.json (normalizados);
+Tornillo ISO 4762 M5 x 20;4;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;T13;Tornilleria;catalogo.json (normalizados);
+Tornillo ISO 4762 M5 x 90;4;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;T14;Tornilleria;catalogo.json (normalizados);
+Tornillo avellanado ISO 10642 M6 x 20;4;PENDING:price;PENDING:price;PENDING:price;PENDING:price;por comprar (PENDIENTES_HW §3);si;T15;Tornilleria;catalogo.json (normalizados);Tapa de la base -> base
+Tuerca ISO 4032 M3;31;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (hay tuercas M3: PENDIENTES_HW §3);si;T16;Tornilleria;catalogo.json (normalizados);
+Tuerca ISO 4032 M4;16;PENDING:price;PENDING:price;PENDING:price;PENDING:price;por comprar (al menos 6: PENDIENTES_HW §3);si;T17;Tornilleria;catalogo.json (normalizados);
+Tuerca ISO 4032 M5;8;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;T18;Tornilleria;catalogo.json (normalizados);
+Tuerca ISO 4032 M6;4;PENDING:price;PENDING:price;PENDING:price;PENDING:price;por comprar (PENDIENTES_HW §3);si;T19;Tornilleria;catalogo.json (normalizados);
+Arandela ISO 7089 M4;4;PENDING:price;PENDING:price;PENDING:price;PENDING:price;por comprar (PENDIENTES_HW §3);si;T20;Tornilleria;catalogo.json (normalizados);
+Brida de nailon (ancho <= 3,6 mm);2;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status;si;T21;Tornilleria;catalogo.json (normalizados);Cables de los finales en la tapa
+Filamento PETG (todas las piezas impresas);2,02 kg;PENDING:price;PENDING:price;PENDING:price;PENDING:price;PENDING:status (candidato: impresora o filamento del laboratorio);PENDING:status;P1;Impresion 3D;docs/impresion/plan_impresion.md;Laminado con Bambu Studio (09/11/2026): 12 platos, 69 h; codo y tapa del codo (310 mm) necesitan cama >= 320 mm

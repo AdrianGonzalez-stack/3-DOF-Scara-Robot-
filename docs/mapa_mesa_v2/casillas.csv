@@ -1,0 +1,7 @@
+# Casillas del mapa de mesa v2 (PROPUESTA sin probar). Postura NOMINAL (enseñar el punto real en el robot).
+# giro_cubo_deg: giro del cubo respecto de los ejes del mapa (antihorario visto desde arriba).
+casilla,x_mm,y_mm,codo,q1_deg,q3_deg,giro_cubo_deg
+R1,-190,-245,+,197.46,72.78,5.1
+R2,-275,-225,+,197.57,45.31,-22.3
+R3,-335,-160,+,190.78,30.72,-43.6
+PILA,-80,245,-,153.62,-96.05,-27.6

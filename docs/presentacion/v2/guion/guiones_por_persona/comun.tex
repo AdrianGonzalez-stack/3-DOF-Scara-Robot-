@@ -1,0 +1,9 @@
+\subsection{Lo que tiene que saber todo el equipo}
+
+El robot es un SCARA R-P-R: J1 gira la base, J2 es la columna vertical Z con husillo, J3 es el codo, y la pinza es de piñón y cremallera movida por un servo SG90. Los tres ejes llevan el mismo motorreductor JGB37-520 de 12 V, 1:270, con encoder Hall, en lazo cerrado. El enunciado pedía dos: tenemos uno más. Un ESP32 ejecuta nuestro PID con feedforward a 200 Hz. Las piezas con precio suman 162,47 EUR, dentro de la ventana de 150 a 180 EUR.
+
+Casi todas las medidas son del 13 de diciembre, porque hasta el día 8 la alimentación de la lógica no era fiable. La pasada buena de apilado fue a las 22:06, al 100 \%, y duró 118,8 s (los «119 s»). Las posiciones de la punta salen de los encoders y de la cinemática directa: nada se ha medido desde fuera. La escala de J1 es teórica, sin comprobar con un ángulo medido.
+
+Cuatro cosas que no hay que afirmar nunca: que hay parada de emergencia física (no la hay, los 12 V se cortan a mano); que el Bluetooth se ha usado (está programado, no probado; el robot funciona por USB); que los programas guardados en la placa se han ejecutado en el robot (solo se subieron; el apilado medido se lanzó desde el PC); y que el mapa nuevo de la mesa está probado (es un cálculo).
+
+Si no sabéis algo, se dice: «no lo medimos» o «no está comprobado». Todo el detalle está en los anexos: la tecla B lleva al índice de anexos y devuelve a la charla, la tecla I vuelve al índice, y en el índice se abre un anexo con un clic o tecleando su número. Cada diapositiva de la charla tiene además botones que llevan a sus anexos.

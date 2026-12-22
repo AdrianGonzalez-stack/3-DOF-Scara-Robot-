@@ -1,0 +1,28 @@
+<!-- A20a · Same task, more visible motion of J1 and J3 (figura + 3 viñetas). Guion: guion/03_anexos.md, A20.
+     PROPUESTA CALCULADA, NO PROBADA EN EL ROBOT (docs/mapa_mesa_v2/LEEME.md, primera línea): debe verse en pantalla. -->
+<section class="st full x2" data-family="The stacking task" data-annex="Proposed table layout (not tested)"
+         data-title="Same task, more visible motion of J1 and J3">
+  <div class="eyebrow rv"><b>A19</b> · Proposal · <b>computed, not tested on the robot</b></div>
+  <h2 class="h rv">Proposed table layout: computed, not tested on the robot</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/layout_comparison.png" alt="Current layout against the proposed one in plan, and the travel of J1 and J3 in each move; computed, not tested on the robot">
+      <figcaption>
+        <b>Current layout (A4, B5, C6 → F3) against the proposal (R3, R2, R1 → PILE): travel of J1 and J3 per move.</b>
+        <span class="src">Source: docs/mapa_mesa_v2/ (kinematic model) · COMPUTED — not tested on the robot</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <span class="x2-flag rv">Proposal · computed · not tested on the robot</span>
+      <!-- docs/mapa_mesa_v2/LEEME.md: «Disposición elegida» R3 (−335, −160), R2 (−275, −225), R1 (−190, −245), PILA (−80, 245);
+           totales J1 35.4° → 249.9°, J3 841.9° → 873.9°; ventana de J1 usada 10.7° → 43.9° de 50.1°. -->
+      <ul class="list">
+        <li class="rv"><b>Proposal:</b> picks at (−335, −160), (−275, −225) and (−190, −245) mm, pile at (−80, 245) mm; same order and same program.</li>
+        <li class="rv"><b>J1 would travel 250°</b> over the whole task instead of 35°, using 43.9° of its 50.1° window (10.7° now). J3: 874° instead of 842°.</li>
+        <li class="rv"><b>Nothing here was run:</b> the points, the marks on the table and every measured result belong to the current layout.</li>
+      </ul>
+      <p class="small rv">Before using it: take the robot to the new points, place the supports and make a trial run.</p>
+    </div>
+  </div>
+  <aside class="notes">Es una propuesta calculada, no probada: hay que decirlo así. Con los puntos actuales la base casi no gira; recolocándolos, J1 usaría casi toda su ventana y se vería moverse. Todo lo medido corresponde a la disposición actual. Antes de usarla habría que llevar el robot a los puntos nuevos, colocar los soportes y hacer una pasada de prueba.</aside>
+</section>

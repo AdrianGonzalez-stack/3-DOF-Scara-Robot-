@@ -1,0 +1,87 @@
+\input{preambulo}
+\begin{document}
+
+\section*{Guion de María · diapositivas 5 y 6}
+{\small Entras después de Ainara. Unos 75 segundos en total. Después, Sergio sigue con el simulador, las protecciones y la demo.}
+
+\diapo{5}{Two tasks: one talks, one controls}
+
+El firmware tiene dos tareas.
+
+La de control corre doscientas veces por segundo. Calcula el siguiente punto de la trayectoria y, en cada eje, lee el encoder, aplica el PID y las protecciones y saca el PWM.
+
+La de fondo atiende las órdenes de texto.
+
+\accion{Seguir con el dedo el camino naranja del esquema.} Una orden como «move j3 45» sale del PC por USB. La interpreta el Shell, el planificador genera el perfil y el eje lo sigue.
+
+\accion{Pasar a la diapositiva 6.}
+
+\diapo{6}{A teach pendant, and straight lines by firmware}
+
+Y ahora, dos extras que se ven.
+
+La consola es una aplicación nuestra en Python. Mueve cada eje, guarda puntos y programas, y dibuja el brazo en vivo con los encoders.
+
+Además, el ESP32 resuelve la cinemática inversa en cada ciclo, así que la punta puede ir en línea recta. En 363 milímetros se desvía menos de tres; con el movimiento articular se desvía sesenta. A cambio, tarda diez veces más.
+
+\accion{Cambio:} Sergio os cuenta los extras que no se ven, y después vamos a la demo.
+
+\newpage
+\section*{Información para defender tu parte}
+{\small Esto no se dice en la charla: es para responder preguntas. Anexos que te tocan: A6 (firmware), A14 (cinemática y rectas) y A19 (consola: puntos, programas y telemetría).}
+
+\subsection{Estructura del firmware (A6)}
+La tarea de control es periódica, a 200 Hz (cada 5 ms), en el núcleo 1 del ESP32. Primero el planificador da la siguiente referencia (posición, velocidad y aceleración) de cada eje. Después, en cada eje: leer el encoder y los finales, calcular PID más feedforward, aplicar las protecciones y sacar el PWM.
+
+La tarea de fondo es continua. Atiende las órdenes de texto del PC (por ejemplo, «home all», «move j3 45» o «grip close») y responde «ok …» o «err …». Además lleva la secuencia de home all, el hombre muerto del jog, los programas guardados, los eventos y la telemetría.
+
+Las dos tareas comparten el estado del robot, protegido por un cerrojo (lock).
+
+Lo descargado solo da acceso al hardware: el núcleo de Arduino y una librería para contar los encoders (ESP32Encoder). Todo lo que decide es nuestro: PID, feedforward, homing, protecciones, trayectorias y cinemática.
+
+El control está escrito contra una interfaz de hardware pequeña (Hal.h). Por eso el mismo C++ se compila para tres destinos: el ESP32, los tests unitarios en el PC y un simulador al que la consola se conecta igual que al robot. Hay 54 tests de firmware (integración 13, cinemática 9, parsing 7, PID 8, almacén de puntos 5, ejecución de programas 6, trayectoria 6) y más de 300 de las herramientas del PC. Los arreglos del 13 de diciembre pasaron por los tests antes de llegar a la placa.
+
+\subsection{Cinemática (A14)}
+La directa es $x = L_1\cos\theta_1 + L_3\cos(\theta_1+\theta_3)$, $y = L_1\sin\theta_1 + L_3\sin(\theta_1+\theta_3)$ y $z = d_2 + z_0$, con $L_1 = 200$ mm y $L_3 = 184{,}98$ mm.
+
+La inversa es $\theta_3 = \pm\arccos\big((x^2+y^2-L_1^2-L_3^2)/(2L_1L_3)\big)$ y $\theta_1 = \mathrm{atan2}(y,x) - \mathrm{atan2}(L_3\sin\theta_3,\, L_1 + L_3\cos\theta_3)$.
+
+Los dos signos de $\theta_3$ son los dos lados del codo. Las cogidas usan uno y la pila el otro, y un movimiento cartesiano mantiene el lado en el que está.
+
+La singularidad aparece porque el determinante del jacobiano es $L_1 L_3 \sin\theta_3$, que se anula con el brazo estirado. El firmware rechaza movimientos cartesianos a menos de 3° de esa postura. También hay una zona prohibida sobre la base, por debajo de 37 mm.
+
+Se resuelve en cada ciclo de control (200 Hz), y eso es lo que permite rectas y jog cartesiano. Ojo: el jog cartesiano está programado pero no probado en el robot; las rectas sí están medidas.
+
+\subsection{Rectas: movel frente a movej (A14c y A14d)}
+La recta más larga que cabe dentro de los límites mide 363 mm, de $(-376, 80)$ a $(-222, -249)$ mm. Con movel la punta se queda a menos de 2,9 mm de la recta (unos 1,0 mm RMS). Lo que pide el planificador es recto a 0,03 mm: el resto es error de seguimiento de las articulaciones. Con movej entre los mismos puntos, la punta se sale 60 mm de la recta. El precio es el tiempo: 13,9 y 14,1 s por tramo con movel, frente a unos 1,4 s con movej.
+
+Con el triángulo de lados de 141, 103 y 60 mm: movel se desvía como mucho 2,75 mm; movej, hasta 13 mm en el lado largo y solo 2,8 mm en el corto. Cuanto más corto es el lado, menos se nota la diferencia.
+
+Todo se calcula con los encoders y la cinemática directa: no incluye holguras ni flexión, y no hay medida exterior.
+
+\subsection{Consola y puntos (A19)}
+La consola tiene cuatro pestañas: Mover, Puntos, Programas y Consola. El brazo se dibuja en vivo con la telemetría de los encoders. La captura de la charla es real, del robot el 13/12; las de los anexos A19 y A19b son del simulador.
+
+Puntos: se guarda la pose actual con un nombre y se vuelve a ella con movej o con movel. Los puntos viven en la flash del ESP32. Que sobreviven a un apagado es por diseño (se cargan al arrancar), no lo hemos probado reiniciando. En el robot hay cinco, leídos de vuelta con «p list» a las 22:22 del 13/12: cogida1 (186,39° / 25 mm / 67,53°), cogida2 (178,40 / 25 / 58,84), cogida3 (177,70 / 25 / 38,03), pila (175,69 / 25 / $-85{,}52$) y reposo (180 / 125 / 0). Ir a un punto desde esa pestaña no consta en ningún registro del robot.
+
+Los puntos de la tarea no se enseñaron a mano. El robot fue a los ángulos nominales de cuatro casillas del mapa (A4, B5, C6 y la pila F3) y los soportes se colocaron debajo. Dos casillas del diseño inicial pedían J3 a 85,5° y 81,6°, fuera del límite de $+76{,}9$°. El modelo y los encoders difieren como mucho 1,5 mm.
+
+Programas: un programa es un archivo de texto en la placa, con una orden de consola por línea, más bucles, esperas y llamadas a otros programas. Hay tres guardados: «apilar» (63 líneas), una recta y una prueba de la pinza. Solo «apilar» se ha ejecutado, y solo en el simulador. En el robot se subieron y se comprobaron leyéndolos (en el registro solo consta la lectura de la recta). El apilado medido se lanzó desde el PC con un script, que además abre la pinza de otra manera, así que no es la misma pasada.
+
+Telemetría: cada línea lleva el tiempo, las tres posiciones, las tres referencias, los tres PWM, la posición de la punta por cinemática directa y el estado. Va cada 20 ms en los ensayos. Todas las gráficas salen de esas líneas.
+
+\subsection{Preguntas probables}
+\pregunta{¿Por qué dos tareas y no un bucle?}
+Para que el control vaya siempre a 200 Hz aunque llegue una orden larga por USB. La tarea de control no espera a nadie; la de fondo hace lo lento.
+
+\pregunta{¿Qué hace exactamente movel?}
+Interpola la recta en el espacio cartesiano y resuelve la cinemática inversa en cada ciclo. movej interpola en ángulos, y la punta hace un arco.
+
+\pregunta{¿Por qué movel es diez veces más lento?}
+Porque movel limita la velocidad de la punta en línea recta (el parámetro cartvmax, guardado a 40 mm/s, con aceleración de 80 mm/s²), además de los límites de cada articulación. Con movej, cada eje sigue su propio perfil, que es mucho más rápido. En la tarea usamos movej porque no necesitamos recta. Si insisten en el reparto exacto de los 14 s, no lo hemos analizado.
+
+\pregunta{¿Funciona el Bluetooth o el jog cartesiano?}
+Están programados, pero no probados en el robot. El robot funciona por USB.
+
+\input{comun}
+\end{document}

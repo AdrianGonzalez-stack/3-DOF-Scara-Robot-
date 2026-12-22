@@ -1,0 +1,33 @@
+<!-- A12b · Three joints at once (figura + tabla). Guion: guion/03_anexos.md, A12. La tabla del guion va traspuesta para que quepa junto a la figura. -->
+<section class="st full x2" data-title="Three joints at once">
+  <div class="eyebrow rv"><b>A12b</b> · Control · three-joint test</div>
+  <h2 class="h rv">Three joints at once, at 30, 60 and 100 % speed</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/trio.png" alt="The three joints moving at once at 100 % speed: reference, position and error of J1, Z and J3">
+      <figcaption>
+        <b>The lap at 100 %: reference, position and error of each joint.</b>
+        <span class="src">Source: trio_largo.log; simulation PID gains on J1 and Z · MEASURED</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <!-- fig/figure_data.json, "trio": 30 → 0.55° / 0.20 mm / 0.74°, duty 0.17/0.39/0.54, 136.6 s; 60 → 0.73 / 0.23 / 0.71, 0.33/0.65/0.95, 69.0 s;
+           100 → 0.65 / 0.42 / 2.24, 0.60/0.95/0.95, 42.1 s. sections/05_curves.tex: ocho movimientos, sin fallos, dónde aparecen los 2.2°. -->
+      <table class="tbl t2">
+        <tr class="rv"><th>Speed</th><th class="n">30 %</th><th class="n">60 %</th><th class="n">100 %</th></tr>
+        <tr class="rv"><td>Max error J1</td><td class="n">0.55°</td><td class="n">0.73°</td><td class="n">0.65°</td></tr>
+        <tr class="rv"><td>Max error Z</td><td class="n">0.20 mm</td><td class="n">0.23 mm</td><td class="n">0.42 mm</td></tr>
+        <tr class="rv"><td>Max error J3</td><td class="n">0.74°</td><td class="n">0.71°</td><td class="n">2.24°</td></tr>
+        <tr class="rv"><td>Max duty J1</td><td class="n">0.17</td><td class="n">0.33</td><td class="n">0.60</td></tr>
+        <tr class="rv"><td>Max duty Z</td><td class="n">0.39</td><td class="n">0.65</td><td class="n">0.95</td></tr>
+        <tr class="rv"><td>Max duty J3</td><td class="n">0.54</td><td class="n">0.95</td><td class="n">0.95</td></tr>
+        <tr class="rv"><td>Moving time</td><td class="n">136.6 s</td><td class="n">69.0 s</td><td class="n">42.1 s</td></tr>
+      </table>
+      <ul class="list">
+        <li class="rv">A lap of <b>eight synchronised joint moves</b> with the gripper opening and closing; no move failed.</li>
+        <li class="rv"><b>The 2.24° of J3</b> appear only in the two moves without Z travel, where J3 runs at top speed with its duty saturated.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">La tarea mueve los tres ejes a la vez, así que la última prueba es una vuelta de ocho movimientos sincronizados, repetida al 30, 60 y 100 por ciento. Ningún movimiento falló. El error grande de J3 sale solo cuando no hay recorrido de Z y el codo va a su velocidad máxima con el PWM saturado. Esta prueba es con las ganancias de simulación en J1 y Z, antes de guardar las ajustadas; no se repitió.</aside>
+</section>

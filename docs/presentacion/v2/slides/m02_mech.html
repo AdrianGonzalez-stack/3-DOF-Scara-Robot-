@@ -1,0 +1,24 @@
+<!-- CHARLA 2 · guion/01_principal.md §2. Fuentes: transmisiones: informe/report_v2/sections/01 l.16–18. Límites de software:
+     sections/03 l.26; datos/raw/2026-12-13_pruebas/params_finales_2217.log l.22–23, 52–53, 82–83. L1 = 200 mm, L3 = 184,98 mm:
+     sections/06 l.23. Alcance: informe/report_v2/fig/workspace_measured.png (calculado con los límites medidos y el CAD).
+     El 3D resalta una fila cada 4 s (stations.js -> mech.phases). -->
+<section class="st wide" data-title="Mechanics · one drive per joint" data-view="Side · rest pose">
+  <div class="eyebrow rv"><b>02</b> · Mechanics · designed in Solid Edge, printed in PETG</div>
+  <h2 class="h rv">Gravity loads only the vertical axis</h2>
+  <table class="tbl rv">
+    <tr><th>Joint</th><th>Transmission</th><th>Range (software limits)</th></tr>
+    <tr data-ph="0"><td class="k">J1 base</td><td>printed ring gear 64/21</td><td class="n">150.6 to 200.7°</td></tr>
+    <tr data-ph="1"><td class="k">J2 column (Z)</td><td>T8 lead screw, 8 mm per turn</td><td class="n">12 to 246.6 mm</td></tr>
+    <tr data-ph="2"><td class="k">J3 elbow</td><td>GT2 belt 20/60</td><td class="n">−110.4 to +76.9°</td></tr>
+  </table>
+  <div class="thumbrow rv">
+    <img class="thumb tall" src="assets/charla/workspace_measured.png" alt="Top view of the reachable area">
+    <p class="src">3D model: CAD.<br>Limits: MEASURED on the robot.<br>Reach (left): COMPUTED from the measured limits and the CAD link lengths (L1 = 200 mm, L3 = 185 mm).</p>
+  </div>
+  <div class="mores rv">
+    <a class="more" data-go="a2">Transmissions · @A</a>
+    <a class="more" data-go="a3">Design iterations · @A</a>
+    <a class="more" data-go="a4">3D printing · @A</a>
+  </div>
+  <aside class="notes">Elegimos un SCARA porque la gravedad solo carga el eje vertical: base y codo se mueven en horizontal y nunca sostienen el brazo. Y apilar es, sobre todo, subir y bajar. Cada eje tiene su transmisión: corona impresa en la base, husillo en la columna y correa en el codo. Está diseñado en Solid Edge e impreso en PETG. La zona azul es el alcance calculado.</aside>
+</section>

@@ -1,0 +1,138 @@
+% SCARA R-P-R robot -- technical report, version 2 (structure = the five points of the assignment).
+% Build: pc\.venv\Scripts\python.exe -B informe\report_v2\build.py     (LuaLaTeX, MiKTeX)
+% Numbers typed in the text come from docs/ESTADO_2026-12-13.md and from fig/figure_data.json (make_figures.py).
+% Inputs still missing are listed in MISSING.md; in the sources they are marked with \todo{...}.
+\documentclass[10pt,a4paper]{article}
+
+% ---------------------------------------------------------------- page and fonts
+\usepackage[a4paper,top=2.2cm,bottom=2.3cm,left=2.2cm,right=2.2cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("scarafb", {"file:DejaVuSans.ttf:mode=node;", "file:DejaVuSansMono.ttf:mode=node;"})}
+\setmainfont{LibertinusSerif}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic,
+  BoldItalicFont=*-BoldItalic, RawFeature={fallback=scarafb}]
+\setsansfont{LibertinusSans}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic,
+  RawFeature={fallback=scarafb}]
+\setmonofont{DejaVuSansMono}[Extension=.ttf, UprightFont=*, BoldFont=*-Bold, ItalicFont=*-Oblique,
+  BoldItalicFont=*-BoldOblique, Scale=0.80]
+\usepackage{unicode-math}
+\setmathfont{LibertinusMath-Regular.otf}
+\usepackage{microtype}
+\usepackage[english]{babel}
+
+% ---------------------------------------------------------------- packages
+\usepackage{xcolor,graphicx,booktabs,longtable,array,tabularx,multirow,enumitem,eurosym,pdfpages,etoolbox,pdflscape}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\usepackage[section]{placeins}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+
+\graphicspath{{fig/}}
+\definecolor{slotfill}{gray}{0.93}
+\definecolor{slotline}{gray}{0.60}
+\definecolor{quiet}{gray}{0.40}
+\setlist{nosep,leftmargin=*,topsep=2pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.85}
+
+\titleformat{\section}{\sffamily\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt minus 2pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{4pt plus 1pt}{0.6em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily SCARA R-P-R robot arm}
+\fancyhead[R]{\small\sffamily Technical report}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% ---------------------------------------------------------------- project macros
+% Input still missing (see MISSING.md). Prints nothing; with an optional argument, prints it in quiet grey.
+\NewDocumentCommand{\todo}{o m}{\IfValueT{#1}{\textcolor{quiet}{#1}}}
+% Neutral dash for a table cell whose value is not measured yet.
+\newcommand{\tbm}{\textcolor{quiet}{---}}
+% Slot for a photograph that is not in the project folder yet: \photo{width}{height}{what the photo must show}
+\newcommand{\photo}[3]{\begingroup\setlength{\fboxsep}{0pt}\fcolorbox{slotline}{slotfill}{%
+  \parbox[b][#2][c]{\dimexpr#1-2\fboxrule\relax}{\centering\sffamily\footnotesize\textcolor{quiet}{#3}}}\endgroup}
+% figure(s) side by side, same height: \figs[height]{file1,file2}{caption}{label}
+\newcounter{figcnt}
+\NewDocumentCommand{\figs}{O{5.2cm} m m m}{%
+  \begin{figure}[htbp]\centering
+  \setcounter{figcnt}{0}%
+  \renewcommand*{\do}[1]{\stepcounter{figcnt}}\docsvlist{#2}%
+  \edef\figw{\fpeval{(0.99-0.03*(\the\value{figcnt}-1))/\the\value{figcnt}}}%
+  \def\figsep{}%
+  \renewcommand*{\do}[1]{\figsep\includegraphics[height=#1,width=\figw\linewidth,keepaspectratio]{##1}\def\figsep{\hspace{0.03\linewidth}}}%
+  \docsvlist{#2}%
+  \caption{#3}\label{#4}%
+  \end{figure}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\src}[1]{\textit{#1}}          % data source at the end of a caption
+% Title-block data: fill in when known (MISSING.md). Empty = the line is not printed.
+\newcommand{\reportdate}{}
+\newcommand{\repourl}{}
+
+\input{generated/values.tex}
+
+\hypersetup{pdftitle={SCARA R-P-R robot arm -- Technical report}, pdfauthor={Adrián González, Ainara Fernández, María Reyes Verde, Sergio Álvarez}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- cover page (own page; the body starts on page 1)
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\sffamily\Huge\bfseries SCARA robot arm\\[4pt] with three closed-loop DC joints\par}
+\vspace{0.6cm}
+{\sffamily\large Technical report\par}
+\vspace{1.0cm}
+\includegraphics[width=0.92\linewidth,height=0.52\textheight,keepaspectratio]{photo_cover}\par
+\vspace{2pt}
+{\small\textcolor{quiet}{The robot, with its bench supply and the teach pendant on the PC (photograph; background retouched with AI).}\par}
+\vfill
+{\sffamily\large Robot Control Architectures\par}
+\vspace{2pt}
+{\sffamily Universidad Carlos III de Madrid\par}
+\vspace{0.8cm}
+{\large Adrián González \,·\, Ainara Fernández \,·\, María Reyes Verde \,·\, Sergio Álvarez\par}
+\ifdefempty{\reportdate}{}{\vspace{6pt}{\reportdate\par}}
+\ifdefempty{\repourl}{}{\vspace{2pt}{\small Source code: \url{\repourl}}\par}
+\vspace*{0.6cm}
+\end{titlepage}
+\setcounter{page}{1}
+
+\input{sections/00_introduction}
+\input{sections/01_selection}
+\input{sections/02_cad}
+\input{sections/03_sensors}
+\input{sections/04_pid}
+\input{sections/05_curves}
+\input{sections/06_extras}
+\input{sections/07_task}
+\label{body-end}
+
+% ---------------------------------------------------------------- annexes (do not count towards the 10 pages)
+\clearpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\fancyhead[R]{\small\sffamily Annexes}
+\input{annexes/a_bom}
+\input{annexes/b_drawings}
+\input{annexes/c_pid_study}
+\input{annexes/d_curves}
+\input{annexes/e_wiring}
+\input{annexes/f_repository}
+
+\end{document}

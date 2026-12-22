@@ -1,0 +1,117 @@
+<meta charset="utf-8">
+<title>Reconexión SCARA por grupos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Una columna: un bloque por grupo, cada cable es una fila "origen — color — destino" */
+:root{--bg:#f3f5f7;--card:#fff;--fg:#17212b;--mut:#5b6875;--line:#d5dce3;--acc:#135e96;--ok:#1d7a3a;--bad:#b3261e;--warnbg:#fff4d6;--warn:#7a5200;--hi:#ffd54a;--hifg:#1b1b1b;
+--mono:"JetBrains Mono",Consolas,monospace;--sans:system-ui,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161c;--card:#19222b;--fg:#e8eef3;--mut:#9aa8b5;--line:#2f3c48;--acc:#7cc0f0;--ok:#6fd28c;--bad:#ff8a80;--warnbg:#3a2f12;--warn:#ffd98a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161c;--card:#19222b;--fg:#e8eef3;--mut:#9aa8b5;--line:#2f3c48;--acc:#7cc0f0;--ok:#6fd28c;--bad:#ff8a80;--warnbg:#3a2f12;--warn:#ffd98a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:24px;margin:0;text-wrap:balance} h2{font-size:18px;margin:0;color:var(--acc)} p{margin:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+ol,ul{margin:0;padding-left:20px}
+.warn{background:var(--warnbg);color:var(--warn);padding:8px 10px;border-radius:4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:6px;font-size:14px}
+.row b{font-family:var(--mono);font-size:13px} .row small{display:block;color:var(--mut)}
+.wire{height:6px;border-radius:3px;border:1px solid var(--mut)}
+.dib{overflow:auto;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.dib img{display:block;width:100%;height:auto}
+.dib.zoom{cursor:zoom-out;max-height:85vh}
+.dib.zoom img{width:1600px;max-width:none}
+details summary{cursor:pointer;color:var(--acc)}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:2px 24px;font:12px var(--mono);max-width:300px;margin:8px auto 0}
+.board div{padding:1px 6px;border:1px solid var(--line);color:var(--mut)}
+.board div.on{background:var(--hi);color:var(--hifg);font-weight:700}
+.meas{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-top:2px solid var(--acc);padding-top:10px}
+.meas input{width:72px;font:15px var(--mono);padding:4px 6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:4px}
+.v{font-weight:700} .v.ok{color:var(--ok)} .v.bad{color:var(--bad)}
+button{font:inherit;padding:8px 14px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:4px;cursor:pointer;align-self:flex-start}
+textarea{width:100%;box-sizing:border-box;font:12px var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+</style>
+<main>
+<h1>Reconexión SCARA por grupos</h1>
+<section>
+<h2>En cada grupo, siempre igual</h2>
+<ol>
+<li>USB desenchufado, convertidor y fuente de 12 V apagados.</li>
+<li>Conecta <b>solo</b> los cables de ese grupo.</li>
+<li>Con el polímetro en ohmios, mide entre la regleta +3V3 y la regleta GND (desde el grupo 1). Más de 1 kΩ. Si pita o da casi 0, hay un corto: no enchufes.</li>
+<li>Enchufa el USB y después el convertidor. Si algo se calienta o huele, apaga.</li>
+<li>Con la punta negra en GND, apunta <b>3V3</b> y <b>5V</b>. En el grupo 0, en las patillas del ESP32; desde el grupo 1, en las <b>regletas</b>.</li>
+<li>Si sale mal o baja más de 0,1 V respecto al grupo anterior, <b>para ahí</b>: ese grupo es el sospechoso.</li>
+</ol>
+<p><b>Correcto:</b> 3V3 entre 3,20 y 3,40 V · 5V de 4,4 V o más en el ESP32 y de 4,75 a 5,25 V en la regleta.</p>
+<p class="warn">Los 12 V no se encienden hasta el grupo 12.</p>
+<p>Pulsa un dibujo para ampliarlo.</p>
+<details><summary>Cómo orientar el ESP32</summary><p>Visto desde arriba, antena arriba y USB abajo. «Izq. 1» es la patilla de arriba a la izquierda (3V3). «Der. 1» es la de arriba a la derecha (GND). Se cuenta de arriba abajo.</p></details>
+</section>
+<div id="groups" style="display:contents"></div>
+<section>
+<h2>Pasarle las medidas a Claude</h2>
+<button type="button" id="copy">Copiar medidas</button>
+<textarea id="out" rows="6" hidden></textarea>
+</section>
+</main>
+<script>
+const J2=["3V3","EN","VP 36","VN 39","34","35","32","33","25","26","27","14","12","GND","13","SD2","SD3","CMD","5V"];
+const J3=["GND","23","22","TX","RX","21","GND","19","18","5","17","16","4","0","2","15","SD1","SD0","CLK"];
+const C={red:"#d23434",blk:"#222",yel:"#e3b922",grn:"#2e9e4f",blu:"#2f6fd6",wht:"#fff",org:"#e8801a",pur:"#8e44ad",cya:"#17a2a2",brn:"#7a4a1c",jmp:"#d9a400"};
+const V=["Regleta +3V3"], G=["Regleta GND"];
+// destino en el ESP32: [lado, número]
+const E=(s,n)=>({s,n});
+const enc=(m,a,b)=>[["Motor "+m+" · 3V3","cable azul",C.blu,V],["Motor "+m+" · GND","cable negro",C.blk,G],["Motor "+m+" · C1","cable amarillo",C.yel,a],["Motor "+m+" · C2","cable verde",C.grn,b]];
+const lim=(n,p)=>[[n+" · VCC","módulo",C.org,V],[n+" · GND","módulo",C.blk,G],[n+" · S","módulo",C.pur,p]];
+const limTail="Con el polímetro puesto en 3V3, pulsa cada final y mantenlo. La tensión no debe moverse. Si cae al pulsar, VCC, GND o S están cambiados en ese módulo.";
+const groups=[
+{t:"ESP32 solo",w:[],n:["Quita todos los cables del ESP32. Solo el USB.","Si sale mal: cambia el cable USB, luego el puerto y luego prueba con un cargador de móvil.","Si sigue mal con los tres, la placa (o el polímetro) está mal. Comprueba el polímetro con una pila y prueba otro ESP32."]},
+{t:"Convertidor y regletas",w:[["Convertidor 3,3 V","",C.org,V],["Convertidor GND","",C.blk,G],["Convertidor 5 V","",C.red,["Regleta +5 V"]],["ESP32 · GND","izq. 14",C.blk,G]],n:["Jack a 9 V con el positivo en el centro. El 3V3 del ESP32 no se conecta a nada."]},
+{t:"Driver 1: alimentación lógica",w:[["Driver 1 · VCC","",C.org,V],["Driver 1 · GND","el del lado de señales",C.blk,G],["Driver 1 · STBY","puente",C.jmp,["Driver 1 · VCC"]]],n:["Mira bien la serigrafía: VM (12 V) está pegado a VCC y es fácil confundirlos."]},
+{t:"Driver 2: alimentación y puentes",w:[["Driver 2 · VCC","",C.org,V],["Driver 2 · GND","el del lado de señales",C.blk,G],["Driver 2 · STBY","puente",C.jmp,["Driver 2 · VCC"]],["Driver 2 · AIN1","puente",C.jmp,["Driver 2 · BIN1"]],["Driver 2 · AIN2","puente",C.jmp,["Driver 2 · BIN2"]],["Driver 2 · PWMA","puente",C.jmp,["Driver 2 · PWMB"]],["Driver 2 · AO1","puente",C.jmp,["Driver 2 · BO1"]],["Driver 2 · AO2","puente",C.jmp,["Driver 2 · BO2"]]],n:["El driver 2 va girado 180°. El driver 1 no lleva puentes A–B."]},
+{t:"Señales ESP32 → drivers",w:[["J1 · Driver 1 PWMA","",C.pur,E(2,7)],["J1 · Driver 1 AIN1","",C.blu,E(2,9)],["J1 · Driver 1 AIN2","",C.cya,E(2,8)],["J2 · Driver 1 PWMB","",C.pur,E(2,12)],["J2 · Driver 1 BIN1","",C.blu,E(2,10)],["J2 · Driver 1 BIN2","",C.cya,E(2,11)],["J3 · Driver 2 PWMA","",C.pur,E(3,12)],["J3 · Driver 2 AIN1","",C.blu,E(3,10)],["J3 · Driver 2 AIN2","",C.cya,E(3,11)]],n:["Nada en izq. 13 (GPIO12): con eso en alto la placa no arranca."]},
+{t:"Encoder J1 (base)",w:enc("J1",E(2,3),E(2,4)),n:["VP está justo debajo de EN. No te equivoques de patilla.","M1 (rojo) y M2 (blanco) del mismo conector se dejan sueltos y aislados hasta el grupo 12."]},
+{t:"Encoder J2 (eje Z)",w:enc("J2",E(3,13),E(3,16)),n:["M1 y M2 siguen sueltos."]},
+{t:"Encoder J3 (codo)",w:enc("J3",E(2,5),E(2,6)),n:["M1 y M2 siguen sueltos."]},
+{t:"Finales de J1",w:[...lim("J1 inicio",E(3,2)),...lim("J1 fin",E(3,3))],n:[limTail,"«J1 fin» se leía pulsado en reposo. Deja el brazo en el centro de su recorrido para comprobarlo."]},
+{t:"Finales de J2",w:[...lim("J2 abajo",E(3,6)),...lim("J2 arriba",E(3,8))],n:[limTail]},
+{t:"Finales de J3",w:[...lim("J3 inicio (lado horario)",E(3,9)),...lim("J3 fin (lado antihorario)",E(2,15))],n:[limTail]},
+{t:"Servo de la pinza",w:[["Servo · marrón","",C.brn,G],["Servo · naranja","señal",C.org,E(3,15)],["Servo · rojo","+",C.red,["Regleta +5 V"]]],n:["Los 5 V del convertidor nunca van al ESP32 ni a la regleta +3V3."]},
+{t:"12 V y motores",w:[["Fuente 12 V +","",C.red,["Driver 1 · VM"]],["Fuente 12 V +","",C.red,["Driver 2 · VM"]],["Fuente 12 V −","",C.blk,["Driver 1 · GND (lado potencia)"]],["Fuente 12 V −","",C.blk,["Driver 2 · GND (lado potencia)"]],["Motor J1 · M1","rojo",C.red,["Driver 1 · AO1"]],["Motor J1 · M2","blanco",C.wht,["Driver 1 · AO2"]],["Motor J2 · M1","rojo",C.red,["Driver 1 · BO1"]],["Motor J2 · M2","blanco",C.wht,["Driver 1 · BO2"]],["Motor J3 · M1","rojo",C.red,["Driver 2 · AO1"]],["Motor J3 · M2","blanco",C.wht,["Driver 2 · AO2"]]],n:["Solo si los grupos 0 a 11 han salido bien.","Los 12 V van directos a los drivers, nunca por la protoboard.","Antes de encender la fuente, el ESP32 debe tener cargado t03b_identificar (deja los motores parados).","Encender: USB, convertidor y 12 V. Apagar en el orden contrario."]}
+];
+let saved={};try{saved=JSON.parse(localStorage.getItem("medidas")||"{}")}catch(e){}
+const label=d=>Array.isArray(d)?[d[0],""]:["GPIO "+(d.s==2?J2:J3)[d.n-1],(d.s==2?"izq. ":"der. ")+d.n];
+const root=document.getElementById("groups");
+groups.forEach((g,i)=>{
+  const s=document.createElement("section");
+  const rows=g.w.map(([a,an,col,d])=>{const [b,bn]=label(d);return `<div class="row"><div><b>${a}</b><small>${an}</small></div><div class="wire" style="background:${col}"></div><div><b>${b}</b><small>${bn}</small></div></div>`}).join("");
+  s.innerHTML=`<h2>Grupo ${i} · ${g.t}</h2>${g.n.map(t=>`<p>${t}</p>`).join("")}
+  <div class="dib" role="button" tabindex="0" aria-label="Ampliar el dibujo"><img src="reconexion/grupo_${String(i).padStart(2,"0")}.png" alt="Dibujo del grupo ${i}: ${g.t}"></div>
+  <details><summary>Ver los cables en lista</summary>${rows}</details>
+  <div class="meas"><label>3V3 <input id="a${i}" inputmode="decimal" placeholder="V"></label><label>5V <input id="b${i}" inputmode="decimal" placeholder="V"></label><span class="v" id="r${i}" aria-live="polite"></span></div>`;
+  const dib=s.querySelector(".dib"), zoom=()=>dib.classList.toggle("zoom");
+  dib.addEventListener("click",zoom);
+  dib.addEventListener("keydown",ev=>{if(ev.key=="Enter"||ev.key==" "){ev.preventDefault();zoom()}});
+  root.appendChild(s);
+});
+const num=id=>parseFloat(document.getElementById(id).value.replace(",","."));
+function judge(i){
+  const a=num("a"+i),b=num("b"+i),r=document.getElementById("r"+i);
+  const bad=[];
+  if(!isNaN(a)&&(a<3.2||a>3.4))bad.push("3V3 fuera de rango");
+  if(!isNaN(b)&&(i==0?b<4.4:(b<4.75||b>5.25)))bad.push("5V fuera de rango");
+  r.textContent=bad.length?bad.join(" y ")+": para aquí":(!isNaN(a)&&!isNaN(b)?"Bien, sigue":"");
+  r.className="v "+(bad.length?"bad":"ok");
+}
+groups.forEach((g,i)=>["a","b"].forEach(k=>{
+  const el=document.getElementById(k+i);el.value=saved[k+i]||"";
+  el.addEventListener("input",()=>{saved[k+i]=el.value;try{localStorage.setItem("medidas",JSON.stringify(saved))}catch(e){}judge(i)});
+  judge(i);
+}));
+document.getElementById("copy").addEventListener("click",ev=>{
+  const t=groups.map((g,i)=>`Grupo ${i} ${g.t}: 3V3=${document.getElementById("a"+i).value||"-"} 5V=${document.getElementById("b"+i).value||"-"}`).join("\n");
+  const o=document.getElementById("out");o.value=t;
+  const fail=()=>{o.hidden=false;o.select()};
+  try{navigator.clipboard.writeText(t).then(()=>ev.target.textContent="Copiado",fail)}catch(e){fail()}
+});
+</script>

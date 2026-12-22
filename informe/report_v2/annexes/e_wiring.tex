@@ -1,0 +1,36 @@
+\clearpage
+\section{Wiring and pinout}\label{anx:wiring}
+
+Motor power (12\,V) goes directly from the supply to the two drivers, never through the breadboard. The ESP32 is
+powered by USB and, as wired now, its 3V3 pin feeds the encoders, the limit switches and the logic side of the drivers,
+and its 5\,V pin feeds the gripper servo only; everything shares ground (Figure~\ref{fig:wiring}). Power-up order: USB, then 12\,V; power-down in reverse.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\linewidth]{diagram_wiring}
+\caption{Power and signal architecture. \src{Source: drawn from \file{docs/PINOUT.md}.}}\label{fig:wiring}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Pin assignment (\file{firmware/include/config.h}, checked against \file{docs/PINOUT.md} by a test).}\label{tab:pins}
+\begin{tabular}{@{}lccccccl@{}}\toprule
+Joint & PWM & IN1 & IN2 & Encoder A / B & Switch min & Switch max & Driver \\\midrule
+J1 base & 32 & 25 & 33 & 36 / 39 & 23 & 22 & no.\,1, channel A \\
+J2 column (Z) & 14 & 26 & 27 & 4 / 15 & 21 (bottom) & 19 (top) & no.\,1, channel B \\
+J3 elbow & 16 & 5 & 17 & 34 / 35 & 18 (clockwise) & 13 & no.\,2, channels A+B in parallel \\
+Gripper servo & 2 & & & & & & 50\,Hz, 5\,V from the ESP32 board \\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Notes.} Motor PWM is 20\,kHz with 10-bit resolution. GPIO 34, 35, 36 and 39 are input-only pins without
+internal pull-ups, used for encoders; GPIO 2, 5 and 15 are boot-strapping pins that the design accepts, and uploads
+sometimes need a second attempt. The limit switches read HIGH at rest and LOW when pressed. The STBY pins of both
+drivers are tied to VCC, so the drivers are always enabled. J1 and J3 home on their min switch; Z homes on its max
+(top) switch.
+
+\begin{figure}[htbp]\centering
+\includegraphics[height=7.6cm]{wiring_J2_completo}\hfill
+\includegraphics[height=7.6cm]{wiring_grupo_00}
+\caption{Two sheets of the step-by-step rewiring guide used to rebuild the breadboard (text in Spanish): the complete
+J2 group (top) and the first step, the ESP32 alone with the points where its voltages are checked (bottom). \src{Source: project wiring guide, \file{docs/electronica/reconexion/}.}}\label{fig:rewiring}
+\end{figure}
+

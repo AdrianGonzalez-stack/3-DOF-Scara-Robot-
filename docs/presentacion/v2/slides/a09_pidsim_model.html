@@ -1,0 +1,28 @@
+<!-- A9a · Estudio de PID en simulación: modelo, sintonías y criterio. Guion: guion/03_anexos.md, A9a.
+     Figura: assets/graficas/sim_pid_j1.png (versión 16:9 de informe/report_v2/fig/sim_pid_j1.png; SIMULACIÓN, modelo anterior 1:30).
+     Fuente: informe/report_v2/annexes/c_pid_study.tex (modelo G(s) = K·e^(−Ls)/(s(τs+1)); cuatro sintonías; criterio sobrepaso ≤ 2 %,
+     error en la punta ≤ 1 mm y menor ITAE; planta de catálogo 1:30, real 1:270; estudio no repetido con la planta medida). -->
+<section class="st full" data-family="Control" data-annex="PID study in simulation against the robot"
+         data-title="Model, tunings and criterion">
+  <div class="eyebrow rv"><b>A9</b> · Control · Theoretical study</div>
+  <h2 class="h rv">PID study in simulation (earlier model) against the robot</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/sim_pid_j1.png" alt="Simulated 10 degree step of J1 with four tunings: manual, SIMC, Ziegler-Nichols and ITAE-optimised">
+      <figcaption>
+        <span class="tag sim">Simulation, earlier model (1:30 gearbox)</span>
+        <span class="src">Source: report, Annex C; plant model from catalogue values · SIMULATION, not the response of this robot</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <ul class="list">
+        <li class="rv"><b>Model of a joint in position:</b> integrator, first-order lag and delay, G(s) = K·e<sup>−Ls</sup> / (s(τs + 1)), with the saturation, dead band and minimum duty of the firmware.</li>
+        <li class="rv"><b>Four tunings compared:</b> by hand, SIMC, Ziegler–Nichols and an optimisation of ITAE.</li>
+        <li class="rv"><b>Criterion:</b> overshoot ≤ 2 %, tip error ≤ 1 mm, then lowest ITAE.</li>
+        <li class="rv"><b>Catalogue plant, 1:30 gearbox; the real one is 1:270.</b> The study gave the starting gains and the method. It was not repeated with the measured plant.</li>
+      </ul>
+      <a class="more rv" data-go="pidsim_robot">What the robot did · @A</a>
+    </div>
+  </div>
+  <aside class="notes">El estudio es anterior al robot, con una planta de catálogo que tenía mal la reductora: 1:30 en vez de 1:270. Comparamos cuatro sintonías y elegimos con un criterio fijo: sobrepaso menor del 2 por ciento, error en la punta menor de un milímetro y, entre las que pasan, la de menor ITAE. Sirvió para tener ganancias de partida y un método, no para predecir la respuesta de este robot.</aside>
+</section>

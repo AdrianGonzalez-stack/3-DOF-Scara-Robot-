@@ -1,0 +1,107 @@
+\input{preambulo}
+\begin{document}
+
+\section*{Guion de Ainara · diapositivas 3 y 4}
+{\small Entras después de Adrián. Unos 75 segundos en total. Después, María sigue con la estructura del programa.}
+
+\diapo{3}{One motor model, two drivers, separate supplies}
+
+La electrónica es corta a propósito.
+
+Los tres ejes llevan el mismo motorreductor con encoder: así hay un solo tipo de driver y un solo juego de parámetros. El ESP32 cuenta los encoders por hardware.
+
+Los doce voltios van directos a los drivers. La lógica, los sensores y el servo tienen su propia fuente.
+
+Seis finales de carrera, dos por eje, dan la referencia. Y el PC se conecta por USB.
+
+\accion{Pasar a la diapositiva 4.}
+
+\diapo{4}{Feedforward does the work; PID corrects the rest}
+
+Cada eje ejecuta nuestro controlador cada cinco milisegundos.
+
+La referencia nunca salta: sale de un perfil trapezoidal. Al PID se le suma un feedforward, y sus ganancias salen de una recta medida de velocidad frente a PWM. Así el PID solo corrige lo que queda.
+
+\accion{Señalar la gráfica de la derecha.} En el codo, el error de seguimiento bajó de casi nueve grados a medio grado.
+
+Y como los encoders son relativos, cada arranque empieza con un homing.
+
+\accion{Cambio:} María os explica cómo está organizado el programa.
+
+\newpage
+\section*{Información para defender tu parte}
+{\small Esto no se dice en la charla: es para responder preguntas. Anexos que te tocan: A5 (alimentación y pines), A7 (parámetros), A8 (homing), A9 (estudio PID en simulación), A10 (ganancias), A11 (feedforward), A12 (límites de velocidad) y A17 (tabla de resultados).}
+
+\subsection{Alimentación y cableado (A5)}
+Los 12 V van directos de la fuente a los dos TB6612FNG, nunca por la protoboard. El MB102 da 3,3 V a la lógica de los drivers, a los encoders y a los finales, y 5 V solo al servo. El ESP32 se alimenta por USB y todo comparte masa.
+
+¿Por qué una fuente aparte? Con los sensores conectados, el pin de 5 V de la placa daba 3,8 V y el de 3V3 daba 2,4 V. El servo no funcionaba desde ese pin y el USB se caía. Desde el 8 de diciembre la lógica va con el MB102.
+
+El PWM de los motores es de 20 kHz y 10 bits. Los finales leen HIGH en reposo y LOW pulsados. Los STBY de los dos drivers están atados a VCC: por software se sueltan los motores, pero no se les corta la tensión.
+
+Pines: J1 y Z comparten el driver 1 (un canal cada uno) y J3 usa los dos canales del driver 2 en paralelo. Los encoders de J1 y J3 van en los GPIO 34, 35, 36 y 39, que son solo de entrada y no tienen pull-up interno. Los GPIO 2, 5 y 15 son de arranque, y a veces hay que subir el firmware dos veces. Los finales de J3 aparecieron cruzados dos veces (el 01/12 y el 08/12) y se corrigió en la configuración, no moviendo cables. No quedan pines útiles libres. Las tablas de pines del firmware y de PINOUT.md las compara un test automático.
+
+\subsection{Parámetros guardados (A7)}
+Todo vive en la flash y se cambia desde la consola sin recompilar.
+
+Escalas: 100,57 cuentas por grado en J1 (teórica), 1485 por mm en Z y 99,0 por grado en J3.
+
+Perfil: J1 a 40 °/s y 300 °/s², Z a 4,0 mm/s y 20 mm/s², J3 a 49 °/s y 490 °/s². El PWM está limitado a 0,95 en los tres ejes.
+
+Feedforward (kv / kf / ka): J1 0,022 / 0,02 / 0,0015; Z 0,22 / 0,04 / 0; J3 0,0193 / 0,06 / 0,00147.
+
+PID guardado (Kp / Ki / Kd): J1 0,12 / 0,01 / 0,008; Z 0,8 / 0,1 / 0,03; J3 0,0673 / 0,0245 / 0,00489. Las de J3 son el ajuste anterior reescalado por 1,22 al corregir su escala: no es otro ajuste.
+
+Pinza: abierta a 92° y cerrada a 59° sobre un cubo de 25 mm. A 64° las mordazas ya tocan, y por debajo de 57° el servo zumba.
+
+\subsection{Homing (A8)}
+En cada eje: se acerca al final, retrocede hasta que suelta, vuelve despacio y toma el cero en ese flanco.
+
+La secuencia de home all es: subir Z 20 mm solo con el encoder, referenciar J1, después J3, ir a 180° y 0°, referenciar Z hacia arriba y bajar a 125 mm. Tarda unos 62 s si Z empieza cerca de arriba.
+
+Repetibilidad (cinco home all seguidos): J1 y J3 repiten dentro de 0,04°. Z, con el final inferior, se movía hasta 3,15 mm entre homings; con el superior, en seis homings, como mucho 0,20 mm. Como el encoder es el mismo, el fallo estaba en el final inferior, y no se investigó por qué. Cambiar el home de Z fue un parámetro: el final superior se leyó en las coordenadas que ya había, y todas las alturas guardadas siguieron valiendo.
+
+Fuera de la serie hubo cuatro saltos mayores ese día: J1 $-2{,}23$° y $+0{,}71$° en los primeros homings; J3 $-5{,}87$° después de la pasada fallida de las 21:51 (equivale a un diente de la polea de 60; sospechamos que saltó la correa, sin confirmarlo); y J1 $+1{,}15$° antes de la última pasada, sin causa conocida. El desplazamiento es el que informa el firmware respecto del cero anterior, no una medida exterior.
+
+\subsection{Estudio PID en simulación (A9)}
+El estudio es anterior al robot y usaba una planta de catálogo con la reductora mal (1:30 en vez de 1:270). El modelo de cada articulación era $G(s) = K e^{-Ls} / (s(\tau s + 1))$, con la saturación, la banda muerta y el PWM mínimo del firmware. Se compararon cuatro sintonías: a mano, SIMC, Ziegler--Nichols y una optimización del ITAE. El criterio fue sobrepaso menor del 2 \%, error en la punta menor de 1 mm y, entre las que pasaban, la de menor ITAE.
+
+En simulación las ganancias ITAE no sobrepasaban. En el robot sobrepasaron: J1 un 13 \% (3,8 s), Z un 8 \% (2,2 s) y J3 un 20 \% (2,9 s), con demasiada acción integral. El estudio sirvió para tener ganancias de partida y un método, no para predecir este robot, y no se repitió con la planta medida.
+
+\subsection{Ajuste de ganancias (A10)}
+En los tres ejes, la solución fue menos integral y más proporcional y derivativa. Con las ganancias guardadas no hay sobrepaso: J1 se asienta en 0,60 s (escalón de 8°), Z en 1,0 s (3 mm) y J3 en 0,85 s (8°). Los escalones de J1 y Z se hicieron el 13/12 con el PWM a 0,95 y el feedforward apagado. Los de J3 son del 08/12, con el PWM limitado a 0,35.
+
+En las rampas de J1 a 40 °/s, con la pinza montada y Z a 230 mm, el error máximo fue de 0,81° con las ganancias de simulación y de 0,31° con las guardadas.
+
+\subsection{Feedforward (A11)}
+La ley de control es $u = K_p e + K_i \int e\,dt - K_d \dot y + k_v \dot r + k_f\,\mathrm{sign}(\dot r) + k_a \ddot r$. La derivada va sobre la medida y no sobre el error.
+
+Las etapas en J3 (la misma referencia sinusoidal de $\pm$37°) fueron: 8,9° de error máximo con el PID de simulación y el primer kv; 3,1° con el PID retocado y mejor kv; 1,8° añadiendo el rozamiento kf; y 0,5° añadiendo la aceleración ka. Ojo: entre la primera y la segunda etapa cambian a la vez el PID, kv y la velocidad de pico (51 frente a 46 °/s), así que esa mejora no es solo del feedforward. Con el PID fijo (de la etapa 2 a la 4), el error bajó de 3,1° a 0,5°. En J1 bajó de 2,9° a 0,67° al pasar de kv 0,019 a kv 0,022 más ka.
+
+El método que funcionó, por eje, fue: primero, velocidad frente a PWM en lazo abierto en los dos sentidos; segundo, la pendiente de la recta da kv y la ordenada da kf; tercero, el PID corrige lo que queda, mirando el error de seguimiento.
+
+\subsection{Límites de velocidad (A12)}
+Los límites son lo que cada eje sigue sin pasar de PWM 0,95. J3: el error se queda en 0,4–0,5° hasta 57 °/s, pero desde unos 49 °/s el PWM satura. Z: a PWM 0,95 da 4,07 mm/s subiendo y 4,46 bajando; en lazo cerrado recorre su carrera en 58,7 s con PWM medio de 0,87 subiendo y 0,82 bajando, así que va casi al límite. J1: 48–49 °/s en lazo abierto, y se deja en 40.
+
+Seguimiento a velocidad máxima: Z tiene un error máximo de 0,34 mm subiendo y 0,20 bajando. J1 tiene 0,67°, y en reposo se queda a 0,18° del destino, dentro de su banda muerta de 0,2° (unos 1,3 mm en la punta con el brazo estirado).
+
+Prueba de los tres ejes a la vez (ocho movimientos sincronizados al 30, 60 y 100 \%): ningún movimiento falló. Al 100 \% el error máximo fue 0,65° en J1, 0,42 mm en Z y 2,24° en J3. Esos 2,24° solo aparecen en los dos movimientos sin recorrido de Z, con J3 saturado.
+
+\subsection{Cuidado con qué ganancias se midió cada cosa (A17)}
+Las pruebas de seguimiento, de reposo y de tres ejes se hicieron con las ganancias de simulación en J1 y Z. Las ajustadas se guardaron después, a las 21:59, y esas pruebas no se repitieron. La pasada de apilado de las 22:06 ya lleva las guardadas: al coger y soltar, el error es como mucho 0,20° en J1, 0,16 mm en Z y 0,16° en J3.
+
+\subsection{Preguntas probables}
+\pregunta{¿Por qué feedforward y no solo PID?}
+Porque con cualquier PID el codo tenía varios grados de error siguiendo una referencia en movimiento. El feedforward da el PWM que hace falta para esa velocidad, y el PID solo corrige el resto.
+
+\pregunta{¿Cómo sacasteis las ganancias?}
+Ganancias de partida de la simulación, y después escalones en el robot: menos integral y más proporcional y derivativa. El feedforward sale de la recta medida de velocidad frente a PWM.
+
+\pregunta{¿Por qué homing en cada arranque?}
+Porque los encoders son incrementales: al apagar se pierde la posición. Un flanco de un final de carrera fija el cero.
+
+\pregunta{¿Qué pasa si se cae la tensión de la lógica?}
+Antes del 8 de diciembre pasaba: se caía el USB. Por eso la lógica tiene su propia fuente, el MB102.
+
+\input{comun}
+\end{document}

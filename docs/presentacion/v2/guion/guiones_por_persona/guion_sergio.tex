@@ -1,0 +1,103 @@
+\input{preambulo}
+\begin{document}
+
+\section*{Guion de Sergio · diapositivas 7 y 8 y demo}
+{\small Entras después de María. Unos 60 segundos de charla y, después, la demo (unos dos minutos con el robot apilando).}
+
+\diapo{7}{Tested in simulation, protected on the robot}
+
+Y dos extras que no se ven.
+
+El mismo código de control corre en el ESP32, en los tests y en un simulador en el PC. Estas imágenes son del simulador.
+
+Y las protecciones: el robot arranca deshabilitado, tiene límites por software y detección de calado, que ya ha actuado de verdad en el robot.
+
+No hay seta de emergencia: los doce voltios se cortan a mano.
+
+\accion{Pasar a la diapositiva 8.}
+
+\diapo{8}{Live: three cubes in about two minutes}
+
+Ahora lo vais a ver apilar tres cubos. Fijaos en dos cosas.
+
+Coge primero el cubo más lejano, para que un cubo en la pinza nunca pase por encima de otro que espera.
+
+Y mirad la columna: Z es el eje lento y se mueve casi todo el tiempo.
+
+La pasada que medimos duró ciento diecinueve segundos.
+
+\accion{Lanzar la pasada. Mientras apila, se puede callar o señalar la columna. Al terminar:} Y esto es todo; si tenéis preguntas, los detalles están en los anexos.
+
+\newpage
+\section*{Información para defender tu parte}
+{\small Esto no se dice en la charla: es para responder preguntas. Anexos que te tocan: A6c (protecciones), A13 (apilado), A16 (limitaciones), A18 (estado de cada extra) y A20 (propuesta de mapa nuevo).}
+
+\subsection{Antes de la demo}
+El home all tiene que estar hecho antes de empezar a hablar: tarda unos 62 s si Z empieza cerca de arriba. La pasada se lanza desde el PC con el script scripts/consola/apilar.py, igual que la medida, y no desde el programa guardado en la placa. Los puntos que tiene el robot son los de la disposición actual (cogidas A4, B5 y C6, y pila F3).
+
+El tiempo de hoy depende de la altura de Z al empezar. Las pasadas de 127 s salieron con Z 31 mm más alta, y 31 mm a 4 mm/s son unos 8 s. Si hoy no sale 119, esa es la explicación, y no las ganancias.
+
+Ten la mano cerca para cortar: Ctrl+C en la ventana del script (manda \texttt{stop}) o, si hace falta, los 12 V. Durante la pasada, la consola tiene que estar cerrada, porque el puerto COM solo lo abre un programa a la vez. Los pasos están en la chuleta de la demo.
+
+\subsection{Protecciones (A6c): dónde se ha visto actuar cada una}
+La detección de calado actúa si hay PWM y el encoder no se mueve durante 0,4 s: da fallo y suelta los motores. Actuó en el robot el 13/12 a las 19:26. Al montar la pinza, el final de inicio de J1 se quedó sin señal, el homing no paró, la base giró unos 121° y fue el calado el que soltó el motor. En la charla no contamos la avería: decimos solo que ya ha actuado.
+
+Los límites por software rechazan objetivos fuera de rango y avisan cerca del límite. Se ven en los registros del robot (Z sujeta en sus límites, de 17:07 a 17:12).
+
+La comprobación del sentido del homing hace fallar el homing si se encuentra primero el final contrario. Actuó a las 19:48, cuando Z empezó el homing apoyada en su final superior. Después el firmware se cambió para tolerar ese arranque, pero eso solo se ha probado en el simulador.
+
+El arranque deshabilitado se ve en todos los arranques del robot (estado DISABLED).
+
+Probadas solo en simulador: el botón STOP y la tecla Esc, y el jog con hombre muerto (se para si no llega un latido cada 300 ms); la orden «stop» sí respondió «ok» en el robot. También la comprobación de que el final de home no está desconectado (se añadió después del fallo de las 19:26), y la zona prohibida sobre la base (por debajo de 37 mm) junto con la singularidad (3°).
+
+Programadas sin probar: el error de seguimiento y el vigilante (watchdog) de la tarea de control.
+
+No hay parada de emergencia física. Los drivers están siempre habilitados (STBY a VCC) y los 12 V se cortan a mano.
+
+\subsection{La pasada de apilado (A13)}
+La pasada buena es la de las 22:06, al 100 \%. Por cubo: 33,9 s, 35,9 s y 46,4 s, que suman 116,2 s. Con 0,7 s al principio (abrir la pinza) y 1,9 s de vuelta a reposo, el registro completo dura 118,8 s.
+
+Las fases que solo mueven Z (bajar sobre el cubo, posar y retirar) suman 67 s de los 116. Z se mueve el 92 \% de la pasada, y el 59 \% del tiempo va a su velocidad máxima o casi. J1 no pasa de 2,8 °/s, un 7 \% de su límite.
+
+El transporte crece de 5 a 16 s porque el cubo se suelta cada vez más alto (25, 50 y 75 mm), y es Z quien marca la duración del movimiento conjunto.
+
+La trayectoria: el orden es 3, 2, 1 (el más lejano primero). Entre puntos hay un solo movimiento articular con los tres ejes a la vez, directo a un punto justo encima del destino, sin altura de paso común, porque cada milímetro de Z cuesta 0,25 s. Z solo se mueve sola en cuatro tramos cortos por cubo: 23 mm bajando sobre el cubo (los últimos 6 mm más despacio), 8 mm para despegarlo, 12 mm sobre la pila a media velocidad y 26 mm para sacar los dedos. La pinza abre en pasos de 3° durante 1 s para no mover la pila.
+
+Errores (referencia menos encoder): en toda la pasada, como mucho 0,38° en J1, 0,37 mm en Z y 1,51° en J3, siempre al arrancar un traslado. Al coger y soltar, que es lo que importa: como mucho 0,20° en J1, 0,16 mm en Z y 0,16° en J3.
+
+Todas las pasadas del 13/12: 21:45 al 60 \% (169 s, buena); 21:51 al 100 \% (falló porque un cubo se quedó pegado a la pinza); 21:55 al 100 \% (completa, pero no apuntamos el resultado: no decir ni que fue buena ni que fue mala); 22:01 y 22:05 canceladas; y 22:06 al 100 \% (119 s, buena). Pasar del 60 al 100 \% ahorra un 30 \%, no un 40, porque la pinza y el posado a media velocidad no dependen de la velocidad pedida.
+
+\subsection{Limitaciones (A16)}
+La escala de J1 no está comprobada con una medida. Las posiciones de la punta salen de los encoders. Z es lenta (4 mm/s, cerca del PWM máximo) por el husillo y la reductora. El final inferior de Z no repite (hasta 3,15 mm), por eso se referencia arriba. Hubo saltos de cero fuera de la serie de repetibilidad. No hay parada de emergencia física. El seguimiento y la prueba de tres ejes se hicieron antes de guardar las ganancias finales. Y no se ha ejecutado en el robot ni el programa guardado ni el Bluetooth. La columna derecha del anexo son propuestas: nada de eso está hecho.
+
+\subsection{Extras y su estado (A18)}
+Medido o usado en el robot: el tercer eje en lazo cerrado, el feedforward y los perfiles trapezoidales, movej y movel, la consola con gemelo en vivo, los puntos con nombre en flash, el protocolo de texto con telemetría, y el calado y los límites.
+
+Solo en simulador o tests: la ejecución de programas guardados, el simulador, el STOP y el hombre muerto, la detección de final desconectado, la zona prohibida y la singularidad, los 54 y más de 300 tests, y el estudio PID.
+
+Solo programado: el Bluetooth (que sería el «mando remoto» del enunciado, por eso no lo contamos como extra), el jog cartesiano, el watchdog y el error de seguimiento.
+
+\subsection{Mapa nuevo de la mesa (A20): que se mueva J1}
+Con los puntos actuales la base casi no gira: J1 recorre 35° en toda la tarea y usa solo 10,7° de su ventana. La propuesta pone las cogidas en $(-335,-160)$, $(-275,-225)$ y $(-190,-245)$ mm, y la pila en $(-80, 245)$ mm, con el mismo orden y el mismo programa. Así J1 recorre 250° y usa 43,9° de sus 50,1°, y su velocidad máxima en los traslados pasa de unos 2,5 a unos 15 °/s. J3 apenas cambia (874° frente a 842°).
+
+Está recalculado con la cinemática del firmware y cuadra: los ángulos de los cuatro puntos coinciden, todos están dentro de los límites con 3° de margen, y el giro con que se dibuja cada cubo es coherente con el de la pila. Los puntos más justos son la pila (J1 a 153,6°, a 3° del límite) y R1 (J3 a 72,8°, a 4° del límite).
+
+El tiempo no cambia (119,4 s estimados frente a 119,1), porque Z recorre los mismos 347 mm. El modelo de tiempos reproduce la pasada medida: 119,1 s calculados frente a 118,8 medidos.
+
+Esto es un cálculo y no está probado. Para usarlo en la demo habría que llevar el robot a los puntos nuevos, colocar los soportes, cambiar los puntos en una copia de apilar.py y hacer una pasada de prueba al 60 \%. Si se usa, en la demo hay que decir que los 119 s medidos son de la disposición anterior.
+
+\subsection{Preguntas probables}
+\pregunta{¿Qué pasa si alguien mete la mano?}
+No hay parada física. El calado suelta el motor si se bloquea 0,4 s, y se puede parar desde la consola. Los 12 V se cortan a mano.
+
+\pregunta{¿Por qué tarda tanto?}
+Por Z: el husillo de 8 mm a 37 rpm da 4 mm/s, y casi todo el tiempo es subir y bajar. Para ir más rápido habría que cambiar el husillo o la reductora de Z, no el control.
+
+\pregunta{¿Por qué la base casi no gira?}
+Porque los puntos actuales piden casi el mismo ángulo de J1 (entre 175,7 y 186,4°). Tenemos calculada una disposición que la hace girar 250°, pero no está probada.
+
+\pregunta{¿Por qué no lo lanzáis desde el programa de la placa?}
+Porque el apilado medido se lanzó desde el PC. Los programas de la placa se subieron, pero no se han ejecutado en el robot.
+
+\input{comun}
+\end{document}

@@ -1,0 +1,25 @@
+<!-- A13c · How the stacking path is built (figura + 3 viñetas). Guion: guion/03_anexos.md, A13 (vista añadida). -->
+<section class="st full x2" data-title="How the stacking path is built">
+  <div class="eyebrow rv"><b>A13c</b> · The stacking task · run at 100 %</div>
+  <h2 class="h rv">How the stacking path is built around Z</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/apilado_ejes.png" alt="J1, Z and J3 against time in the stacking run, with the phases of each cube and the stretch with the cube in the gripper shaded">
+      <figcaption>
+        <b>J1, Z and J3 against time (reference and encoder); shaded: cube in the gripper.</b>
+        <span class="src">Source: stacking log; run launched from the PC with scripts/consola/apilar.py · MEASURED</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <!-- informe/report_v2/sections/07_task.tex, párrafo «Trajectory»: orden 3, 2, 1; 0.25 s por mm; 23 / 8 / 12 / 26 mm; media velocidad;
+           pasos de 3° en ~1 s. apilado_tiempos.md: bajada Z 48 → 31 → 25 (los últimos 6 mm al 50 %). -->
+      <ul class="list">
+        <li class="rv"><b>Order 3, 2, 1:</b> the farthest cube first, so that a carried cube never passes over one still waiting.</li>
+        <li class="rv"><b>One joint move between points</b>, three axes at full speed, straight to a point just above the target. No common travel height: every millimetre of Z costs 0.25 s.</li>
+        <li class="rv"><b>Only four short Z-only segments:</b> 23 mm down over the cube (the last 6 mm at reduced speed), 8 mm to lift it off its support, 12 mm onto the pile at half speed, 26 mm to take the fingers out.</li>
+        <li class="rv"><b>Release:</b> the gripper opens in 3° steps over about 1 s so as not to disturb the pile.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">La trayectoria está pensada alrededor de Z, el eje lento. No hay altura de paso común: cada traslado va directo a un punto justo encima del destino, con los tres ejes a la vez. Z solo se mueve sola en cuatro tramos cortos por cubo. Se empieza por el cubo más lejano para no pasar con un cubo sobre otro. La pinza abre despacio para no mover la pila. La pasada se lanzó desde el PC, no desde el programa guardado en la placa.</aside>
+</section>

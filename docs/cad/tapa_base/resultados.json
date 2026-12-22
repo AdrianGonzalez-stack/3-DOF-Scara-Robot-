@@ -1,0 +1,708 @@
+{
+ "medidas": {
+  "base_bbox": [
+   -72.5,
+   -115.0,
+   -68.0,
+   177.5,
+   115.0,
+   12.0
+  ],
+  "corner_holes_cad": [
+   [
+    -62.5,
+    -105.0
+   ],
+   [
+    -62.5,
+    105.0
+   ],
+   [
+    167.5,
+    -105.0
+   ],
+   [
+    167.5,
+    105.0
+   ]
+  ],
+  "corner_holes_occupied_by": {
+   "-62.5,-105.0": [],
+   "-62.5,105.0": [],
+   "167.5,-105.0": [],
+   "167.5,105.0": []
+  },
+  "corona_tip_r_bbox": 65.862,
+  "pinion_top_z": 24.0,
+  "warnings": []
+ },
+ "validez": {
+  "Tapa_Base": {
+   "valido": true,
+   "volumen_mm3": 131421.68226484116,
+   "bbox": [
+    -72.5,
+    -115.0,
+    12.0,
+    177.5,
+    115.0,
+    20.0
+   ]
+  },
+  "Accionador_J1": {
+   "valido": true,
+   "volumen_mm3": 10954.668173776718,
+   "bbox": [
+    27.15,
+    -68.95,
+    21.0,
+    139.38,
+    4.26,
+    33.0
+   ]
+  }
+ },
+ "interferencias": [
+  {
+   "pieza": "Tapa_Base",
+   "contra": "PlatoBase#1",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 7.0
+  },
+  {
+   "pieza": "Tapa_Base",
+   "contra": "Base#1",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 0.0
+  },
+  {
+   "pieza": "Tapa_Base",
+   "contra": "Columna#1",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 12.999999999941203
+  },
+  {
+   "pieza": "Tapa_Base",
+   "contra": "Columna#2",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 12.999999999941245
+  },
+  {
+   "pieza": "Tapa_Base",
+   "contra": "Columna#3",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 26.1603072049007
+  },
+  {
+   "pieza": "Tapa_Base",
+   "contra": "Columna#4",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 12.999999999941366
+  },
+  {
+   "pieza": "Tapa_Base",
+   "contra": "Pinion_Base#1",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 1.8619999997421757
+  },
+  {
+   "pieza": "Tapa_Base",
+   "contra": "acoplador#1",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 50.41775006345071
+  },
+  {
+   "pieza": "Tapa_Base",
+   "contra": "Tornillo_sin_fin#1",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 55.95350545013732
+  },
+  {
+   "pieza": "Tapa_Base",
+   "contra": "motor_dc#1",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 50.441675995348305
+  },
+  {
+   "pieza": "Tapa_Base",
+   "contra": "PlatoSuperior_Base_0#1",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 2.138584578117767
+  },
+  {
+   "pieza": "Tapa_Base",
+   "contra": "motor_dc#3",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 11.000000004215435
+  },
+  {
+   "pieza": "Accionador_J1",
+   "contra": "Columna#3",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 4.195625887712157
+  },
+  {
+   "pieza": "Accionador_J1",
+   "contra": "Pinion_Base#1",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 2.000000000000096
+  },
+  {
+   "pieza": "Accionador_J1",
+   "contra": "PlatoSuperior_Base_0#1",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 0.1948693347020618
+  },
+  {
+   "pieza": "Accionador_J1",
+   "contra": "motor_dc#3",
+   "vol_interseccion_mm3": 0.0,
+   "dist_min_mm": 15.711215498764066
+  }
+ ],
+ "tapa_vs_accionador_cad": 3.1577206875321604,
+ "modulos_vs_cad": [
+  {
+   "final": "HOME",
+   "dist_min_partes": 17.579148364377996
+  },
+  {
+   "final": "FIN",
+   "dist_min_partes": 17.5791483643779
+  }
+ ],
+ "barrido": {
+  "accionador_min": [
+   46.0,
+   1.00000204997439,
+   "modulo_final"
+  ],
+  "faldon_min": [
+   47.0,
+   1.5112769036568858,
+   "modulo_final"
+  ],
+  "tapa_min_d2_0": [
+   229.0,
+   1.399928106622894,
+   "motor_dc#2"
+  ],
+  "tapa_min_d2_12": [
+   31.0,
+   2.089482890074647,
+   "PlatoSuperior_Base_0#1"
+  ]
+ },
+ "faldon_exacto": [
+  {
+   "giro_deg": -10.200999999999993,
+   "contra": "Tapa_Base",
+   "dist_mm": 3.1577208314525493
+  },
+  {
+   "giro_deg": -10.200999999999993,
+   "contra": "modulo_HOME",
+   "dist_mm": 1.5111469726131461
+  },
+  {
+   "giro_deg": -10.200999999999993,
+   "contra": "modulo_FIN",
+   "dist_mm": 87.13495962830105
+  },
+  {
+   "giro_deg": 32.899,
+   "contra": "Tapa_Base",
+   "dist_mm": 3.1577206488693617
+  },
+  {
+   "giro_deg": 32.899,
+   "contra": "modulo_HOME",
+   "dist_mm": 60.68215048609391
+  },
+  {
+   "giro_deg": 32.899,
+   "contra": "modulo_FIN",
+   "dist_mm": 1.5109682607981232
+  },
+  {
+   "giro_deg": 47.0,
+   "contra": "Tapa_Base",
+   "dist_mm": 3.1577206082264997
+  },
+  {
+   "giro_deg": 47.0,
+   "contra": "modulo_HOME",
+   "dist_mm": 89.52224362765318
+  },
+  {
+   "giro_deg": 47.0,
+   "contra": "modulo_FIN",
+   "dist_mm": 1.5111054022727721
+  },
+  {
+   "giro_deg": 64.0,
+   "contra": "Tapa_Base",
+   "dist_mm": 3.157720687532159
+  },
+  {
+   "giro_deg": 64.0,
+   "contra": "modulo_HOME",
+   "dist_mm": 123.33283027047531
+  },
+  {
+   "giro_deg": 64.0,
+   "contra": "modulo_FIN",
+   "dist_mm": 1.5110095907943664
+  },
+  {
+   "giro_deg": 343.0,
+   "contra": "Tapa_Base",
+   "dist_mm": 3.1577206082265006
+  },
+  {
+   "giro_deg": 343.0,
+   "contra": "modulo_HOME",
+   "dist_mm": 1.5111054022727972
+  },
+  {
+   "giro_deg": 343.0,
+   "contra": "modulo_FIN",
+   "dist_mm": 100.9043993080425
+  }
+ ],
+ "accionamiento": {
+  "faldon": {
+   "r_in": 135.1856947244684,
+   "r_out": 140.19230872545236,
+   "t": 5.006614000983973,
+   "c_depth": 3.506614000983973,
+   "press_gap": 1.0,
+   "chamfer_deg": 2.5741893252775436,
+   "z0": 23.0,
+   "z1": 33.0,
+   "h_cw": 13.258693717003325,
+   "h_ccw": 10.03562390994972,
+   "objetivo_home": 153.6,
+   "objetivo_fin": 196.7
+  },
+  "z_palanca": 25.0,
+  "huecos_mm": {
+   "reposo": 4.0,
+   "conmutacion": 2.0,
+   "tope": 0.0,
+   "meseta": 1.0
+  },
+  "margen_conmutacion_mm": 1.0,
+  "margen_tope_mm": 1.0,
+  "margen_min_exigido_mm": 0.5,
+  "con_juego_radial_mm": {
+   "juego": 0.15,
+   "margen_conmutacion": 0.85,
+   "margen_tope": 0.85
+  },
+  "psi_accionador_cad_deg": -16.20198709321012,
+  "transmision_deg": {
+   "rozamiento_deg": 26.56505117707799,
+   "bisagra_primero": 48.902795516311926,
+   "punta_primero": 64.22730683784405
+  },
+  "finales": [
+   {
+    "final": "HOME",
+    "ajuste_deg": -15.0,
+    "acimut_modulo_deg": -47.0,
+    "theta1_inicio_contacto_deg": [
+     116.44,
+     140.47
+    ],
+    "theta1_conmuta_deg": [
+     117.71,
+     138.59
+    ],
+    "theta1_meseta_deg": [
+     118.52,
+     136.76
+    ],
+    "theta1_centro_deg": 128.15,
+    "hueco_meseta_mm": [
+     1.0,
+     1.0
+    ],
+    "pasa_del_tope": false,
+    "entrada": {
+     "subiendo": "punta_primero",
+     "bajando": "bisagra_primero"
+    },
+    "mm_por_grado_al_conmutar": [
+     1.5,
+     0.65
+    ],
+    "repetibilidad_deg": [
+     0.033,
+     0.077
+    ],
+    "desplazamiento_por_juego_radial_deg": [
+     0.1,
+     0.231
+    ]
+   },
+   {
+    "final": "HOME",
+    "ajuste_deg": 0.0,
+    "acimut_modulo_deg": -32.0,
+    "theta1_inicio_contacto_deg": [
+     131.44,
+     155.47
+    ],
+    "theta1_conmuta_deg": [
+     132.71,
+     153.59
+    ],
+    "theta1_meseta_deg": [
+     133.52,
+     151.76
+    ],
+    "theta1_centro_deg": 143.15,
+    "hueco_meseta_mm": [
+     1.0,
+     1.0
+    ],
+    "pasa_del_tope": false,
+    "entrada": {
+     "subiendo": "punta_primero",
+     "bajando": "bisagra_primero"
+    },
+    "mm_por_grado_al_conmutar": [
+     1.5,
+     0.65
+    ],
+    "repetibilidad_deg": [
+     0.033,
+     0.077
+    ],
+    "desplazamiento_por_juego_radial_deg": [
+     0.1,
+     0.231
+    ]
+   },
+   {
+    "final": "HOME",
+    "ajuste_deg": 15.0,
+    "acimut_modulo_deg": -17.0,
+    "theta1_inicio_contacto_deg": [
+     146.44,
+     170.47
+    ],
+    "theta1_conmuta_deg": [
+     147.71,
+     168.59
+    ],
+    "theta1_meseta_deg": [
+     148.52,
+     166.76
+    ],
+    "theta1_centro_deg": 158.15,
+    "hueco_meseta_mm": [
+     1.0,
+     1.0
+    ],
+    "pasa_del_tope": false,
+    "entrada": {
+     "subiendo": "punta_primero",
+     "bajando": "bisagra_primero"
+    },
+    "mm_por_grado_al_conmutar": [
+     1.5,
+     0.65
+    ],
+    "repetibilidad_deg": [
+     0.033,
+     0.077
+    ],
+    "desplazamiento_por_juego_radial_deg": [
+     0.1,
+     0.231
+    ]
+   },
+   {
+    "final": "FIN",
+    "ajuste_deg": -15.0,
+    "acimut_modulo_deg": 17.0,
+    "theta1_inicio_contacto_deg": [
+     -179.56,
+     -155.53
+    ],
+    "theta1_conmuta_deg": [
+     -178.29,
+     -157.41
+    ],
+    "theta1_meseta_deg": [
+     -177.48,
+     -159.24
+    ],
+    "theta1_centro_deg": -167.85,
+    "hueco_meseta_mm": [
+     1.0,
+     1.0
+    ],
+    "pasa_del_tope": false,
+    "entrada": {
+     "subiendo": "punta_primero",
+     "bajando": "bisagra_primero"
+    },
+    "mm_por_grado_al_conmutar": [
+     1.5,
+     0.65
+    ],
+    "repetibilidad_deg": [
+     0.033,
+     0.077
+    ],
+    "desplazamiento_por_juego_radial_deg": [
+     0.1,
+     0.231
+    ]
+   },
+   {
+    "final": "FIN",
+    "ajuste_deg": 0.0,
+    "acimut_modulo_deg": 32.0,
+    "theta1_inicio_contacto_deg": [
+     -164.56,
+     -140.53
+    ],
+    "theta1_conmuta_deg": [
+     -163.29,
+     -142.41
+    ],
+    "theta1_meseta_deg": [
+     -162.48,
+     -144.24
+    ],
+    "theta1_centro_deg": -152.85,
+    "hueco_meseta_mm": [
+     1.0,
+     1.0
+    ],
+    "pasa_del_tope": false,
+    "entrada": {
+     "subiendo": "punta_primero",
+     "bajando": "bisagra_primero"
+    },
+    "mm_por_grado_al_conmutar": [
+     1.5,
+     0.65
+    ],
+    "repetibilidad_deg": [
+     0.033,
+     0.077
+    ],
+    "desplazamiento_por_juego_radial_deg": [
+     0.1,
+     0.231
+    ]
+   },
+   {
+    "final": "FIN",
+    "ajuste_deg": 15.0,
+    "acimut_modulo_deg": 47.0,
+    "theta1_inicio_contacto_deg": [
+     -149.56,
+     -125.53
+    ],
+    "theta1_conmuta_deg": [
+     -148.29,
+     -127.41
+    ],
+    "theta1_meseta_deg": [
+     -147.48,
+     -129.24
+    ],
+    "theta1_centro_deg": -137.85,
+    "hueco_meseta_mm": [
+     1.0,
+     1.0
+    ],
+    "pasa_del_tope": false,
+    "entrada": {
+     "subiendo": "punta_primero",
+     "bajando": "bisagra_primero"
+    },
+    "mm_por_grado_al_conmutar": [
+     1.5,
+     0.65
+    ],
+    "repetibilidad_deg": [
+     0.033,
+     0.077
+    ],
+    "desplazamiento_por_juego_radial_deg": [
+     0.1,
+     0.231
+    ]
+   }
+  ],
+  "comprobacion_solido": {
+   "r_interior_meseta_solido": 135.1854944717,
+   "r_interior_extremos_solido": [
+    138.50515826334868,
+    138.50715757640822
+   ],
+   "rango_angular_solido_deg": [
+    -13.258693717003325,
+    10.03562390994972
+   ],
+   "z_inferior_faldon_solido": 22.999999999999996
+  },
+  "brazo_sobre_modulo": {
+   "z_inferior_brazo": 28.0,
+   "z_bloque_modelo": 27.0,
+   "theta1_deg": {
+    "HOME": [
+     136.04,
+     159.96
+    ],
+    "FIN": [
+     200.04,
+     223.96
+    ]
+   }
+  }
+ },
+ "agujeros": [
+  {
+   "agujero_base": "(-62.5, -105.0)",
+   "d_base": 6.5,
+   "d_tapa": 6.8,
+   "error_eje_mm": 0.0,
+   "tornillo": "ISO 10642 M6x20 (avellanado)",
+   "punta_z": -4.0,
+   "tuerca": "M6 ISO 4032 en el alojamiento lateral de la base (z -1..5)",
+   "holgura_bajo_cabeza_mm": "cabeza avellanada enrasada (z 16); por encima pasa el eje de J3 a z 18,1 con d2 = 0 (2,1 mm)"
+  },
+  {
+   "agujero_base": "(-62.5, 105.0)",
+   "d_base": 6.5,
+   "d_tapa": 6.8,
+   "error_eje_mm": 0.0,
+   "tornillo": "ISO 10642 M6x20 (avellanado)",
+   "punta_z": -4.0,
+   "tuerca": "M6 ISO 4032 en el alojamiento lateral de la base (z -1..5)",
+   "holgura_bajo_cabeza_mm": "cabeza avellanada enrasada (z 16); por encima pasa el eje de J3 a z 18,1 con d2 = 0 (2,1 mm)"
+  },
+  {
+   "agujero_base": "(167.5, -105.0)",
+   "d_base": 6.5,
+   "d_tapa": 6.8,
+   "error_eje_mm": 0.0,
+   "tornillo": "ISO 10642 M6x20 (avellanado)",
+   "punta_z": -4.0,
+   "tuerca": "M6 ISO 4032 en el alojamiento lateral de la base (z -1..5)",
+   "holgura_bajo_cabeza_mm": "cabeza avellanada enrasada (z 16); por encima pasa el eje de J3 a z 18,1 con d2 = 0 (2,1 mm)"
+  },
+  {
+   "agujero_base": "(167.5, 105.0)",
+   "d_base": 6.5,
+   "d_tapa": 6.8,
+   "error_eje_mm": 0.0,
+   "tornillo": "ISO 10642 M6x20 (avellanado)",
+   "punta_z": -4.0,
+   "tuerca": "M6 ISO 4032 en el alojamiento lateral de la base (z -1..5)",
+   "holgura_bajo_cabeza_mm": "cabeza avellanada enrasada (z 16); por encima pasa el eje de J3 a z 18,1 con d2 = 0 (2,1 mm)"
+  }
+ ],
+ "imprimibilidad": [
+  {
+   "pieza": "Tapa_Base",
+   "tam_x": 250.07497218380462,
+   "tam_y": 230.0989864598142,
+   "tam_z": 8.054199435419768,
+   "cabe_en_cama": true,
+   "volumen_cm3": 131.42168226484117,
+   "masa_g_PLA_20pct": 78.22218528403346,
+   "area_voladizo_45_mm2": 923.4907719929952,
+   "area_puentes_horiz_mm2": 923.4907719929952
+  },
+  {
+   "pieza": "Accionador_J1",
+   "tam_x": 112.23585388318683,
+   "tam_y": 73.2080032264997,
+   "tam_z": 12.00000000000001,
+   "cabe_en_cama": true,
+   "volumen_cm3": 10.954668173776717,
+   "masa_g_PLA_20pct": 6.520218497031903,
+   "area_voladizo_45_mm2": 84.7282473934604,
+   "area_puentes_horiz_mm2": 72.1265117119817
+  }
+ ],
+ "pared_min_mm": {
+  "Tapa_Base_sin_texto": {
+   "mm": 2.0,
+   "donde": [
+    -71.0,
+    -0.9,
+    14.0
+   ]
+  },
+  "Accionador_J1": {
+   "mm": 4.000351437065465,
+   "donde": [
+    38.5,
+    3.6,
+    28.4
+   ]
+  }
+ },
+ "probeta": {
+  "volumen_cm3": 22.568179395558882,
+  "peana_vs_faldon_mm": 0.18981678327566223,
+  "validez": [
+   true,
+   true
+  ]
+ },
+ "reimport": [
+  {
+   "fichero": "Tapa_Base_y_Accionador_J1.stp",
+   "vol_reimport": 142376.35043861816,
+   "vol_original": 142376.35043861787,
+   "dif_rel": 2.0441478073481816e-15,
+   "bbox": [
+    -72.5,
+    -115.0,
+    12.0,
+    177.5,
+    115.0,
+    33.0
+   ]
+  },
+  {
+   "fichero": "Tapa_Base.stp",
+   "vol_reimport": 131421.68226484457,
+   "vol_original": 131421.68226484116,
+   "dif_rel": 2.5910094169817307e-14,
+   "bbox": [
+    -72.5,
+    -115.0,
+    12.0,
+    177.5,
+    115.0,
+    20.0
+   ]
+  },
+  {
+   "fichero": "Accionador_J1.stp",
+   "vol_reimport": 10954.668173773589,
+   "vol_original": 10954.668173776718,
+   "dif_rel": 2.856007799111855e-13,
+   "bbox": [
+    27.15,
+    -68.95,
+    21.0,
+    139.38,
+    4.26,
+    33.0
+   ]
+  }
+ ]
+}

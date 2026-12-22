@@ -1,0 +1,51 @@
+\section{Extras}\label{sec:extras}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.60\linewidth]{gui_mover}\hfill
+\includegraphics[height=5.1cm]{workspace_measured}
+\caption{Left: the teach pendant connected to the robot (Move tab and digital twin, in Spanish), with the arm next
+to its limits. Right: positions the tool can reach
+inside the stored software limits; over the base it must stay above 37\,mm. \src{Source: screenshot;
+computed from the measured joint limits and the CAD link lengths.}}\label{fig:extras}
+\end{figure}
+
+\paragraph{Teach pendant (GUI).} A Python application on the PC is the normal way to use the robot. It has four tabs:
+\emph{Move} (a slider, step buttons and a typed target per joint, and jog while a button is held), \emph{Points} (save
+the current pose under a name and go back to it), \emph{Programs} (edit and run sequences) and a console. Enable, Home and STOP
+buttons are always visible and the Esc key stops the robot. A panel draws the arm in plan and elevation from the
+reported joint positions, so a wrong zero is seen on the screen before it is seen on the table.
+
+\paragraph{Remote control.} The robot speaks one line protocol (\texttt{home all}, \texttt{move j3 45},
+\texttt{grip close}) over USB and over Bluetooth serial. Only one channel holds the control at a time; any channel can
+always send a stop. The Bluetooth link is implemented in the firmware, but the finished robot is used over USB only
+and the link was not tested on it.
+
+\paragraph{Kinematics on the microcontroller.} With $L_1 = 200$\,mm and $L_3 = 185$\,mm,
+\begin{equation*}
+x = L_1\cos\theta_1 + L_3\cos(\theta_1+\theta_3),\quad
+y = L_1\sin\theta_1 + L_3\sin(\theta_1+\theta_3),\quad
+\theta_3 = \pm\arccos\frac{x^2+y^2-L_1^2-L_3^2}{2L_1L_3},
+\end{equation*}
+and $\theta_1 = \operatorname{atan2}(y,x) - \operatorname{atan2}(L_3\sin\theta_3,\,L_1+L_3\cos\theta_3)$. The firmware
+solves this at every control tick, so besides joint moves there are straight-line moves and Cartesian jog; it keeps the
+elbow on its current side and refuses Cartesian moves within 3$^\circ$ of the stretched pose, where the Jacobian
+determinant $L_1L_3\sin\theta_3$ vanishes. On the robot, a straight line of 363\,mm from $(-376, 80)$ to
+$(-222, -249)$\,mm took about 14\,s each way as a straight-line move, against 1.4\,s between the same two points as a
+joint move (straight-line demo log). Figure~\ref{fig:movel} in annex~D compares the two paths.
+
+\paragraph{Simulator and digital twin.} The control code is written against a small hardware interface, so the same
+C++ runs on the ESP32, in unit tests and as a simulator on the PC to which the teach pendant connects exactly as to
+the robot. The firmware changes made during commissioning (per-axis homing timeout, stall detection during homing, the
+feedforward terms) were covered by the automated tests (54 for the firmware, more than 300 for the PC tools) before
+they were loaded on the board.
+
+\paragraph{Safety.} The firmware starts with the motors disabled. During motion it checks software limits per joint, a
+keep-out zone over the base, stall (duty applied and no encoder motion for 0.4\,s) and following error; any of them
+stops the three motors. A pressed limit switch blocks motion towards it. Jogging needs a heartbeat every 300\,ms
+(dead-man), open-loop commands expire by themselves, and a watchdog stops the robot if the control task hangs. One
+limit remains: the drivers are always enabled, so the software can only release the motors; cutting the 12\,V supply
+is done by hand.
+
+\paragraph{Programs and points on the board.} Named points and small programs are stored in the flash of the ESP32
+and survive a power cycle. The robot holds the five points of the task and three programs (stacking, a straight
+line, a gripper test); the programs were uploaded, not run from the board.

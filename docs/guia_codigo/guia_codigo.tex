@@ -1,0 +1,616 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\newcommand{\f}[1]{\texttt{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\pregunta}[1]{\par\medskip\textbf{#1}\par}
+
+\title{Guía del código de la placa\\[0.3em]\large Robot SCARA R-P-R con ESP32}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+Esta guía explica el programa que corre en la placa ESP32 del robot, tal como está en la carpeta
+\f{firmware\_final/}. Dice qué hace cada archivo, quién llama a quién desde el programa principal,
+cómo es un ciclo de control y qué parte del código es descargada.
+
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------------------------
+\section{Visión general}
+
+El robot tiene tres ejes y una pinza:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Eje & Movimiento & Unidad & Transmisión \\
+\midrule
+J1 & giro de la base & grados & corona y piñón \\
+J2 & subida y bajada (Z) & mm & husillo \\
+J3 & giro del codo & grados & poleas y correa \\
+Pinza & abrir y cerrar & grados & servo SG90 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Cada eje lleva un motor de corriente continua con encoder y dos finales de carrera. Los motores se
+gobiernan con dos puentes TB6612FNG.
+
+El programa hace cuatro cosas:
+\begin{enumerate}
+\item Controla la posición de cada eje con un PID, 200 veces por segundo.
+\item Genera los movimientos: de un punto a otro, en línea recta o manuales.
+\item Vigila la seguridad: finales, límites, atascos y paradas.
+\item Atiende órdenes de texto por el puerto USB. El ordenador envía \f{move j3 45} y la placa
+contesta \f{ok} o \f{err}.
+\end{enumerate}
+
+\subsection*{Dos tareas}
+
+El programa se reparte en dos tareas que se ejecutan a la vez (figura~\ref{fig:tareas}).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw, rounded corners=2pt, align=center, minimum height=1.0cm, text width=3.9cm, font=\small},
+  dato/.style={draw, align=center, minimum height=1.0cm, text width=3.2cm, font=\small, fill=black!6},
+  fl/.style={-{Latex[length=2mm]}, thick}]
+\node[caja] (ctrl) {\textbf{Tarea de control}\\200 Hz, núcleo 1\\\f{Robot::controlTick}};
+\node[dato, right=1.4cm of ctrl] (datos) {Estado del robot\\(protegido por un cerrojo)};
+\node[caja, right=1.4cm of datos] (fondo) {\textbf{Bucle principal}\\\f{loop()}\\órdenes, secuencias, avisos};
+\node[caja, below=0.9cm of ctrl] (hw) {Encoders, finales,\\motores};
+\node[caja, below=0.9cm of fondo] (usb) {Puerto USB\\(ordenador)};
+\draw[fl, {Latex[length=2mm]}-{Latex[length=2mm]}] (ctrl) -- (datos);
+\draw[fl, {Latex[length=2mm]}-{Latex[length=2mm]}] (datos) -- (fondo);
+\draw[fl, {Latex[length=2mm]}-{Latex[length=2mm]}] (ctrl) -- (hw);
+\draw[fl, {Latex[length=2mm]}-{Latex[length=2mm]}] (fondo) -- (usb);
+\end{tikzpicture}
+\caption{Las dos tareas del programa.}
+\label{fig:tareas}
+\end{figure}
+
+\begin{itemize}
+\item La \textbf{tarea de control} es periódica y corta. Lee sensores, calcula y escribe en los motores.
+\item El \textbf{bucle principal} atiende las órdenes de texto y las secuencias largas (\f{home all},
+programas). Puede tardar sin afectar al control.
+\end{itemize}
+
+Las dos usan los mismos datos. Para que una orden no cambie nada a mitad de un ciclo de control, cada
+una toma un cerrojo (\f{hal::LockGuard}) antes de tocar el estado del robot.
+
+% ---------------------------------------------------------------------------
+\section{Qué es descargado y qué es del proyecto}
+
+\subsection{Descargado}
+
+\begin{longtable}{L{4.6cm}L{6.3cm}L{4.0cm}}
+\toprule
+Componente & Para qué se usa & Dónde se usa \\
+\midrule
+\endhead
+Plataforma \f{espressif32} 6.9.0 con el núcleo Arduino para ESP32 &
+\f{pinMode}, \f{digitalWrite}, \f{digitalRead}, \f{Serial}, \f{millis}, \f{micros} y el PWM por
+hardware (\f{ledcSetup}, \f{ledcAttachPin}, \f{ledcWrite}) &
+\f{Motor.cpp}, \f{Esp32Hal.cpp}, \f{Esp32App.cpp} \\\addlinespace
+FreeRTOS (viene con el núcleo) &
+Crear la tarea de control (\f{xTaskCreatePinnedToCore}), esperar un periodo exacto
+(\f{vTaskDelayUntil}) y el cerrojo entre tareas (\f{xSemaphoreCreateMutex}) &
+\f{Esp32App.cpp}, \f{Esp32Hal.cpp} \\\addlinespace
+\f{esp\_task\_wdt} (viene con el núcleo) &
+Vigilante de la tarea de control: si no da señales en 2~s, reinicia la placa &
+\f{Esp32App.cpp} \\\addlinespace
+\f{Preferences} (viene con el núcleo) &
+Guardar el bloque de parámetros en la memoria flash (NVS) &
+\f{Esp32Hal.cpp} \\\addlinespace
+\f{LittleFS} (viene con el núcleo) &
+Sistema de archivos en la flash: puntos y programas &
+\f{Esp32Hal.cpp} \\\addlinespace
+\f{ESP32Encoder} 0.11.7 (madhephaestus). Es la única librería añadida &
+Contar los pulsos de los encoders con el contador de pulsos del ESP32 (\f{attachFullQuad},
+\f{getCount}) &
+\f{Encoder.cpp} \\\addlinespace
+Biblioteca estándar de C y C++ &
+\f{snprintf}, \f{strtod}, \f{memcpy}, \f{sqrt}, \f{atan2}, \f{std::atomic} &
+varios \\\addlinespace
+Unity (solo en el ordenador) &
+Marco de las pruebas unitarias de la carpeta \f{test/} &
+\f{test/} \\
+\bottomrule
+\end{longtable}
+
+Lo descargado solo da acceso al hardware y a servicios básicos: pines, PWM, tareas, flash y contador
+de pulsos.
+
+\subsection{Código del proyecto}
+
+Todo lo que decide qué hace el robot está en \f{src/} e \f{include/}:
+
+\begin{itemize}
+\item el PID y la anticipación (\f{Pid}, \f{Axis});
+\item el homing, la calibración y las protecciones (\f{Axis});
+\item la generación de trayectorias (\f{Trajectory});
+\item la cinemática directa e inversa (\f{Kinematics});
+\item el supervisor, \f{home all} y el apilado (\f{Robot});
+\item las órdenes de texto (\f{Shell}, \f{CommandParser});
+\item los parámetros, los puntos y los programas (\f{Params}, \f{PointStore}, \f{ProgramRunner}).
+\end{itemize}
+
+El control no llama directamente a Arduino. Usa las interfaces de \f{Hal.h} (motor, encoder, entrada
+digital, servo, reloj, cerrojo, flash, archivos, canal de texto). Hay dos implementaciones:
+la del ESP32 (\f{Motor}, \f{Encoder}, \f{Esp32Hal}) y una simulada para el ordenador (\f{Sim*}).
+Por eso el mismo código de control se prueba en el ordenador sin robot. Los archivos \f{Sim*} no se
+cargan en la placa.
+
+% ---------------------------------------------------------------------------
+\section{Jerarquía de llamadas desde el programa principal}
+
+\f{main.cpp} tiene 15 líneas. Crea un objeto \f{Esp32App} y le pasa \f{setup()} y \f{loop()}.
+
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=2mm]
+main.cpp
+`-- Esp32App
+    |
+    |-- setup()                         una vez, al encender
+    |   |-- pone los puentes de los motores en libre
+    |   |-- abre el puerto serie USB
+    |   |-- crea el cerrojo y 3 x Axis (motor + encoder + 2 finales cada uno)
+    |   |-- crea Robot y llama a Robot::begin()
+    |   |     |-- loadConfig()           parametros guardados en flash (Params)
+    |   |     |-- Axis::begin() x 3      motor libre, encoder a cero, lee finales
+    |   |     |-- applyGeometry()        limites que no se pueden superar
+    |   |     |-- Gripper::begin()       prepara el PWM del servo
+    |   |     `-- pointsLoad()           lee /points.csv (PointStore)
+    |   |-- crea 2 x Shell: la del USB y la que ejecuta los programas
+    |   |-- activa el vigilante y crea la TAREA DE CONTROL
+    |   `-- escribe el mensaje de arranque
+    |
+    |-- controlTask()                   TAREA DE CONTROL, cada 5 ms
+    |   `-- Robot::controlTick(dt)
+    |       |-- Planner::step()          siguiente punto de la trayectoria
+    |       |     `-- Axis::track()      referencia y velocidad para cada eje
+    |       |-- Axis::tick() x 3         control de cada eje (apartado 5)
+    |       |     |-- IEncoder::count()
+    |       |     |-- LimitSwitch::update() x 2
+    |       |     |-- Pid::update()
+    |       |     `-- IMotor::setDuty()
+    |       |-- final o limite durante un movimiento: aborta y sujeta los ejes
+    |       `-- un eje en fallo: todos los ejes a FAULT
+    |
+    `-- loop()                          BUCLE PRINCIPAL, continuamente
+        |-- Shell::poll()                lee el USB linea a linea
+        |     |-- parseLine()            separa orden y argumentos (CommandParser)
+        |     |-- dispatch()             busca la orden en la tabla
+        |     |     home, cal            -> Robot::home / calibrate -> Axis
+        |     |     movej, move, rel     -> Robot::movej -> Planner::startJoint
+        |     |     movel                -> Robot::movel -> Planner::startLinear
+        |     |                             -> kin::ik en cada punto
+        |     |     jog                  -> Robot::jog -> Planner::jogJoint
+        |     |     grip                 -> Robot::gripAngle -> Gripper
+        |     |     set, get, save, load -> Params
+        |     |     p ...                -> PointStore
+        |     |     prog, stack          -> ProgramRunner
+        |     `-- telemetria "D,..." si esta activada (stream)
+        |-- Robot::service()
+        |     |-- hombre muerto del jog
+        |     |-- libera el control tras 5 s sin ordenes
+        |     |-- asentamiento tras un movimiento -> evento move_done
+        |     |-- serviceHomeAll()       secuencia de home all, paso a paso
+        |     |-- updateState()          recalcula el estado del robot
+        |     `-- ProgramRunner::step()  siguiente linea del programa
+        |           `-- Shell::progExec()   la ejecuta como una orden mas
+        |-- Robot::popEvent()            escribe los avisos "evt ..." por USB
+        `-- vigila que la tarea de control avance; si no, motores libres
+\end{Verbatim}
+
+Detalles de la tarea de control:
+\begin{itemize}
+\item Se crea con \f{xTaskCreatePinnedToCore} en el núcleo 1, con prioridad alta.
+\item Espera con \f{vTaskDelayUntil}, que mantiene el periodo de 5~ms aunque el cálculo tarde algo.
+\item Mide el tiempo real entre ciclos con \f{micros()} y lo pasa como \f{dt}. Lo limita entre 1 y 20~ms.
+\item Al final de cada ciclo avisa al vigilante con \f{esp\_task\_wdt\_reset()}.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Qué hace cada archivo}
+
+Cada módulo tiene su cabecera en \f{include/} y su código en \f{src/}. Las líneas son las del
+\f{.cpp} (o del \f{.h} si no tiene \f{.cpp}).
+
+\begin{longtable}{L{2.8cm}rL{7.9cm}L{2.6cm}}
+\toprule
+Archivo & Líneas & Qué hace & Lo usa \\
+\midrule
+\endhead
+\f{main.cpp} & 15 & Punto de entrada: \f{setup()} y \f{loop()}. & --- \\\addlinespace
+\f{Esp32App} & 103 & Crea todos los objetos, la tarea de control y el vigilante. Escribe los avisos por USB. & \f{main} \\\addlinespace
+\f{Robot} & 837 & Supervisor. Estado global, comprobaciones antes de mover, \f{home all}, paradas, puntos, programas y quién tiene el control. & \f{Esp32App}, \f{Shell} \\\addlinespace
+\f{Axis} & 564 & Un eje completo: modos, PID con anticipación, homing, calibración y protecciones. & \f{Robot} \\\addlinespace
+\f{Pid} & 53 & Regulador PID de posición. & \f{Axis} \\\addlinespace
+\f{LimitSwitch.h} & 75 & Final de carrera con antirrebote (3 lecturas iguales seguidas). & \f{Axis} \\\addlinespace
+\f{Trajectory} & 338 & Planificador: perfil trapezoidal, movimiento articular sincronizado, línea recta, jog y parada con deceleración. & \f{Robot} \\\addlinespace
+\f{Kinematics} & 111 & Cinemática directa e inversa, singularidad, límites y zona prohibida. & \f{Robot}, \f{Trajectory} \\\addlinespace
+\f{Shell} & 872 & Tabla de 34 órdenes de texto, su ejecución, las respuestas y la telemetría. & \f{Esp32App} \\\addlinespace
+\f{CommandParser} & 132 & Parte una línea en palabras, convierte números y define los códigos de error. & \f{Shell} \\\addlinespace
+\f{Params} & 305 & Parámetros por eje, de la pinza y de la geometría. Valores por defecto, tabla de claves para \f{set}/\f{get} y guardado en flash con CRC. & \f{Robot}, \f{Shell} \\\addlinespace
+\f{PointStore} & 123 & Hasta 64 puntos con nombre y su archivo CSV. & \f{Robot} \\\addlinespace
+\f{ProgramRunner} & 190 & Ejecuta programas de texto línea a línea, con \f{loop}, \f{wait} y \f{end}. & \f{Robot} \\\addlinespace
+\f{Gripper} & 20 & Pinza: ángulo a ancho de pulso del servo, con límites. & \f{Robot} \\\addlinespace
+\f{Events} & 49 & Avisos del control hacia la consola y la cola que los transporta. & \f{Axis}, \f{Robot} \\\addlinespace
+\f{Hal.h} & 107 & Interfaces del hardware. No tiene código. & todos \\\addlinespace
+\f{Motor} & 53 & Un canal del TB6612: dos pines de sentido y un PWM de 20~kHz. & \f{Axis} \\\addlinespace
+\f{Encoder} & 18 & Envoltorio de la librería \f{ESP32Encoder}. & \f{Axis} \\\addlinespace
+\f{Esp32Hal} & 140 & Lo propio del ESP32: entradas de los finales, PWM del servo, reloj, cerrojo, flash (NVS), archivos (LittleFS) y puerto USB. & \f{Esp32App} \\\addlinespace
+\f{config.h} & 90 & Pines, frecuencias y umbrales de seguridad. & todos \\\addlinespace
+\f{geometry.h} & 34 & Medidas del robot: longitudes, recorridos, transmisiones y zona prohibida. & \f{Params}, \f{Robot} \\\addlinespace
+\f{ArduinoCompat.h} & 8 & Incluye \f{Arduino.h} y anula la macro \f{DISABLED}, que choca con un nombre del proyecto. & los del ESP32 \\
+\bottomrule
+\end{longtable}
+
+Solo para el ordenador (no van a la placa): \f{SimHal}, \f{SimPlant}, \f{SimWorld} y \f{SimMain.cpp}.
+Simulan motores, encoders y finales y abren un servidor TCP con las mismas órdenes.
+
+\subsection{Pines}
+
+\begin{center}
+\begin{tabular}{lcccccccc}
+\toprule
+Eje & PWM & IN1 & IN2 & Enc. A & Enc. B & Final mín. & Final máx. & Canal PWM \\
+\midrule
+J1 & 32 & 25 & 33 & 36 & 39 & 23 & 22 & 0 \\
+J2 & 14 & 26 & 27 & 4 & 15 & 21 & 19 & 2 \\
+J3 & 16 & 5 & 17 & 34 & 35 & 18 & 13 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Servo de la pinza: GPIO 2, canal PWM 6, 50~Hz. Están en \f{config.h} (\f{AXIS\_PINS}).
+
+% ---------------------------------------------------------------------------
+\section{El ciclo de control de un eje: \f{Axis::tick}}
+
+Se ejecuta cada 5~ms para cada eje. Recibe el tiempo transcurrido \f{dt} y la hora en milisegundos.
+
+\subsection{Paso 0: ganancias}
+Copia al PID las ganancias actuales (\f{kp}, \f{ki}, \f{kd}, \f{imax}, \f{maxduty}, zona muerta).
+Así un \f{set} tiene efecto en el ciclo siguiente.
+
+\subsection{Paso 1: leer}
+\begin{enumerate}
+\item Lee las cuentas del encoder.
+\item Actualiza los dos finales de carrera. Un final cambia de estado tras 3 lecturas iguales seguidas (15~ms).
+\item Si un final acaba de empezar a cambiar, guarda las cuentas de ese instante. El homing usa ese
+valor para poner el cero en el borde real del final.
+\item Convierte cuentas a unidades: $\text{pos} = \text{encdir}\cdot(\text{cuentas}-\text{cero})/\text{cpu}$.
+\f{cpu} son las cuentas por grado o por milímetro.
+\item Calcula la velocidad en cuentas por segundo, con un filtro de 20~ms.
+\end{enumerate}
+
+\subsection{Paso 2: calcular el PWM según el modo}
+
+\begin{longtable}{L{2.4cm}L{12.6cm}}
+\toprule
+Modo & Qué calcula \\
+\midrule
+\endhead
+\f{DISABLED}, \f{FAULT} & Nada. Motor libre y fin del ciclo. \\\addlinespace
+\f{IDLE} & PID para mantener la posición de referencia. \\\addlinespace
+\f{OPEN\_LOOP} & PWM fijo (orden \f{pwm}). Caduca como mucho a los 2~s y pasa a \f{IDLE}. \\\addlinespace
+\f{POSITION} & Movimiento propio del eje. La referencia avanza con una rampa:
+velocidad $=\min(v_\text{max},\sqrt{2\,a_\text{max}\,|e|})$ y aceleración limitada. PID con anticipación.
+Lo usa \f{home all}. \\\addlinespace
+\f{TRACK} & La referencia y su velocidad llegan del planificador en cada ciclo. PID con anticipación.
+Lo usan \f{movej}, \f{movel}, \f{move}, \f{rel} y \f{jog}. \\\addlinespace
+\f{HOMING} & PWM fijo según la fase del homing (apartado~\ref{sec:homing}). \\\addlinespace
+\f{CALIBRATE} & PWM fijo según la fase de la calibración (apartado~\ref{sec:cal}). \\
+\bottomrule
+\end{longtable}
+
+\textbf{El PID} (\f{Pid::update}) calcula:
+\[
+u = K_p\,e + I - K_d\,\frac{dy}{dt} + \text{minduty}\cdot\operatorname{signo}(u) + \text{anticipación}
+\]
+\begin{itemize}
+\item $e$ es referencia menos posición.
+\item La derivada se hace sobre la posición medida, no sobre el error. Así no da un pico cuando cambia la
+referencia. Se filtra con 10~ms.
+\item El integral no crece si la salida está saturada en el sentido del error, y está limitado a \f{imax}.
+\item Dentro de la zona muerta no hay término proporcional ni derivativo y no se integra.
+\item \f{minduty} compensa el rozamiento al arrancar.
+\item La salida se limita a \f{maxduty}.
+\end{itemize}
+
+\textbf{La anticipación} (\f{Axis::motionFf}) suma el PWM que se sabe que hará falta para el movimiento:
+\[
+\text{anticipación} = \text{ff} + k_v\,v + k_f\cdot\operatorname{signo}(v) + k_a\,\frac{dv}{dt}
+\]
+\begin{itemize}
+\item $v$ es la velocidad de la referencia.
+\item \f{kv}: PWM proporcional a la velocidad.
+\item \f{kf}: PWM para vencer el rozamiento, con el signo del movimiento.
+\item \f{ka}: PWM proporcional a la aceleración.
+\item \f{ff}: PWM constante, para la gravedad en Z.
+\end{itemize}
+Mientras la referencia se mueve y hay \f{kf}, \f{minduty} se desactiva: el rozamiento ya lo pone \f{kf}.
+
+\subsection{Paso 3: protecciones}
+
+Se aplican después de calcular el PWM y pueden anularlo.
+
+\begin{enumerate}
+\item \textbf{Final pulsado.} No se empuja hacia un final que está pulsado. Durante el homing basta la
+lectura sin antirrebote, para frenar antes.
+\item \textbf{Final inesperado.} Si un final se pulsa fuera del homing y el eje iba hacia él, el eje
+se queda sujeto donde está y avisa (\f{limit\_min}, \f{limit\_max}). \f{Robot} aborta el movimiento.
+\item \textbf{Límites blandos.} Con el eje referenciado, la referencia se recorta a
+[\f{softmin}, \f{softmax}]. Si la posición se sale más de una unidad, no se empuja hacia fuera y se avisa.
+\item \textbf{Error de seguimiento.} Si la posición se separa de la referencia más de 15° (J1 y J3)
+o 10~mm (J2) durante 0,5~s, el eje entra en fallo.
+\item \textbf{Calado.} Si el PWM es alto (\f{stallduty}) y el encoder casi no se mueve (menos de 30
+cuentas por segundo) durante \f{stallms}, el eje entra en fallo. Durante el homing y la calibración
+el umbral es el 90~\% de \f{homeslow} si es menor que \f{stallduty}, para detectar un eje que no arranca.
+\end{enumerate}
+
+Un eje en fallo deja el motor libre (o frenado, si \f{faultbrake} vale 1). En el mismo ciclo, el supervisor
+(\f{Robot::controlTick}) pasa a fallo los otros dos. Solo se sale con la orden \f{clear}.
+
+\subsection{Paso 4: escribir}
+Limita el PWM a \f{maxduty} y lo manda al motor con el signo \f{motdir}. \f{Motor} lo limita además
+a 0,95.
+
+\subsection{Homing}\label{sec:homing}
+
+\begin{enumerate}
+\item \textbf{Aproximación rápida.} Va hacia el final con PWM \f{homeduty} hasta que se pulsa.
+\item \textbf{Suelta.} Retrocede con \f{homeslow} hasta que se suelta.
+\item \textbf{Segunda aproximación} (si \f{hometwice} vale 1). Vuelve a tocarlo despacio y lo suelta otra vez.
+\item \textbf{Cero.} El punto donde se soltó el final pasa a valer \f{homeoff}.
+\end{enumerate}
+
+El homing falla si una fase dura más del tiempo límite (30~s en J1 y J3, 180~s en J2) o si se pulsa
+el final contrario (sentido equivocado). Si el eje no se mueve, lo corta antes la protección de calado.
+
+\subsection{Calibración}\label{sec:cal}
+
+La orden \f{cal <eje> <recorrido>} va al final mínimo, lo suelta, va al máximo y lo suelta. Con las
+cuentas entre los dos bordes y el recorrido indicado calcula:
+\begin{itemize}
+\item \f{cpu} = cuentas / recorrido;
+\item \f{encdir}, el sentido del encoder;
+\item los límites blandos, a \f{softmargin} de cada borde.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Movimientos}
+
+\subsection{Cinemática (\f{Kinematics})}
+
+Con $\theta_1$ el ángulo de J1, $d_2$ la posición de J2 y $\theta_3$ el ángulo de J3:
+\[
+x = L_1\cos\theta_1 + L_3\cos(\theta_1+\theta_3),\qquad
+y = L_1\sin\theta_1 + L_3\sin(\theta_1+\theta_3),\qquad
+z = z_0 + d_2
+\]
+La inversa (\f{ikBoth}) sale del teorema del coseno:
+\[
+\cos\theta_3 = \frac{x^2+y^2-L_1^2-L_3^2}{2L_1L_3},\qquad
+\theta_1 = \operatorname{atan2}(y,x) - \operatorname{atan2}(L_3\sin\theta_3,\; L_1+L_3\cos\theta_3)
+\]
+Hay dos soluciones, codo a un lado o al otro ($\pm\theta_3$). \f{ik} elige la que está dentro de los
+límites y más cerca de la postura actual. Rechaza el punto si está fuera de alcance, si $\theta_3$ está
+cerca de 0° o 180° (singularidad, brazo estirado o plegado) o si cae en la zona prohibida sobre la base.
+
+\subsection{Planificador (\f{Trajectory})}
+
+\begin{itemize}
+\item \textbf{\f{movej}} (articular). Un único perfil trapezoidal $s(t)$ de 0 a 1 mueve los tres ejes:
+$q_i(t) = q_{0i} + D_i\,s(t)$. Así arrancan y llegan a la vez. La velocidad y la aceleración de $s$ se
+eligen para que ningún eje pase de su \f{vmax} ni de su \f{amax}. Antes de arrancar, \f{Robot::movej}
+comprueba los límites y recorre el camino en 25 puntos para ver que no cruza la zona prohibida.
+\item \textbf{\f{movel}} (línea recta). El mismo perfil sobre la recta entre el punto actual y el
+destino. En cada ciclo calcula la cinemática inversa del punto que toca. Antes de arrancar valida el
+camino en 64 puntos y ajusta la velocidad para no pasar los límites de ningún eje.
+\item \textbf{\f{move}} y \f{rel}. Un \f{movej} que solo cambia un eje.
+\item \textbf{\f{jog}} (manual). Velocidad con rampa en un eje. Se para sola si la orden no se repite en
+300~ms (hombre muerto).
+\item \textbf{\f{stop}}. Frena siguiendo el mismo camino, con la aceleración del perfil.
+\end{itemize}
+
+Al terminar un movimiento, \f{Robot::service} espera a que los ejes estén dentro de tolerancia
+(0,5°, 0,3~mm, 0,5°) o a que pasen 1,5~s, y emite \f{evt robot move\_done}.
+
+\subsection{Secuencia \f{home all}}
+
+Va por pasos en \f{Robot::serviceHomeAll}. Cada paso espera a que termine el anterior.
+\begin{enumerate}
+\item Si Z está calibrado, sube \f{zlift} milímetros.
+\item Homing de J1.
+\item Homing de J3.
+\item J1 y J3 van a una postura segura (\f{homesafe}, \f{homesafe3}), con la pinza fuera de la base.
+\item Homing de J2 (Z baja hasta su final).
+\item Z sube hasta su límite blando inferior.
+\end{enumerate}
+Si un paso falla, la secuencia se corta y emite \f{homeall\_fail}.
+
+\subsection{Estados del robot}
+
+\f{Robot::updateState} deduce el estado en cada vuelta del bucle principal:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Estado & Cuándo \\
+\midrule
+\f{DISABLED} & ningún eje habilitado \\
+\f{ENABLED} & habilitado, falta el homing de algún eje \\
+\f{HOMING} & homing, calibración o \f{home all} en curso \\
+\f{READY} & todos los ejes referenciados y parado \\
+\f{MOVING} & movimiento en curso \\
+\f{MANUAL} & jog en curso \\
+\f{AUTO}, \f{PAUSED} & programa en marcha o en pausa \\
+\f{FAULT} & un eje ha fallado (calado o error de seguimiento) \\
+\f{ESTOP} & parada de emergencia \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+De \f{FAULT} y \f{ESTOP} solo se sale con \f{clear}, que deja el robot en \f{DISABLED}.
+
+% ---------------------------------------------------------------------------
+\section{Órdenes de texto}
+
+Formato: una línea por orden. Respuesta \f{ok [datos]} o \f{err CODIGO texto}. Si la orden lleva
+un número delante (\f{\#12 ping}), la respuesta lo repite. Los avisos llegan como \f{evt ...} y la
+telemetría como \f{D,...}.
+
+\begin{longtable}{L{4.9cm}L{10.1cm}}
+\toprule
+Orden & Qué hace \\
+\midrule
+\endhead
+\f{ping}, \f{ver}, \f{help} & Comprobar la comunicación, versión, lista de órdenes. \\
+\f{status}, \f{pos} & Estado del robot y de cada eje; posición articular y cartesiana. \\
+\f{en}, \f{dis} & Habilitar y deshabilitar los ejes. \\
+\f{stop}, \f{estop}, \f{clear} & Parada con frenado, parada de emergencia y borrado del fallo. \\
+\f{release} & Soltar el control del canal. \\
+\f{home <eje|all>}, \f{cal} & Homing de un eje o de todos; calibración de un eje. \\
+\f{zero}, \f{pwm} & Fijar la posición actual; PWM directo con caducidad. \\
+\f{movej}, \f{movel}, \f{move}, \f{rel} & Movimientos. \\
+\f{jog <eje> <v>}, \f{speed} & Movimiento manual; velocidad global en \%. \\
+\f{fk}, \f{ik} & Calcular la cinemática sin mover. \\
+\f{grip <grados|open|close>} & Mover la pinza. \\
+\f{p save|go|gol|list|del|put} & Puntos con nombre: guardar, ir (articular o en recta), listar, borrar. \\
+\f{prog list|put|cat|run} \f{prog pause|resume|stop|del} & Programas guardados en la placa: listar, subir, ver, ejecutar, pausar, seguir, parar y borrar. \\
+\f{stack} & Genera y ejecuta el programa de apilado de $n$ cubos. \\
+\f{set}, \f{get}, \f{pid}, \f{params} & Ver y cambiar parámetros. \\
+\f{save}, \f{load} & Guardar los parámetros en flash y recuperarlos. \\
+\f{stream <ms|off>} & Activar la telemetría periódica. \\
+\bottomrule
+\end{longtable}
+
+\textbf{Permisos.} Cada orden de la tabla de \f{Shell.cpp} lleva una marca:
+\begin{itemize}
+\item de lectura: siempre se acepta (\f{p} y \f{prog} comprueban el control dentro, según la suborden);
+\item de control: solo la acepta el canal que tiene el control;
+\item manual: no se acepta mientras corre un programa;
+\item \f{stop}, \f{estop} y \f{release}: se aceptan siempre.
+\end{itemize}
+
+\textbf{Programas.} Un programa es un archivo de texto con una orden por línea, más \f{loop N},
+\f{endloop}, \f{wait <ms>} y \f{end}. \f{ProgramRunner::step} ejecuta una línea cuando el robot ha
+terminado la anterior. Cada línea pasa por el mismo intérprete que las órdenes del USB.
+
+\textbf{Parámetros guardados.} \f{save} escribe en flash un bloque con todos los parámetros
+(\f{StoredConfig}), con un número de versión y un CRC. Al arrancar se comprueban la versión y el CRC. Un bloque de la
+versión anterior se convierte a la actual. Si el bloque no es válido, se usan los valores por defecto.
+
+% ---------------------------------------------------------------------------
+\section{Preguntas de defensa}
+
+\pregunta{¿Por qué hay dos tareas?}
+El control necesita un periodo fijo de 5~ms. Leer y contestar texto tarda un tiempo variable. Si
+estuvieran juntos, una orden larga retrasaría el PID.
+
+\pregunta{¿Cómo se evita que las dos tareas se pisen?}
+Con un cerrojo de FreeRTOS. La tarea de control lo toma durante su ciclo y el intérprete lo toma
+mientras ejecuta una orden. La respuesta se escribe por el puerto serie después de soltarlo.
+
+\pregunta{¿Por qué 200~Hz?}
+Es bastante más rápido que la respuesta mecánica de los ejes y deja tiempo de sobra al ESP32 para
+calcular los tres ejes en cada ciclo.
+
+\pregunta{¿Qué pasa si la tarea de control se cuelga?}
+Hay dos vigilantes. El bucle principal comprueba que el contador de ciclos avanza; si lleva 100~ms
+parado, deja los puentes en libre y avisa (\f{evt robot watchdog}). Además, el vigilante de tareas del
+ESP32 reinicia la placa si la tarea no da señales en 2~s. Tras un reinicio todo arranca deshabilitado.
+
+\pregunta{¿Cómo sabe el robot dónde está?}
+Los encoders son incrementales: solo cuentan pulsos desde el encendido. El homing lleva cada eje a su
+final de carrera y asigna a ese punto una posición conocida (\f{homeoff}). Hasta que los tres ejes
+están referenciados no se aceptan \f{movej} ni \f{movel}.
+
+\pregunta{¿Por qué el homing toca el final dos veces?}
+La primera aproximación es rápida y el punto exacto depende de la velocidad. La segunda es lenta y da
+un cero más repetible. El cero se pone al soltar el final, siempre en el mismo sentido.
+
+\pregunta{¿Por qué la derivada del PID se calcula sobre la medida?}
+Si se derivara el error, cada cambio brusco de la referencia daría un pico en la salida. La posición
+medida no salta, así que su derivada es suave.
+
+\pregunta{¿Qué es el anti-windup?}
+Si el motor está saturado y el error sigue, el integral crecería sin límite y luego tardaría en
+descargarse. El PID deja de integrar cuando la salida satura en el sentido del error y además limita
+el integral a \f{imax}.
+
+\pregunta{¿Por qué hace falta anticipación además del PID?}
+Un PID solo reacciona cuando ya hay error, así que al seguir una trayectoria va retrasado. La
+anticipación pone el PWM que corresponde a la velocidad y la aceleración pedidas. El PID corrige solo
+lo que falta.
+
+\pregunta{¿Qué protege al robot?}
+Finales de carrera, límites blandos, error de seguimiento, calado, PWM máximo (\f{maxduty} y el tope de
+0,95), tiempo límite del homing, hombre muerto del jog, parada de emergencia y los dos vigilantes.
+
+\pregunta{¿Qué diferencia hay entre \f{stop} y \f{estop}?}
+\f{stop} frena con rampa y el robot queda habilitado, manteniendo la posición. \f{estop} deja los
+motores libres al instante y bloquea todo hasta \f{clear}.
+
+\pregunta{¿Cómo se pasa de un punto $(x, y, z)$ a los motores?}
+\f{kin::ik} da los ángulos. \f{Planner} genera una referencia suave hacia ellos. Cada 5~ms,
+\f{Axis::track} recibe la referencia de su eje y el PID calcula el PWM.
+
+\pregunta{¿Por qué \f{movej} mueve los tres ejes a la vez?}
+Usa un único perfil para los tres. El eje que más tarda marca el tiempo y los otros van más despacio,
+así llegan juntos.
+
+\pregunta{¿Qué es una singularidad y cómo se trata?}
+Con el brazo estirado o plegado ($\theta_3$ cerca de 0° o 180°) el extremo no puede moverse en todas las
+direcciones. El determinante del jacobiano, $L_1L_3\sin\theta_3$, vale cero. La cinemática inversa
+rechaza esos puntos y \f{movel} no arranca si el camino pasa por uno.
+
+\pregunta{¿Qué es la zona prohibida?}
+Un rectángulo sobre la base del robot. Dentro de él la pinza tiene que ir por encima de una altura
+mínima para no chocar con la base. Se comprueba antes de cada movimiento.
+
+\pregunta{¿Dónde están los números del robot?}
+En tres sitios. \f{config.h}: pines y umbrales de seguridad. \f{geometry.h}: medidas.
+\f{Params}: ganancias, velocidades y límites de cada eje, que se cambian con \f{set} y se guardan con \f{save}.
+
+\pregunta{¿Por qué se separa el hardware con \f{Hal.h}?}
+Para poder ejecutar el mismo control en el ordenador con motores simulados. Las pruebas automáticas
+comprueban el PID, la cinemática, las trayectorias, el homing y las protecciones sin mover el robot.
+
+\pregunta{¿Cómo se apilan los cubos?}
+Se enseñan los puntos de cada cubo y el de la pila con \f{p save}. La orden \f{stack} genera un
+programa: ir sobre el cubo, abrir la pinza, bajar en recta, cerrar la pinza, subir, ir sobre la pila a la altura del
+nivel que toca, bajar, abrir y subir.
+
+\pregunta{¿Qué pasa si se desconecta el cable USB durante un jog?}
+El jog necesita que la orden se repita cada 300~ms como mucho. Si deja de llegar, el eje frena solo.
+
+\pregunta{¿Qué parte del código no es del proyecto?}
+El núcleo Arduino para ESP32, FreeRTOS, \f{Preferences}, \f{LittleFS} y la librería \f{ESP32Encoder}.
+Dan acceso a pines, PWM, tareas, flash y contador de pulsos. El control, las trayectorias, la
+cinemática y las órdenes están en los archivos del apartado 4.
+
+\end{document}

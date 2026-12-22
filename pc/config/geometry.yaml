@@ -1,0 +1,46 @@
+# Geometría del robot (mm, grados). GENERADO por pc/cad_tools/export_geometry.py
+# desde docs/cad/medidas_cad.json (extraído de cad/As_Base_STEP.stp). No editar a mano.
+# Convenciones: docs/CONVENCIONES.md · DH: docs/KINEMATICS.md
+
+L1: 200.000  # [L1] mm, distancia J1-J3 en XY (confianza alta)
+L3: 184.980  # [L3] mm, distancia J3-TCP en XY (TCP = centro de la pinza) (confianza media)
+z0: -40.597  # [tcp_z_at_d2_0] mm, z del TCP (punta de dedos) con d2 = 0 (confianza media)
+z_travel: 246.600  # [z_travel] mm, carrera geométrica de Z entre topes (confianza media)
+d2_min_safe: 8.600  # [d2_min_safe] mm, por debajo choca el motor del codo con el de J1 (θ1 ≈ -16..24°) (confianza media)
+theta3_min: -116.992  # [theta3_geom_min] deg, θ3 mínimo sin colisión (confianza media)
+theta3_max: 117.008  # [theta3_geom_max] deg, θ3 máximo sin colisión (confianza media)
+keep_xmin: -134.132  # [keep_xmin] mm, zona prohibida sobre la base (confianza media)
+keep_xmax: 239.132  # [keep_xmax] mm (confianza media)
+keep_ymin: -176.632  # [keep_ymin] mm (confianza media)
+keep_ymax: 176.632  # [keep_ymax] mm (confianza media)
+keep_z: 37.000  # [keep_z] mm, z mínima del TCP dentro de la zona prohibida (confianza media)
+gripper_radius: 61.632  # [gripper_radius] mm, radio de la pinza alrededor del TCP (confianza media)
+j1_ratio: 3.047619  # [j1_transmission_ratio] corona 64 : piñón 21 (confianza media)
+j3_ratio: 2.750000  # [j3_transmission_ratio] polea 44 : 16 (confianza media)
+theta1_cad: 163.801  # [theta1_cad] deg, pose de exportación del STEP (confianza alta)
+d2_cad: 186.967  # [d2_cad] mm, pose de exportación del STEP (confianza media)
+theta3_cad: 51.008  # [theta3_cad] deg, pose de exportación del STEP (confianza media)
+tcp_x_cad: -343.940  # [tcp_x_cad] mm, TCP en la pose del CAD (confianza media)
+tcp_y_cad: -49.800  # [tcp_y_cad] mm (confianza media)
+tcp_z_cad: 146.370  # [tcp_z_cad] mm (confianza media)
+j3_axis_x_cad: -192.060  # [j3_axis_x] mm, eje J3 en la pose del CAD (confianza alta)
+j3_axis_y_cad: 55.794  # [j3_axis_y] mm (confianza alta)
+forearm_far_point: 215.000  # [forearm_far_point] mm, radio de la envolvente del antebrazo desde J3 (confianza alta)
+
+# No están en el CAD: pc/config/hw_medidas.yaml (ver docs/RUNBOOK_MEDIDAS.md y docs/PENDIENTES_HW.md)
+encoder_cpr: 44.0        # PENDING:t07 cuentas x4 por vuelta del eje del MOTOR (11 PPR típicos); t02 'r' da las cuentas por vuelta de salida
+gearbox_ratio: 30.0      # PENDING:t07 reducción del JGB37-520 (EJEMPLO 1:30) = cuentas por vuelta de salida / encoder_cpr
+screw_lead: 8.0          # PENDING:t07 avance del husillo de J2 en mm/vuelta (TR8x8 = 8, TR8x2 = 2; Z no cae con el motor libre -> TR8x2)
+singular_deg: 3.0        # umbral de singularidad en θ3
+
+# Finales de J1 en la tapa de la base (cad/Tapa_Base, D17): θ1 de conmutación con los finales
+# centrados (docs/cad/tapa_base/resultados.json); límites blandos a 4° de cada uno
+j1_sw_home: 153.6       # deg, "J1 inicio" (GPIO 23) = homeoff
+j1_sw_end: 196.7        # deg, "J1 fin" (GPIO 22)
+j1_sw_margin: 4.0
+
+# Límites articulares por defecto del firmware (EJEMPLO hasta calibrar con cal)
+joint_limits:
+  j1: [157.6, 192.7]    # ventana entre los finales de la tapa con 4° de margen (TODO(HW): t06)
+  j2: [12.0, 241.6]      # d2_min_safe + margen .. z_travel - 5
+  j3: [-116.5, 115.0]    # dentro de [theta3_min, theta3_max]

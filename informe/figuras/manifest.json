@@ -1,0 +1,102 @@
+{
+ "diagrama_electronica": {
+  "source": "DIAGRAM",
+  "note": "pins read from firmware/include/config.h",
+  "generated": "2026-12-08T17:24:26"
+ },
+ "diagrama_lazo": {
+  "source": "DIAGRAM",
+  "note": "drawn from firmware/include/config.h and the firmware structure",
+  "generated": "2026-11-08T22:59:46"
+ },
+ "espacio_trabajo": {
+  "source": "CAD",
+  "note": "CAD geometry and default soft limits",
+  "generated": "2026-11-08T19:41:13"
+ },
+ "espacio_trabajo_lateral": {
+  "source": "CAD",
+  "note": "CAD geometry and default soft limits",
+  "generated": "2026-11-08T19:41:13"
+ },
+ "homing_repetibilidad": {
+  "source": "SYNTHETIC",
+  "note": "",
+  "generated": "2026-11-08T19:41:23"
+ },
+ "identificacion_j1": {
+  "source": "SIMULATION",
+  "note": "estimated plant (plant.yaml)",
+  "generated": "2026-11-08T19:45:07"
+ },
+ "identificacion_j2": {
+  "source": "SIMULATION",
+  "note": "estimated plant (plant.yaml)",
+  "generated": "2026-11-08T19:45:10"
+ },
+ "identificacion_j3": {
+  "source": "SIMULATION",
+  "note": "estimated plant (plant.yaml)",
+  "generated": "2026-11-08T19:45:18"
+ },
+ "iso9283": {
+  "source": "SYNTHETIC",
+  "note": "",
+  "generated": "2026-11-08T19:41:23"
+ },
+ "mapa_colisiones": {
+  "source": "CAD",
+  "note": "CAD point clouds, ~coarse grid: indicative only (exact θ3 limits: geometry.h)",
+  "generated": "2026-11-08T19:42:49"
+ },
+ "pid_comparacion_j1": {
+  "source": "SIMULATION",
+  "note": "estimated plant (plant.yaml)",
+  "generated": "2026-11-08T19:45:10"
+ },
+ "pid_comparacion_j2": {
+  "source": "SIMULATION",
+  "note": "estimated plant (plant.yaml)",
+  "generated": "2026-11-08T19:45:18"
+ },
+ "pid_comparacion_j3": {
+  "source": "SIMULATION",
+  "note": "estimated plant (plant.yaml)",
+  "generated": "2026-11-08T19:45:21"
+ },
+ "tarea_montecarlo": {
+  "source": "SIMULATION",
+  "note": "40 runs, perturbed plant (ESTIMATED margins)",
+  "generated": "2026-11-08T22:37:52"
+ },
+ "tarea_trayectoria": {
+  "source": "SIMULATION",
+  "note": "demo_stack, EXAMPLE points, nominal plant",
+  "generated": "2026-11-08T22:37:51"
+ },
+ "tiempo_z": {
+  "source": "SIMULATION",
+  "note": "Z speed REAL (t12) / 1553.0 counts/mm (hypothesis, PENDING:t07)",
+  "generated": "2026-11-08T22:34:11"
+ },
+ "trayectorias_articulares": {
+  "source": "SIMULATION",
+  "note": "c1 → c3 (+40 mm), EXAMPLE points, speed 50 %",
+  "generated": "2026-11-08T19:41:25"
+ },
+ "trayectorias_cartesianas": {
+  "source": "SIMULATION",
+  "note": "TCP of movej (arc) vs movel (line)",
+  "generated": "2026-11-08T19:41:25"
+ },
+ "z_ciclo": {
+  "source": "REAL",
+  "note": "robot, test t12 (counts/s; mm/s PENDING:t07)",
+  "generated": "2026-12-08T17:24:25"
+ },
+ "z_codo": {
+  "source": "REAL",
+  "note": "robot, tests t12 and t13",
+  "generated": "2026-12-08T17:27:05"
+ }
+}

@@ -1,0 +1,133 @@
+﻿{
+ "validez": {
+  "Tapa_Base": {
+   "valido": true,
+   "volumen_mm3": 131421.68226484116,
+   "bbox": [
+    -72.5,
+    -115.0,
+    12.0,
+    177.5,
+    115.0,
+    20.0
+   ]
+  },
+  "Accionador_J1": {
+   "valido": true,
+   "volumen_mm3": 13359.151364670917,
+   "bbox": [
+    27.15,
+    -69.42,
+    21.0,
+    137.9,
+    4.26,
+    33.0
+   ]
+  }
+ },
+ "barrido": {
+  "accionador_min": [
+   350.0,
+   1.000008751597737,
+   "modulo_final"
+  ],
+  "tapa_min_d2_0": [
+   229.0,
+   1.399928106622894,
+   "motor_dc#2"
+  ],
+  "tapa_min_d2_12": [
+   31.0,
+   2.089482890074647,
+   "PlatoSuperior_Base_0#1"
+  ]
+ },
+ "imprimibilidad": [
+  {
+   "pieza": "Tapa_Base",
+   "tam_x": 250.07497218380462,
+   "tam_y": 230.0989864598142,
+   "tam_z": 8.054199435419768,
+   "cabe_en_cama": true,
+   "volumen_cm3": 131.42168226484117,
+   "masa_g_PLA_20pct": 78.22218528403346,
+   "area_voladizo_45_mm2": 923.4907719929952,
+   "area_puentes_horiz_mm2": 923.4907719929952
+  },
+  {
+   "pieza": "Accionador_J1",
+   "tam_x": 110.75276901038633,
+   "tam_y": 73.67864694815196,
+   "tam_z": 12.00000000000001,
+   "cabe_en_cama": true,
+   "volumen_cm3": 13.359151364670918,
+   "masa_g_PLA_20pct": 7.95136689225213,
+   "area_voladizo_45_mm2": 84.7282473934604,
+   "area_puentes_horiz_mm2": 72.1265117119817
+  }
+ ],
+ "pared_min_mm": {
+  "Tapa_Base_sin_texto": {
+   "mm": 2.0,
+   "donde": [
+    -71.0,
+    -0.9,
+    14.0
+   ]
+  },
+  "Accionador_J1": {
+   "mm": 4.000351437065465,
+   "donde": [
+    38.5,
+    3.6,
+    28.4
+   ]
+  }
+ },
+ "reimport": [
+  {
+   "fichero": "Tapa_Base_y_Accionador_J1.stp",
+   "vol_reimport": 144780.833629513,
+   "vol_original": 144780.83362951208,
+   "dif_rel": 6.4326371886951066e-15,
+   "bbox": [
+    -72.5,
+    -115.0,
+    12.0,
+    177.5,
+    115.0,
+    33.0
+   ]
+  },
+  {
+   "fichero": "Tapa_Base.stp",
+   "vol_reimport": 131421.68226484457,
+   "vol_original": 131421.68226484116,
+   "dif_rel": 2.5910094169817307e-14,
+   "bbox": [
+    -72.5,
+    -115.0,
+    12.0,
+    177.5,
+    115.0,
+    20.0
+   ]
+  },
+  {
+   "fichero": "Accionador_J1.stp",
+   "vol_reimport": 13359.151364668454,
+   "vol_original": 13359.151364670917,
+   "dif_rel": 1.8436138532829324e-13,
+   "bbox": [
+    27.15,
+    -69.42,
+    21.0,
+    137.9,
+    4.26,
+    33.0
+   ]
+  }
+ ]
+}
+interferencias > 0,01 mm3: []
+accionamiento: {'r_palanca_mm': 128.65, 'z_palanca_libre': 31.0, 'z_conmutacion': 29.0, 'z_tope_palanca': 27.0, 'z_meseta': 28.0, 'sobrerrecorrido_restante_mm': 1.0, 'pasado_conmutacion_mm': 1.0, 'psi_accionador_cad_deg': -16.20198709321012, 'angulo_contacto_rel_deg': 13.41, 'angulo_conmutacion_rel_deg': 10.469999999999999, 'meseta_deg': 18.0, 'r_contacto_mm': 129.1194117861447, 'comprobacion_solido': {'z_min_meseta_solido': 27.999999999999996, 'rango_angular_solido_deg': [-14.0, 14.0]}}

@@ -1,0 +1,42 @@
+<!-- A18 · Extras and their status (tablero de tres columnas dibujado en HTML). Guion: guion/03_anexos.md, A18, y guion/02_extras.md §1.
+     Estilos .x2-board / .x2-col: definidos en a11_ff_terms.html. -->
+<section class="st full x2" data-family="Extras and project record" data-annex="Extras and their status" data-order="1"
+         data-title="Extras and their status" data-desc="Each extra labelled: robot, simulator or implemented only">
+  <div class="eyebrow rv"><b>A17</b> · Extras · what was tested where</div>
+  <h2 class="h rv">Every extra with its label: robot, simulator, implemented</h2>
+  <!-- Estados: guion/02_extras.md §1 (filas 1–19). 54 tests de firmware: RUN_TEST contados hoy en firmware/test (13+9+7+8+5+6+6).
+       Calado real: datos/raw/2026-12-13_pruebas/home_all.log 19:26:21. Puntos: puntos_y_programas.log, «ok n=5». -->
+  <div class="x2-board">
+    <div class="x2-col rv">
+      <h3>Measured or used on the robot</h3>
+      <div>Third closed-loop DC axis<small>the assignment asks for two</small></div>
+      <div>Feedforward and trapezoidal profiles</div>
+      <div>Synchronised joint moves and straight lines<small>movej · movel, inverse kinematics on the ESP32</small></div>
+      <div>Teach pendant with a live twin</div>
+      <div>Named points stored in flash<small>stored and read back; no «go to point» in a robot log</small></div>
+      <div>Text protocol and telemetry</div>
+      <div>Stall detection and software limits<small>software limits held Z in the robot logs</small></div>
+    </div>
+    <div class="x2-col sim rv">
+      <h3>Simulator or tests only</h3>
+      <div>Stored program running: only «apilar»<small>on the robot the three programs were uploaded, not run</small></div>
+      <div>Simulator built from the same firmware</div>
+      <div>STOP button and dead-man jog</div>
+      <div>Check for an unplugged home switch</div>
+      <div>Keep-out zone and singularity checks</div>
+      <div>54 firmware tests, more than 300 PC tests</div>
+      <div>PID study by identification and optimisation</div>
+    </div>
+    <div class="x2-col imp rv">
+      <h3>Implemented only</h3>
+      <div>Bluetooth link<small>in the firmware; never used, the robot ran on USB</small></div>
+      <div>Cartesian jog</div>
+      <div>Watchdog and following-error check</div>
+    </div>
+  </div>
+  <div class="foot end rv">
+    <b>Required: 3 degrees of freedom, two closed-loop DC axes, homing, own PID. Extras named by the assignment: visual interface, remote control, detailed PID estimate.</b>
+    <span class="src">Source: assignment slides (Robot Control Architectures, pp. 11–13); status from the robot logs and from the simulator · DIAGRAM</span>
+  </div>
+  <aside class="notes">Cada extra lleva su etiqueta para no presumir de lo que no está probado. A la izquierda, lo que se ha medido o usado en el robot. En el centro, lo que solo ha corrido en el simulador o en los tests: de los programas guardados solo se ha ejecutado «apilar» y solo en el simulador; en el robot se leyeron de vuelta. A la derecha, lo programado sin probar: el Bluetooth, que era el mando remoto del enunciado, está en el firmware pero no se ha usado, así que no lo contamos como extra.</aside>
+</section>

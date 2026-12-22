@@ -1,0 +1,24 @@
+<!-- A5b · Mapa de pines. Guion: guion/03_anexos.md, A5b.
+     Fuentes: informe/report_v2/annexes/e_wiring.tex, Tabla tab:pins (todas las celdas) y notas (GPIO 34/35/36/39 solo entrada;
+     2, 5 y 15 de arranque; finales de J3 cruzados el 01/12 y el 08/12, corregidos en la configuración);
+     docs/PINOUT.md (tabla de ejes; Z referencia en GPIO 19 desde el 13/12; J3 inicio = GPIO 18 = límite horario). -->
+<section style="--zf:1.25" class="st full zf" data-title="Pin map">
+  <div class="eyebrow rv"><b>A5b</b> · Electronics and firmware · Wiring</div>
+  <h2 class="h rv">Pin map of the ESP32</h2>
+  <table class="tbl" style="font-size:calc(var(--u)*1.5)">
+    <tr class="rv"><th>Joint</th><th class="n">PWM</th><th class="n">IN1 / IN2</th><th class="n">Encoder A / B</th><th class="n">Switch min / max</th><th style="padding-left:calc(var(--u)*2)">Driver</th></tr>
+    <tr class="rv"><td><b>J1 base</b></td><td class="n">32</td><td class="n">25 / 33</td><td class="n">36 / 39</td><td class="n">23 (home) / 22</td><td style="padding-left:calc(var(--u)*2)">no. 1, channel A</td></tr>
+    <tr class="rv"><td><b>J2 column (Z)</b></td><td class="n">14</td><td class="n">26 / 27</td><td class="n">4 / 15</td><td class="n">21 (bottom) / 19 (top, home)</td><td style="padding-left:calc(var(--u)*2)">no. 1, channel B</td></tr>
+    <tr class="rv"><td><b>J3 elbow</b></td><td class="n">16</td><td class="n">5 / 17</td><td class="n">34 / 35</td><td class="n">18 (home) / 13</td><td style="padding-left:calc(var(--u)*2)">no. 2, channels A+B in parallel</td></tr>
+    <tr class="rv"><td><b>Gripper servo</b></td><td class="n">2</td><td class="n"></td><td class="n"></td><td class="n"></td><td style="padding-left:calc(var(--u)*2)">50 Hz, 5 V from the ESP32 board</td></tr>
+  </table>
+  <ul class="list" style="margin-top:calc(var(--u)*.8)">
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>Encoders of J1 and J3 use GPIO 34, 35, 36 and 39:</b> input-only pins without internal pull-ups.</li>
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>GPIO 2, 5 and 15 are boot-strapping pins</b> that the design accepts; uploads sometimes need a second attempt.</li>
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>J1 and J3 home on their min switch; Z homes on its top switch.</b></li>
+  </ul>
+  <div class="foot rv" style="margin-top:auto">
+    <span class="src">Source: docs/PINOUT.md and firmware/include/config.h (kept consistent by an automated test); report, Annex E · wiring as built (configuration, not a measurement)</span>
+  </div>
+  <aside class="notes">J1 y Z comparten el driver número 1, un canal cada uno; J3 usa los dos canales del otro driver en paralelo. Z se referencia en el final superior. La tabla de pines del firmware y la del documento se comparan con un test automático.</aside>
+</section>

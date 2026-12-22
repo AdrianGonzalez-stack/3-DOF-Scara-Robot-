@@ -1,0 +1,25 @@
+<!-- A7a · Parámetros guardados: escala, cero y límites. Guion: guion/03_anexos.md, A7a.
+     Fuentes: docs/CALIBRACION.md §0 (tabla de la flash: cpu, cuentas entre finales, homeoff, travel, softmin/softmax, home all 180/125/0),
+     informe/report_v2/sections/03_sensors.tex, Tabla tab:sensors (5847; 382 299; 18 937; 58,1°; 257,4 mm; 191,3°; límites; 1482 y 99,5).
+     Comprobaciones: 146,6 + 4 = 150,6 y 204,7 − 4 = 200,7; −112,4 + 2 = −110,4 y 78,9 − 2 = 76,9.
+     El origen del softmin de Z (12 mm) solo consta en documentos anteriores a la calibración: se deja «clearance at the bottom». -->
+<section style="--zf:1.35" class="st full zf" data-family="Calibration and homing" data-annex="Stored parameters and where each one comes from"
+         data-title="Scale, zero and limits">
+  <div class="eyebrow rv"><b>A7</b> · Calibration and homing · Stored parameters</div>
+  <h2 class="h rv">Parameters stored in flash, and where each one comes from</h2>
+  <table class="tbl">
+    <tr class="rv"><th style="width:17%">Parameter</th><th style="width:11%">J1 base</th><th style="width:12%">J2 column (Z)</th><th style="width:16%">J3 elbow</th><th>How it was obtained</th></tr>
+    <tr class="rv"><td><b>Counts per unit</b></td><td>100.57 /°</td><td>1485 /mm</td><td>99.0 /°</td><td class="v">44 × 270 × transmission; checked with tape (Z, 1482) and paper (J3, 99.5); J1 not checked</td></tr>
+    <tr class="rv"><td><b>Counts between switches</b></td><td>5847</td><td>382 299</td><td>18 937</td><td class="v">switch-to-switch runs</td></tr>
+    <tr class="rv"><td><b>Travel between switches</b></td><td>58.1°</td><td>257.4 mm</td><td>191.3°</td><td class="v">counts ÷ scale</td></tr>
+    <tr class="rv"><td><b>Home switch and its position</b></td><td>start, 146.6°</td><td>upper, 253.9 mm</td><td>start (clockwise), −112.4°</td><td class="v">J1: link 1 aligned with the base = 180°; J3: both links in line = 0°; Z: upper switch read in the existing coordinates</td></tr>
+    <tr class="rv best"><td>Software limits</td><td>150.6 to 200.7°</td><td>12 to 246.6 mm</td><td>−110.4 to +76.9°</td><td class="v">J1: 4° inside each switch; J3: 2° inside; Z: clearance at the bottom, CAD stroke at the top</td></tr>
+    <tr class="rv"><td><b>Rest pose after <code>home all</code></b></td><td>180°</td><td>125 mm</td><td>0°</td><td class="v">both links in line, Z in the middle of the stroke</td></tr>
+  </table>
+  <p class="lead rv" style="font-size:calc(var(--u)*1.4);margin-top:calc(var(--u)*.6)"><b>Z has four numbers:</b> 258 mm with the tape, 257.4 mm between switches, 253.9 mm at the upper switch and 246.6 mm as the software limit.</p>
+  <div class="foot rv" style="margin-top:auto">
+    <span class="src">Source: values stored in the robot (docs/CALIBRACION.md, section 0); report, Section 3 · MEASURED (J1 scale: COMPUTED, not checked)</span>
+    <a class="more" data-go="params_motion">Motion and control parameters · @A</a>
+  </div>
+  <aside class="notes">Todo esto vive en la flash y se cambia desde la consola sin recompilar. Z tiene varios números: 258 milímetros con metro, 257,4 entre finales, 253,9 el final superior y 246,6 el límite de software. La escala de J1 es la teórica, no comprobada contra un ángulo medido: es una limitación declarada.</aside>
+</section>

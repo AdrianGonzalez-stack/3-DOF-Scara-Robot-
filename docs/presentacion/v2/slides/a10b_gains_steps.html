@@ -1,0 +1,16 @@
+<!-- A10b · Escalones de J1 y Z con tres juegos de ganancias (vista añadida: el guion la daba como reserva).
+     Figura: assets/graficas/j1_z_step.png (registros escalones/j1_sim, j1_b, j1_c, j2_sim, j2_b, j2_c; primer escalón de cada uno).
+     Números: informe/report_v2/fig/figure_data.json, j1_z_step (J1 12,8 % → 0 %, 3,79 s → 0,60 s; Z 8,3 % → 0 %, 2,23 s → 1,01 s);
+     sections/05_curves.tex (13 %/3,8 s → 0,60 s; 8 % → 1,0 s; anticipación apagada). -->
+<section class="st full" data-title="Step responses of J1 and Z, three gain sets">
+  <div class="eyebrow rv"><b>A10b</b> · Control · PID tuning</div>
+  <h2 class="h rv">Step responses of J1 and Z with three gain sets</h2>
+  <figure class="fig rv">
+    <img src="assets/graficas/j1_z_step.png" alt="Step response of J1 (8 degrees) and Z (3 mm) with the simulation gains, an intermediate set and the gains tuned on the robot">
+    <figcaption>
+      <b>Simulation gains overshoot 13 % (J1) and 8 % (Z). The stored gains reach the target without overshoot: J1 in 0.60 s, Z in 1.0 s. Feedforward off.</b>
+      <span class="src">Source: logs escalones/j1_sim, j1_b, j1_c, j2_sim, j2_b, j2_c · MEASURED</span>
+    </figcaption>
+  </figure>
+  <aside class="notes">El mismo escalón con tres juegos de ganancias: las de simulación, un juego intermedio y las que se guardaron. Con las de simulación J1 sobrepasa un 13 por ciento y tarda casi 4 segundos en volver a la banda muerta; Z sobrepasa un 8. Con las nuevas no hay sobrepaso. La anticipación está apagada en estos ensayos para ver solo el PID.</aside>
+</section>

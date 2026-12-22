@@ -1,0 +1,26 @@
+<!-- A11b · The tuning method that worked, in three steps (figura + 3 viñetas). Guion: guion/03_anexos.md, A11 (vista añadida). -->
+<section class="st full x2" data-title="The tuning method that worked, in three steps">
+  <div class="eyebrow rv"><b>A11b</b> · Control · tuning method</div>
+  <h2 class="h rv">The tuning method that worked, in three steps</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/speed_pwm.png" alt="Steady speed against PWM duty in open loop, one panel per joint, both directions">
+      <figcaption>
+        <b>Open-loop speed against PWM duty, both directions of each joint. J3 angles rescaled to the calibrated scale.</b>
+        <span class="src">Source: z_velocidades.log, j1_finales.log, j1_velocidades.log, j3_dinamica_095.log · MEASURED</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <!-- informe/report_v2/sections/04_pid.tex (método en tres pasos; Tabla tab:gains: ajuste J1 0.0196/0.00, Z 0.225/0.03, J3 0.0149/0.075;
+           guardado J1 0.022/0.02/0.0015, Z 0.22/0.04/0, J3 0.0193/0.06/0.00147) · fig/figure_data.json: z_speed.fit_up 0.2248/0.034,
+           j1_speed.fit 0.0196/−0.004, j3_speed.fit 0.0149/0.075. La figura no dibuja la recta ajustada. -->
+      <ul class="list">
+        <li class="rv"><b>1 · Open loop.</b> A constant duty in both directions; the steady speed is read from the encoder.</li>
+        <li class="rv"><b>2 · Feedforward from those points.</b> The slope of the fitted line is kv and its intercept the dry friction kf: J1 0.0196 and 0.00; Z going up 0.225 and 0.03; J3 0.0149 and 0.075. Profile speed and acceleration are set to what the axis follows below the duty limit.</li>
+        <li class="rv"><b>3 · PID on what is left</b>, looking at the tracking error and at the stop; kv, kf and ka are trimmed on the same plot. Stored kv / kf / ka: J1 0.022 / 0.02 / 0.0015 · Z 0.22 / 0.04 / 0 · J3 0.0193 / 0.06 / 0.00147.</li>
+      </ul>
+      <p class="small rv">Units: duty per °/s (J1, J3) or per mm/s (Z). The fitted lines are numbers in the report (Section 4); the figure shows the measured points only.</p>
+    </div>
+  </div>
+  <aside class="notes">El método que funcionó tiene tres pasos por eje. Primero, velocidad frente a PWM en lazo abierto. Segundo, de esa recta salen la ganancia de velocidad y el rozamiento de la anticipación, y también hasta qué velocidad puede seguir el eje. Tercero, el PID corrige lo que queda. Z baja más rápido que sube por la gravedad, y J3 necesita un PWM mínimo para arrancar.</aside>
+</section>

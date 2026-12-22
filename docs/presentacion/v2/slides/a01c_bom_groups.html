@@ -1,0 +1,27 @@
+<!-- A1c · Coste por grupo y elementos sin precio (vista añadida: el guion la daba como gráfico opcional G1 y como pie de A1b).
+     Figura: assets/graficas/budget_groups.png (G1; datos de informe/report_v2/generated/tab_bom_summary.tex).
+     Grupos: actuators 40,25 · control electronics 20,07 · Z axis 76,98 · bearings and J3 shaft 25,17 = 162,47 €. 76,98/162,47 = 47 %.
+     Sin precio: generated/tab_bom_absent.tex (6 finales, fuente 12 V, protoboard, cables, USB, paro de emergencia opcional E10,
+     poleas GT2 y correa de 300 mm, PETG 2,02 kg, tornillería 21 líneas, MB102). -->
+<section class="st full" data-title="Cost by group, and what is not priced">
+  <div class="eyebrow rv"><b>A1c</b> · Design and cost · Budget</div>
+  <h2 class="h rv">Almost half of the budget is the Z axis</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/budget_groups.png" alt="Bar chart of the cost of the purchased parts by group">
+      <figcaption>
+        <b>Z axis (guides, screw, bearings, coupling): 76.98 € of 162.47 €.</b>
+        <span class="src">Source: report, budget summary table (docs/BOM/BOM.xlsx) · PURCHASE PRICES</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <ul class="list">
+        <li class="rv"><b>By group.</b> Actuators 40.25 € · control electronics 20.07 € · Z axis 76.98 € · bearings and J3 shaft 25.17 €.</li>
+        <li class="rv"><b>In the design BOM, without a price in the sheet:</b> 6 limit-switch modules, 12 V supply, breadboard and wires, USB cable.</li>
+        <li class="rv"><b>Also unpriced:</b> GT2 pulleys and 300 mm belt for J3, PETG filament (2.02 kg), screws and nuts (21 lines).</li>
+        <li class="rv"><b>Listed as optional, not fitted:</b> an emergency-stop switch on the 12 V line.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Casi la mitad es el eje Z: guías, husillo, rodamientos lineales y acoplamiento suman 76,98. Finales de carrera, fuente, correa y filamento están en la lista de diseño, pero la hoja no les pone precio y no consta si los puso el laboratorio. El interruptor de paro de emergencia figura como opcional en la lista de diseño y no está montado.</aside>
+</section>

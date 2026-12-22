@@ -1,0 +1,23 @@
+<!-- A19c · Points stored on the robot, and the telemetry line (tabla + línea de consola). Guion: guion/03_anexos.md, A19. Estilos: a11_ff_terms.html. -->
+<section style="--zf:1.35" class="st full zf x2" data-title="Stored points and the telemetry line">
+  <div class="eyebrow rv"><b>A19c</b> · Teach pendant · read from the robot</div>
+  <h2 class="h rv">Points stored on the robot, and the telemetry line</h2>
+  <!-- datos/raw/2026-12-13_pruebas/puntos_y_programas.log, 22:22:09, «p list»: cogida1 186.390, 25.000, 67.530 · cogida2 178.400, 25.000, 58.840 ·
+       cogida3 177.700, 25.000, 38.030 · pila 175.690, 25.000, −85.520 · reposo 180.000, 125.000, 0.000 · «ok n=5».
+       Cabecera de telemetría: apilar_2206.log, «ok cols=D,t_ms,q1,q2,q3,r1,r2,r3,u1,u2,u3,x,y,z,state». En puntos_y_programas.log las líneas D van cada 100 ms. -->
+  <table class="tbl t2">
+    <tr class="rv"><th>Point</th><th class="n">J1</th><th class="n">Z</th><th class="n">J3</th></tr>
+    <tr class="rv"><td><b>cogida1</b> <span class="src">· pick 1</span></td><td class="n">186.39°</td><td class="n">25 mm</td><td class="n">67.53°</td></tr>
+    <tr class="rv"><td><b>cogida2</b> <span class="src">· pick 2</span></td><td class="n">178.40°</td><td class="n">25 mm</td><td class="n">58.84°</td></tr>
+    <tr class="rv"><td><b>cogida3</b> <span class="src">· pick 3</span></td><td class="n">177.70°</td><td class="n">25 mm</td><td class="n">38.03°</td></tr>
+    <tr class="rv"><td><b>pila</b> <span class="src">· pile</span></td><td class="n">175.69°</td><td class="n">25 mm</td><td class="n">−85.52°</td></tr>
+    <tr class="rv"><td><b>reposo</b> <span class="src">· rest</span></td><td class="n">180.00°</td><td class="n">125 mm</td><td class="n">0.00°</td></tr>
+  </table>
+  <p class="x2-code rv">D,t_ms,q1,q2,q3,r1,r2,r3,u1,u2,u3,x,y,z,state</p>
+  <p class="x2-note rv">Telemetry line: time, three positions, three references, three duties, tip position from the forward kinematics, state. One line every 20 ms in the tests (every 100 ms in the log of 22:22): the stacking, three-joint and straight-line curves are drawn from these lines.</p>
+  <div class="foot end rv">
+    <b>The five points as stored on the robot and listed back with «p list».</b>
+    <span class="src">Source: puntos_y_programas.log (13/12, 22:22) and the header of apilar_2206.log · MEASURED (read from the robot)</span>
+  </div>
+  <aside class="notes">Estos cinco puntos sí están leídos del robot, a las 22:22 del día 13. De la línea de telemetría salen las gráficas del apilado y de las rectas: posición, referencia y PWM de cada eje, más la posición de la punta calculada con la cinemática directa.</aside>
+</section>

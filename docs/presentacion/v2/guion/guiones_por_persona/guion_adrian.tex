@@ -1,0 +1,100 @@
+\input{preambulo}
+\begin{document}
+
+\section*{Guion de Adrián · diapositivas 1 y 2}
+{\small Abres la charla. Unos 75 segundos en total. Después, Ainara sigue con la electrónica.}
+
+\diapo{1}{Three closed-loop DC axes, designed from scratch}
+\accion{Al empezar: el robot ya está referenciado (home all hecho antes de hablar).}
+
+Este es nuestro robot: un SCARA con base giratoria, una columna vertical con husillo, un codo y una pinza.
+
+El enunciado pedía dos ejes de corriente continua en lazo cerrado. Aquí hay tres, y los tres con el mismo motor.
+
+Lo hemos diseñado desde cero, y el control también es nuestro: un PID con feedforward que corre en un ESP32.
+
+Y las piezas compradas suman ciento sesenta y dos euros, dentro del presupuesto.
+
+\accion{Pasar a la diapositiva 2.}
+
+\diapo{2}{Gravity loads only the vertical axis}
+
+Elegimos un SCARA por una razón: la gravedad solo carga el eje vertical. La base y el codo se mueven en horizontal y nunca tienen que sostener el brazo. Y apilar es, sobre todo, subir y bajar.
+
+Cada eje tiene su propia transmisión: una corona impresa en la base, un husillo en la columna y una correa en el codo.
+
+Todo está diseñado en Solid Edge e impreso en PETG. La zona azul que veis es el alcance, calculado con los límites medidos en el robot.
+
+\accion{Señalar la zona azul. Cambio:} Y para mover todo esto, Ainara os cuenta la electrónica.
+
+\newpage
+\section*{Información para defender tu parte}
+{\small Esto no se dice en la charla: es para responder preguntas. Anexos que te tocan: A1 (presupuesto), A2 (transmisiones), A3 (iteraciones del CAD), A4 (impresión) y A15 (cronología).}
+
+\subsection{Presupuesto (A1)}
+Las piezas con precio son 162,47 EUR, en 12 líneas y 22 piezas. Casi la mitad es el eje Z: guías, husillo, rodamientos lineales y acoplamiento suman 76,98 EUR. Por grupos: actuadores 40,25, electrónica de control 20,07, eje Z 76,98, y rodamientos más el eje de J3 25,17.
+
+Las líneas más caras son los tres motores (3 × 11,45 = 34,35), las dos guías huecas de 12 mm (29,98), los cuatro rodamientos lineales LMF12UU (21,16), el husillo T8 con tuerca (18,43) y los dos axiales de agujas de J1 (17,18).
+
+Sin precio en la hoja quedan los seis finales de carrera, la fuente de 12 V, la protoboard y los cables, el cable USB, las poleas y la correa de J3, el filamento (2,02 kg), la tornillería y el módulo MB102. Si preguntan por qué: la hoja se reproduce tal cual la apuntó el equipo y no consta si eso lo puso el laboratorio. El paro de emergencia figura como opcional y no está montado.
+
+\subsection{Transmisiones (A2)}
+Las cuentas por unidad salen de 44 cuentas por vuelta del motor × 270 de reductora = 11\,880 por vuelta de salida, divididas por lo que avanza el eje en esa vuelta.
+
+J1 lleva una corona impresa 64/21: 100,57 cuentas por grado, unos 73 °/s en vacío y 48–49 °/s medidos con PWM 0,95.
+
+Z lleva un husillo T8 de 8 mm por vuelta: 1485 cuentas por mm, 4,9 mm/s en vacío, y medidos 4,1 mm/s subiendo y 4,5 bajando (baja más rápido por la gravedad).
+
+J3 lleva una correa GT2 20/60: 99,0 cuentas por grado, 74 °/s en vacío y 57–60 °/s medidos.
+
+Las escalas se comprobaron con un metro en Z (382\,299 cuentas en 258 mm, es decir, 1482 por mm frente a 1485 teóricas) y con la esquina de un folio en J3 (99,5 frente a 99,0). La de J1 es teórica: no la comprobamos, y es una limitación declarada.
+
+La resolución sobra (0,07 mm en la punta para J1, 0,7 µm en Z). Lo que falta es velocidad en Z: a 4 mm/s, los 235 mm útiles tardan 59 s, es decir, 0,25 s por milímetro. La fuerza no es problema: el empuje ideal del husillo ronda 1,6 kN.
+
+\subsection{Mecánica y límites}
+Las longitudes son L1 = 200 mm y L3 = 184,98 mm (de J3 al centro de la pinza). Los límites guardados, todos medidos en el robot, son: J1 de 150,6 a 200,7°, Z de 12 a 246,6 mm y J3 de $-110{,}4$ a $+76{,}9$°. La pose de reposo es J1 180°, Z 125 mm y J3 0° (los dos eslabones en línea).
+
+Z tiene cuatro números y conviene no liarse: 258 mm con el metro, 257,4 mm entre finales, 253,9 mm en el final superior (que es donde se referencia ahora) y 246,6 mm como límite de software.
+
+\subsection{Iteraciones del CAD (A3)}
+Ninguna pieza salió bien a la primera allí donde el CAD no tenía algo real: un conector, la palanca de un final de carrera o la tolerancia de un ajuste impreso.
+
+Tapa de la base (pieza nueva): J1 no tenía dónde montar sus finales; la tapa va en dos mitades con dos asientos ajustables $\pm$15°.
+
+Accionador de los finales de J1, de v2 a v3: el brazo pasaba a 10,4 mm de la placa, menos que un conector enchufado, y el faldón rozaba. En la v3 rodea las placas por un arco, con rampas de entrada de 20°, y los dos finales conmutan en cada pasada.
+
+Pinza, de v1 a v2: tres topes llegaban a la vez y los dedos no cerraban; daba unos 3,7 N por mordaza. La v2 lleva piñón y cremallera nuevos (módulo 1,5, 18 dientes), abre 36 mm y da unos 6,5 N.
+
+Piñón, de v2 a v2.2: el cubo de 42 mm no pasaba por la boca de 31,2 mm de la carcasa. Ahora es un disco con dos orejas, con el brazo del servo encajado.
+
+Carcasa de la pinza, de v2.1 a v2.3: fijo al servo, el piñón rozaba con medio milímetro de desalineación y el SG90 no podía girarlo. Ahora tiene una cámara cilíndrica de radio 22,5 mm, con holgura de pared de 0,6 a 1,6 mm. Solo se reimprimió la carcasa.
+
+Tensor de la correa de J3: la correa de 300 mm iba en un recorrido de 291 mm. Un primer tensor limitaba J3 a $-102$°; el definitivo tiene forma de S, con dos rodamientos 608.
+
+Calzos de la base: el motor de Z rozaba la mesa, así que cuatro calzos suben la base 5 mm.
+
+Tres predicciones del CAD no se cumplieron: el recorrido de J3 (241° en el CAD, 191,3° medidos; la diferencia de unos 50° sigue sin explicar, por eso los límites guardados son los medidos), la carrera de Z (246,6 frente a 258 mm medidos) y el ángulo del servo sobre un cubo de 25 mm (72° frente a 59° medidos).
+
+\subsection{Impresión (A4)}
+Son 12 platos, 68,9 h y 2015 g de PETG, con capas de 0,2 mm y boquilla de 0,4. Hay cuatro perfiles según la función: piezas grandes con 3 paredes y 10 \% de relleno; asientos de rodamientos con 4 paredes y 25 \%; engranajes con 6 paredes y 60 \%; y piezas pequeñas con 4 paredes y 40 \%.
+
+El plato más largo es la base, con 15 h y 550 g. El bloque del codo y su tapa miden 310 mm y no caben en una cama de 256: se laminaron para una impresora mayor. Ojo: son cifras del plan de laminado, no tiempos reales de impresión.
+
+\subsection{Cronología (A15)}
+Las primeras piezas impresas son del 27 al 29 de octubre. El 2 de noviembre se cableó J1. El 8 de noviembre, J2 y J3. El 1 de diciembre se montó J3 con la correa y se vio que la alimentación de la placa era baja (3,8 V y 2,4 V). El 8 de diciembre la lógica pasó al MB102 y se hicieron los primeros escalones de J3. El 13 de diciembre se hizo la calibración, el ajuste, el homing, el apilado y la demo de rectas.
+
+\subsection{Preguntas probables}
+\pregunta{¿Por qué un SCARA y no un brazo antropomórfico?}
+Porque la gravedad solo carga Z: J1 y J3 se mueven en horizontal, y con motores pequeños de 12 V eso evita sostener el brazo. Además, apilar es sobre todo un movimiento vertical.
+
+\pregunta{¿Por qué el mismo motor en los tres ejes?}
+Un solo tipo de motor y de driver, y un solo juego de parámetros. La velocidad y la resolución de cada eje las fija la transmisión.
+
+\pregunta{¿Por qué Z es tan lento?}
+Por el husillo de 8 mm por vuelta con el motor a 37 rpm: menos de 5 mm/s. Para ir más rápido habría que cambiar el husillo o la reductora de Z. Es una conclusión nuestra, no algo probado.
+
+\pregunta{¿Habéis comprobado la escala de J1?}
+No. Es la teórica (100,57 cuentas por grado). Z y J3 sí se comprobaron.
+
+\input{comun}
+\end{document}

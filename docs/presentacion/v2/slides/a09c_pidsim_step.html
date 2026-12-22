@@ -1,0 +1,16 @@
+<!-- A9c · Escalón de J1: simulación frente a robot (G7, vista añadida; el guion la daba como opcional).
+     Figura: assets/graficas/sim_vs_measured_j1.png (ver assets/graficas/INDICE.md: simulación con las ganancias ITAE, modelo anterior,
+     escalón de 10°; robot con esas ganancias redondeadas, escalón de 8°, sobrepaso 12,8 %, registro escalones/j1_sim.log, primer escalón).
+     Números: informe/report_v2/fig/figure_data.json, j1_z_step → j1_sim.log (12,8 % y 13,4 %; 3,79 y 3,51 s). -->
+<section class="st full" data-title="J1 step: simulation against the robot">
+  <div class="eyebrow rv"><b>A9c</b> · Control · Theoretical study</div>
+  <h2 class="h rv">J1 step with the same gains: simulation against the robot</h2>
+  <figure class="fig rv">
+    <img src="assets/graficas/sim_vs_measured_j1.png" alt="J1 step normalised by its amplitude: simulation with the ITAE gains against the robot with the same gains">
+    <figcaption>
+      <b>Normalised by step amplitude. The simulation does not overshoot; the robot overshoots 13 % and needs 3.8 s to come back inside its dead band.</b>
+      <span class="src">Simulation: earlier model (1:30 gearbox), 10° step · Robot: escalones/j1_sim.log, 8° step · SIMULATION + MEASURED</span>
+    </figcaption>
+  </figure>
+  <aside class="notes">Las mismas ganancias, en el modelo y en el robot. Las curvas están normalizadas por la amplitud porque los escalones no son iguales: 10 grados simulados y 8 medidos. El modelo no sobrepasa; el robot sobrepasa un 13 por ciento y tarda casi 4 segundos en volver a la banda muerta. El modelo no describía la articulación real, y por eso las ganancias finales se ajustaron en el robot.</aside>
+</section>

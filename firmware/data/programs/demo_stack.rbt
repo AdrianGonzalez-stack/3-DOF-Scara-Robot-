@@ -1,0 +1,33 @@
+// EJEMPLO: apila los cubos c1, c2 y c3 sobre "pila" (puntos de EJEMPLO, no reales).
+// Altura de cubo 25 mm (TODO(HW): medir) y aproximación 40 mm.
+// Requiere homing hecho (home_and_park.rbt). Equivale a: stack c 3 pila 25 40
+speed 40
+grip open
+// --- cubo 1 -> nivel 0
+p go c1 40
+p gol c1 0
+grip close
+p gol c1 40
+p go pila 40
+p gol pila 0
+grip open
+p gol pila 40
+// --- cubo 2 -> nivel 25
+p go c2 40
+p gol c2 0
+grip close
+p gol c2 40
+p go pila 65
+p gol pila 25
+grip open
+p gol pila 65
+// --- cubo 3 -> nivel 50
+p go c3 40
+p gol c3 0
+grip close
+p gol c3 40
+p go pila 90
+p gol pila 50
+grip open
+p gol pila 90
+p go park

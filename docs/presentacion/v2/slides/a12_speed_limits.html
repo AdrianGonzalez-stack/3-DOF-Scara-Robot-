@@ -1,0 +1,26 @@
+<!-- A12a · Where each speed limit comes from (figura + 3 viñetas). Guion: guion/03_anexos.md, A12. -->
+<section class="st full x2" data-family="Control" data-annex="Speed limits and three joints at once" data-title="Where each speed limit comes from">
+  <div class="eyebrow rv"><b>A12</b> · Control · profile limits</div>
+  <h2 class="h rv">Why 40 °/s, 4 mm/s and 49 °/s</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/j3_speeds.png" alt="J3 with the final feedforward: maximum error and maximum PWM duty against the peak speed of the reference">
+      <figcaption>
+        <b>J3 with the final feedforward: maximum error and maximum duty against the peak speed of the reference.</b>
+        <span class="src">Source: j3_ajuste/06_velocidades.log; Z and J1 from z_velocidades.log, z_recorrido_completo_vmax4b.log, j1_velocidades.log · MEASURED</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <!-- fig/figure_data.json: z_speed (0.95: 4.07 sube, 4.46 baja) · z_track (58.7 s, 0.338 mm, duty medio 0.87 / 0.82)
+           · j3_speeds (error 0.37–0.51° de 32.7 a 57.2 °/s; duty 0.70, 0.85–0.86, 0.95 desde 49.05 °/s) · j1_speed (0.95: 47.6 y 49.2 °/s).
+           annexes/d_curves.tex: pie de fig:j3speeds. -->
+      <ul class="list">
+        <li class="rv"><b>J3 · 49 °/s.</b> The error stays near 0.4–0.5° up to 57 °/s, but from about 49 °/s the duty reaches the 0.95 limit.</li>
+        <li class="rv"><b>Z · 4.0 mm/s.</b> At duty 0.95 it reaches 4.07 mm/s going up and 4.46 going down. In closed loop the full stroke takes 58.7 s each way at a mean duty of 0.87 up and 0.82 down: little margin left.</li>
+        <li class="rv"><b>J1 · 40 °/s.</b> 48–49 °/s at duty 0.95 in open loop; the profile is set below that.</li>
+      </ul>
+      <p class="small rv">Z in open loop at duty 0.45 / 0.55 / 0.65 / 0.80 / 0.95 — up 1.85 / 2.30 / 2.73 / 3.42 / 4.07 mm/s; down 1.96 / 2.45 / 2.92 / 3.69 / 4.46 mm/s.</p>
+    </div>
+  </div>
+  <aside class="notes">Los límites del perfil son lo que cada eje sigue sin pasar del 95 por ciento de PWM. En J3 el error casi no cambia con la velocidad, pero a partir de 49 grados por segundo el PWM ya está saturado. Z va casi al límite todo el recorrido: PWM medio 0,87 subiendo. J1 daría 48 o 49 en lazo abierto y se deja en 40.</aside>
+</section>

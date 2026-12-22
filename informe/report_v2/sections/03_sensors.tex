@@ -1,0 +1,60 @@
+\section{Sensors and homing}\label{sec:sensors}
+
+\paragraph{Encoders.} Each gearmotor carries a Hall quadrature encoder on the motor shaft. The ESP32 decodes it
+$\times4$ in its PCNT hardware counters with a glitch filter, which gives 44 counts per motor turn and
+$44\times270 = 11\,880$ counts per turn of the gearbox output. The firmware started with catalogue values (a 1:30
+gearbox) that turned out to be wrong, so the scale of every joint was calibrated on the robot (Table~\ref{tab:sensors}):
+\begin{itemize}
+\item \textbf{Z, with a tape measure.} We drove the axis from one switch to the other and measured the travel between
+  pencil marks: 382\,299 counts for 258\,mm, that is 1482 counts/mm. Only a 1:270 gearbox and an 8\,mm screw fit
+  ($11\,880/8 = 1485$, 0.2\,\% away); we stored 1485, and that settled the gearbox of the three motors.
+\item \textbf{J3, with a sheet of paper.} With a ruler along both links the console read $20.52$; with the forearm
+  against the corner of a sheet (a true right angle) it read $-90.18$. Those 110.7 units for 90$^\circ$ showed that
+  the provisional scale was 23\,\% off and gave 99.5 counts per degree; we stored the theoretical 99.0 (belt 20/60).
+\item \textbf{J1, by alignment.} The scale is the theoretical one ($11\,880 \times 64/21/360 = 100.57$); the zero was
+  set by lining link~1 up with the long axis of the base, which we call 180$^\circ$.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Sensors of each joint as calibrated. \src{Source: measured on the robot.}}\label{tab:sensors}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}\toprule
+ & J1 base & J2 column (Z) & J3 elbow \\\midrule
+Scale in the firmware & 100.57 counts/$^\circ$ & 1485 counts/mm & 99.0 counts/$^\circ$ \\
+How it was checked & theoretical, not checked against an angle & tape: 1482 counts/mm & right angle: 99.5 counts/$^\circ$ \\
+Counts between switches & 5847 & 382\,299 & 18\,937 \\
+Travel between switches & 58.1$^\circ$ (146.6 to 204.7$^\circ$) & 257.4\,mm & 191.3$^\circ$ ($-112.4$ to $+78.9^\circ$) \\
+Software limits & 150.6 to 200.7$^\circ$ & 12 to 246.6\,mm & $-110.4$ to $+76.9^\circ$ \\
+Switch inputs, home / other end & GPIO 23 / 22 & GPIO 19 (upper) / 21 (lower) & GPIO 18 / 13 \\
+Zero shift in two Home All & $-2.2^\circ$, $+0.7^\circ$ & 0.0, $-0.18$\,mm & 0.00, $-0.02^\circ$ \\
+Largest zero shift in 5 runs (Z: 6) & 0.04$^\circ$ & 0.20\,mm (upper switch) & 0.04$^\circ$ \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.45\linewidth,height=3.6cm,keepaspectratio]{render_switch_z_top}\hspace{0.04\linewidth}%
+\includegraphics[width=0.45\linewidth,height=3.6cm,keepaspectratio]{photo_switch_j3_ed}
+\caption{Two of the six limit-switch modules (green): the upper switch of Z, used for its homing, with its
+bracket in orange (left), and a J3 switch on the forearm, next to the elbow (right). \src{Source: CAD render (left); photograph with background retouched with AI (right).}}\label{fig:calphotos}
+\end{figure}
+
+\paragraph{Limit switches.} Each axis has two lever microswitches on small boards, read active-low with pull-ups and a
+15\,ms debounce. One switch is the homing reference (the start switch on J1 and J3, the upper one on Z); the other stops the axis and closes the calibration
+run. A broken signal wire reads as ``not pressed'', so a self-test command lists the six inputs before moving. On J1,
+seven switch-to-switch runs gave 5829--5882 counts, repeating within $\pm3$ counts after the first.
+
+\paragraph{Homing.} A joint approaches its start switch at the homing duty, backs off until the switch releases,
+approaches again slowly and takes the zero at that edge. \texttt{home all} orders the joints so that nothing collides:
+\begin{enumerate}
+\item lift Z by 20\,mm with the encoder alone, so that the elbow motor clears the base;
+\item home J1, then J3, and send them to their zeros (J1 = 180$^\circ$, J3 = 0$^\circ$, both links in line);
+\item home Z upwards on its upper switch and come down to the rest height in the middle of the stroke (125\,mm).
+\end{enumerate}
+The sequence takes 62\,s with Z starting near the top (log \file{home_all_z_arriba.log}), 87\,s from the bottom; Z is most of it. Ending at the zeros is deliberate: a homing error shows at a glance as two links out of line.
+
+\paragraph{Homing repeatability.} Each phase has a per-axis timeout (180\,s for Z, whose stroke takes about a minute)
+and stall detection during the search, so a joint that does not start stops in 0.4\,s instead of pushing until the
+timeout; homing is not started if the home switch reads as unplugged (simulator-tested only). Five consecutive Home All
+runs moved the zeros of J1 and J3 by at most 0.04$^\circ$. Homing downwards on its lower switch, the Z zero moved by
+$-2.2$ to $+3.1$\,mm (log \file{home_all_repetibilidad.log}), so Z homes on its upper switch, away from the cables: it is
+one parameter in the firmware, and the switch sits at 253.9\,mm so that every stored height keeps its value. Six
+homings from the rest height then moved the zero by at most 0.20\,mm (log \file{home_j2_arriba_repetibilidad.log}).

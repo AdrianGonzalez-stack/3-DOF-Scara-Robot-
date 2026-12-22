@@ -1,0 +1,25 @@
+<!-- A13b · Z sets the pace (figura + 3 viñetas). Guion: guion/03_anexos.md, A13. -->
+<section class="st full x2" data-title="Z sets the pace">
+  <div class="eyebrow rv"><b>A13b</b> · The stacking task · run at 100 %</div>
+  <h2 class="h rv">Z sets the pace of the stacking run</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/apilado_velocidades.png" alt="Speed of J1, Z and J3 during the stacking run, each against its profile limit">
+      <figcaption>
+        <b>Speed of each joint (from the encoder) against its profile limit.</b>
+        <span class="src">Source: stacking log; limits from the final parameter log · MEASURED</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <!-- docs/imagenes_2026-12-13/graficas/numeros_apilado.json, "speed": Z moving 91.8 %, >=95 % vmax 58.5 %; J1 pico 2.75 °/s (2.75/40 = 6.9 %);
+           J3 >=95 % vmax 5.9 %. apilado_tiempos.md: 23.5 + 23.3 + 20.2 = 67.0 s; 67.0/116.2 = 57.7 % -->
+      <ul class="list">
+        <li class="rv"><b>Z moves during 92 % of the run</b>, and at 95 % or more of its 4 mm/s limit during 59 %.</li>
+        <li class="rv"><b>J1 never exceeds 2.8 °/s</b>, 7 % of its limit. J3 is at its limit during 6 % of the run.</li>
+        <li class="rv"><b>The Z-only phases</b> (lower, place, retreat) add up to 67.0 s: 58 % of the 116.2 s of the three cubes.</li>
+      </ul>
+      <p class="small rv">Speeds are the encoder positions differentiated over 40 ms.</p>
+    </div>
+  </div>
+  <aside class="notes">Z está en movimiento el 92 por ciento de la pasada y durante el 59 por ciento a su velocidad máxima o casi. J1 no pasa del 7 por ciento de la suya. Las fases que solo mueven Z, bajar, posar y retirar, suman 67 segundos de 116. Para ir más rápido habría que cambiar el husillo o la reductora de Z, no el control; eso es una conclusión nuestra, no una prueba hecha.</aside>
+</section>

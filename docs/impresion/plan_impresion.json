@@ -1,0 +1,695 @@
+{
+ "perfiles": {
+  "A": {
+   "nombre": "Estructural grande",
+   "walls": 3,
+   "infill": 10,
+   "pattern": "gyroid",
+   "top_bottom": 4,
+   "soportes": true,
+   "motivo": "mucho volumen y carga repartida: la rigidez la dan los perímetros y las caras; relleno bajo para no gastar 1 kg en la base"
+  },
+  "B": {
+   "nombre": "Platos y soportes",
+   "walls": 4,
+   "infill": 25,
+   "pattern": "gyroid",
+   "top_bottom": 5,
+   "soportes": true,
+   "motivo": "aprietan rodamientos y llevan tornillos y tuercas cautivas: más perímetros alrededor de cada agujero"
+  },
+  "C": {
+   "nombre": "Engranajes",
+   "walls": 6,
+   "infill": 60,
+   "pattern": "gyroid",
+   "top_bottom": 6,
+   "soportes": false,
+   "motivo": "con 6 perímetros los dientes salen macizos; el relleno alto evita que el cubo ceda al apretar"
+  },
+  "D": {
+   "nombre": "Pequeñas de precisión",
+   "walls": 4,
+   "infill": 40,
+   "pattern": "gyroid",
+   "top_bottom": 5,
+   "soportes": false,
+   "motivo": "piezas pequeñas: casi todo es perímetro; el 40 % da rigidez en tornillos y ejes"
+  }
+ },
+ "piezas": [
+  {
+   "marca": "G",
+   "nombre": "Galga del brazo del servo",
+   "archivo": "cad/Pinza/Rediseno_v2_2/Imprimir/Pinza_v2_2_Galga_brazo_imprimir.stp",
+   "cantidad": 1,
+   "perfil": "D",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "imprimir PRIMERO: elige la holgura del piñón de la pinza",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    43.0,
+    122.0,
+    2.4
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 1,
+   "nombre": "Base",
+   "archivo": "cad/Part/STP/Base.stp",
+   "cantidad": 1,
+   "perfil": "A",
+   "orientacion": "auto",
+   "impresora": "P1S",
+   "nota": "250 × 230: ocupa toda la cama",
+   "orientacion_elegida": "tal cual, girada 90° en planta",
+   "tamano_mm": [
+    230.0,
+    250.0,
+    80.0
+   ],
+   "voladizo_mm2": 7626.0
+  },
+  {
+   "marca": 2,
+   "nombre": "Tapa de la base, mitad A",
+   "archivo": "cad/Tapa_Base/Impresion_P1S/Tapa_Base_mitad_A.stp",
+   "cantidad": 1,
+   "perfil": "B",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    250.0,
+    125.0,
+    8.0
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 3,
+   "nombre": "Tapa de la base, mitad B",
+   "archivo": "cad/Tapa_Base/Impresion_P1S/Tapa_Base_mitad_B.stp",
+   "cantidad": 1,
+   "perfil": "B",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    250.0,
+    115.0,
+    8.0
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 4,
+   "nombre": "Plato base (fijo)",
+   "archivo": "cad/Part/STP/PlatoBase.stp",
+   "cantidad": 1,
+   "perfil": "B",
+   "orientacion": "auto",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "tal cual",
+   "tamano_mm": [
+    120.1,
+    120.1,
+    24.3
+   ],
+   "voladizo_mm2": 8394.0
+  },
+  {
+   "marca": 5,
+   "nombre": "Plato inferior",
+   "archivo": "cad/Part/STP/PlatoInferior_Base.stp",
+   "cantidad": 1,
+   "perfil": "B",
+   "orientacion": "auto",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "girada 180° sobre X",
+   "tamano_mm": [
+    104.5,
+    104.5,
+    46.0
+   ],
+   "voladizo_mm2": 4777.0
+  },
+  {
+   "marca": 6,
+   "nombre": "Corona J1 z = 64",
+   "archivo": "cad/Part/STP/PlatoSuperior_Base_0.stp",
+   "cantidad": 1,
+   "perfil": "C",
+   "orientacion": "auto",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "girada 180° sobre X",
+   "tamano_mm": [
+    131.7,
+    131.7,
+    44.4
+   ],
+   "voladizo_mm2": 10224.0
+  },
+  {
+   "marca": 7,
+   "nombre": "Piñón J1 z = 21",
+   "archivo": "cad/Part/STP/Pinion_Base.stp",
+   "cantidad": 1,
+   "perfil": "C",
+   "orientacion": "auto",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "tal cual",
+   "tamano_mm": [
+    46.3,
+    46.1,
+    12.1
+   ],
+   "voladizo_mm2": 28.0
+  },
+  {
+   "marca": 8,
+   "nombre": "Accionador de finales J1",
+   "archivo": "cad/Tapa_Base/Accionador_J1.stp",
+   "cantidad": 1,
+   "perfil": "B",
+   "orientacion": "voltear",
+   "impresora": "P1S",
+   "nota": "boca abajo: placa superior sobre la cama",
+   "orientacion_elegida": "girada 180° sobre X (boca abajo)",
+   "tamano_mm": [
+    114.7,
+    77.9,
+    16.0
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 16,
+   "nombre": "Placa superior de columnas",
+   "archivo": "cad/Part/STP/LimiteSuperoior.stp",
+   "cantidad": 1,
+   "perfil": "A",
+   "orientacion": "auto",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "tal cual",
+   "tamano_mm": [
+    130.4,
+    130.0,
+    22.2
+   ],
+   "voladizo_mm2": 1393.0
+  },
+  {
+   "marca": 17,
+   "nombre": "Soporte del final de Z superior",
+   "archivo": "cad/Part/STP/fin_carrera_soporte_superior.stp",
+   "cantidad": 1,
+   "perfil": "B",
+   "orientacion": "auto",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "girada 180° sobre X",
+   "tamano_mm": [
+    27.1,
+    60.4,
+    16.4
+   ],
+   "voladizo_mm2": 73.0
+  },
+  {
+   "marca": 19,
+   "nombre": "Codo (carro Z)",
+   "archivo": "cad/Part/STP/Codo.stp",
+   "cantidad": 1,
+   "perfil": "A",
+   "orientacion": "auto",
+   "impresora": "H2S",
+   "nota": "310 mm: no cabe en la P1S",
+   "orientacion_elegida": "girada +90° sobre X",
+   "tamano_mm": [
+    310.0,
+    94.0,
+    150.0
+   ],
+   "voladizo_mm2": 12612.0
+  },
+  {
+   "marca": 20,
+   "nombre": "Tapa superior del codo",
+   "archivo": "cad/Part/STP/Codo_superior.stp",
+   "cantidad": 1,
+   "perfil": "A",
+   "orientacion": "auto",
+   "impresora": "H2S",
+   "nota": "310 mm: no cabe en la P1S",
+   "orientacion_elegida": "tal cual",
+   "tamano_mm": [
+    310.2,
+    150.3,
+    30.4
+   ],
+   "voladizo_mm2": 3988.0
+  },
+  {
+   "marca": 21,
+   "nombre": "Cubierta del codo",
+   "archivo": "cad/Part/STP/Cobertura_Codo.stp",
+   "cantidad": 1,
+   "perfil": "A",
+   "orientacion": "auto",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "tal cual",
+   "tamano_mm": [
+    201.9,
+    150.2,
+    74.4
+   ],
+   "voladizo_mm2": 268.0
+  },
+  {
+   "marca": 22,
+   "nombre": "Antebrazo",
+   "archivo": "cad/Part/STP/antebrazo .stp",
+   "cantidad": 1,
+   "perfil": "A",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "abrir a Ø6 los 6 rebajes de los tornillos de la pinza",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    250.0,
+    70.0,
+    78.0
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 28,
+   "nombre": "Carcasa de la pinza",
+   "archivo": "cad/Pinza/Rediseno_v2_1/Imprimir/Pinza_v2_Carcasa_imprimir.stp",
+   "cantidad": 1,
+   "perfil": "B",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "boca abajo sobre el anillo",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    70.0,
+    75.2,
+    49.0
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 29,
+   "nombre": "Tapa de la pinza",
+   "archivo": "cad/Pinza/Rediseno_v2_1/Imprimir/Pinza_v2_Tapa_imprimir.stp",
+   "cantidad": 1,
+   "perfil": "D",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    56.0,
+    65.6,
+    4.0
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 30,
+   "nombre": "Piñón de la pinza v2.2",
+   "archivo": "cad/Pinza/Rediseno_v2_2/Imprimir/Pinza_v2_2_Pinon_imprimir.stp",
+   "cantidad": 1,
+   "perfil": "C",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "variante de holgura según la galga",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    39.8,
+    41.8,
+    11.8
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 31,
+   "nombre": "Cremallera de la pinza",
+   "archivo": "cad/Pinza/Rediseno_v2_1/Imprimir/Pinza_v2_Cremallera_imprimir.stp",
+   "cantidad": 2,
+   "perfil": "C",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    66.3,
+    10.0,
+    7.0
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 32,
+   "nombre": "Mordaza",
+   "archivo": "cad/Pinza/Rediseno_v2_1/Imprimir/Pinza_v2_Mordaza_imprimir.stp",
+   "cantidad": 2,
+   "perfil": "D",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    38.5,
+    59.4,
+    33.7
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 44,
+   "nombre": "Soporte superior del tensor J3",
+   "archivo": "cad/Tensor_J3_v2/Imprimir/Tensor_J3_v2_Soporte_superior_imprimir.stp",
+   "cantidad": 1,
+   "perfil": "D",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    44.0,
+    52.8,
+    31.9
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 45,
+   "nombre": "Soporte inferior del tensor J3",
+   "archivo": "cad/Tensor_J3_v2/Imprimir/Tensor_J3_v2_Soporte_inferior_imprimir.stp",
+   "cantidad": 1,
+   "perfil": "D",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    44.9,
+    50.9,
+    31.0
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 46,
+   "nombre": "Buje del rodillo tensor",
+   "archivo": "cad/Tensor_J3_v2/Imprimir/Tensor_J3_v2_Buje_imprimir.stp",
+   "cantidad": 2,
+   "perfil": "D",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    11.5,
+    11.5,
+    10.9
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 47,
+   "nombre": "Anillo del rodillo tensor",
+   "archivo": "cad/Tensor_J3_v2/Imprimir/Tensor_J3_v2_Anillo_imprimir.stp",
+   "cantidad": 2,
+   "perfil": "D",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    11.5,
+    11.5,
+    2.0
+   ],
+   "voladizo_mm2": null
+  },
+  {
+   "marca": 91,
+   "nombre": "Suplementos del brazo (6)",
+   "archivo": "cad/Pinza/Rediseno_v2_2/Imprimir/Pinza_v2_2_Suplementos_imprimir.stp",
+   "cantidad": 1,
+   "perfil": "D",
+   "orientacion": "archivo",
+   "impresora": "P1S",
+   "nota": "solo el que pida la medida D",
+   "orientacion_elegida": "tal cual (orientación de diseño)",
+   "tamano_mm": [
+    21.4,
+    199.4,
+    2.4
+   ],
+   "voladizo_mm2": null
+  }
+ ],
+ "platos": [
+  {
+   "indice": 1,
+   "tiempo_s": 11216.0,
+   "gramos": 86.19,
+   "objetos": [
+    "44_Tensor_J3_v2_Soporte_superior_imprimir.stl",
+    "45_Tensor_J3_v2_Soporte_inferior_imprimir.stl",
+    "32_Pinza_v2_Mordaza_imprimir.stl",
+    "32_Pinza_v2_Mordaza_imprimir.stl",
+    "G_Pinza_v2_2_Galga_brazo_imprimir.stl",
+    "91_Pinza_v2_2_Suplementos_imprimir.stl",
+    "29_Pinza_v2_Tapa_imprimir.stl",
+    "46_Tensor_J3_v2_Buje_imprimir.stl",
+    "46_Tensor_J3_v2_Buje_imprimir.stl",
+    "47_Tensor_J3_v2_Anillo_imprimir.stl",
+    "47_Tensor_J3_v2_Anillo_imprimir.stl"
+   ],
+   "miniatura": "docs\\impresion\\img\\perfil_D_P1S_plato1.png",
+   "archivo_3mf": "cad\\Impresion\\Platos\\perfil_D_P1S.3mf",
+   "perfil": "D",
+   "impresora": "P1S",
+   "plato": "P01",
+   "marcas": [
+    44,
+    45,
+    32,
+    32,
+    "G",
+    91,
+    29,
+    46,
+    46,
+    47,
+    47
+   ]
+  },
+  {
+   "indice": 1,
+   "tiempo_s": 54089.0,
+   "gramos": 550.24,
+   "objetos": [
+    "1_Base.stl"
+   ],
+   "miniatura": "docs\\impresion\\img\\perfil_A_P1S_m1_plato1.png",
+   "archivo_3mf": "cad\\Impresion\\Platos\\perfil_A_P1S_m1.3mf",
+   "perfil": "A",
+   "impresora": "P1S",
+   "plato": "P02",
+   "marcas": [
+    1
+   ]
+  },
+  {
+   "indice": 2,
+   "tiempo_s": 13898.0,
+   "gramos": 98.85,
+   "objetos": [
+    "4_PlatoBase.stl"
+   ],
+   "miniatura": "docs\\impresion\\img\\perfil_B_P1S_plato2.png",
+   "archivo_3mf": "cad\\Impresion\\Platos\\perfil_B_P1S.3mf",
+   "perfil": "B",
+   "impresora": "P1S",
+   "plato": "P03",
+   "marcas": [
+    4
+   ]
+  },
+  {
+   "indice": 1,
+   "tiempo_s": 21726.0,
+   "gramos": 146.31,
+   "objetos": [
+    "6_PlatoSuperior_Base_0.stl",
+    "7_Pinion_Base.stl",
+    "30_Pinza_v2_2_Pinon_imprimir.stl",
+    "31_Pinza_v2_Cremallera_imprimir.stl",
+    "31_Pinza_v2_Cremallera_imprimir.stl"
+   ],
+   "miniatura": "docs\\impresion\\img\\perfil_C_P1S_plato1.png",
+   "archivo_3mf": "cad\\Impresion\\Platos\\perfil_C_P1S.3mf",
+   "perfil": "C",
+   "impresora": "P1S",
+   "plato": "P04",
+   "marcas": [
+    6,
+    7,
+    30,
+    31,
+    31
+   ]
+  },
+  {
+   "indice": 1,
+   "tiempo_s": 19244.0,
+   "gramos": 139.7,
+   "objetos": [
+    "5_PlatoInferior_Base.stl",
+    "28_Pinza_v2_Carcasa_imprimir.stl",
+    "8_Accionador_J1.stl",
+    "17_fin_carrera_soporte_superior.stl"
+   ],
+   "miniatura": "docs\\impresion\\img\\perfil_B_P1S_plato1.png",
+   "archivo_3mf": "cad\\Impresion\\Platos\\perfil_B_P1S.3mf",
+   "perfil": "B",
+   "impresora": "P1S",
+   "plato": "P05",
+   "marcas": [
+    5,
+    28,
+    8,
+    17
+   ]
+  },
+  {
+   "indice": 1,
+   "tiempo_s": 6648.0,
+   "gramos": 63.42,
+   "objetos": [
+    "2_Tapa_Base_mitad_A.stl"
+   ],
+   "miniatura": "docs\\impresion\\img\\perfil_B_P1S_m2_plato1.png",
+   "archivo_3mf": "cad\\Impresion\\Platos\\perfil_B_P1S_m2.3mf",
+   "perfil": "B",
+   "impresora": "P1S",
+   "plato": "P06",
+   "marcas": [
+    2
+   ]
+  },
+  {
+   "indice": 1,
+   "tiempo_s": 6695.0,
+   "gramos": 63.16,
+   "objetos": [
+    "3_Tapa_Base_mitad_B.stl"
+   ],
+   "miniatura": "docs\\impresion\\img\\perfil_B_P1S_m3_plato1.png",
+   "archivo_3mf": "cad\\Impresion\\Platos\\perfil_B_P1S_m3.3mf",
+   "perfil": "B",
+   "impresora": "P1S",
+   "plato": "P07",
+   "marcas": [
+    3
+   ]
+  },
+  {
+   "indice": 3,
+   "tiempo_s": 6957.0,
+   "gramos": 61.6,
+   "objetos": [
+    "16_LimiteSuperoior.stl"
+   ],
+   "miniatura": "docs\\impresion\\img\\perfil_A_P1S_plato3.png",
+   "archivo_3mf": "cad\\Impresion\\Platos\\perfil_A_P1S.3mf",
+   "perfil": "A",
+   "impresora": "P1S",
+   "plato": "P08",
+   "marcas": [
+    16
+   ]
+  },
+  {
+   "indice": 1,
+   "tiempo_s": 39989.0,
+   "gramos": 281.61,
+   "objetos": [
+    "19_Codo.stl"
+   ],
+   "miniatura": "docs\\impresion\\img\\perfil_A_H2S_m19_plato1.png",
+   "archivo_3mf": "cad\\Impresion\\Platos\\perfil_A_H2S_m19.3mf",
+   "perfil": "A",
+   "impresora": "H2S",
+   "plato": "P09",
+   "marcas": [
+    19
+   ]
+  },
+  {
+   "indice": 1,
+   "tiempo_s": 17306.0,
+   "gramos": 148.35,
+   "objetos": [
+    "20_Codo_superior.stl"
+   ],
+   "miniatura": "docs\\impresion\\img\\perfil_A_H2S_m20_plato1.png",
+   "archivo_3mf": "cad\\Impresion\\Platos\\perfil_A_H2S_m20.3mf",
+   "perfil": "A",
+   "impresora": "H2S",
+   "plato": "P10",
+   "marcas": [
+    20
+   ]
+  },
+  {
+   "indice": 1,
+   "tiempo_s": 12967.0,
+   "gramos": 133.24,
+   "objetos": [
+    "21_Cobertura_Codo.stl"
+   ],
+   "miniatura": "docs\\impresion\\img\\perfil_A_P1S_plato1.png",
+   "archivo_3mf": "cad\\Impresion\\Platos\\perfil_A_P1S.3mf",
+   "perfil": "A",
+   "impresora": "P1S",
+   "plato": "P11",
+   "marcas": [
+    21
+   ]
+  },
+  {
+   "indice": 2,
+   "tiempo_s": 37867.0,
+   "gramos": 242.55,
+   "objetos": [
+    "22_antebrazo.stl"
+   ],
+   "miniatura": "docs\\impresion\\img\\perfil_A_P1S_plato2.png",
+   "archivo_3mf": "cad\\Impresion\\Platos\\perfil_A_P1S.3mf",
+   "perfil": "A",
+   "impresora": "P1S",
+   "plato": "P12",
+   "marcas": [
+    22
+   ]
+  }
+ ]
+}

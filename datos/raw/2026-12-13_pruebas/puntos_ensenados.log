@@ -1,0 +1,301 @@
+21:37:07 >>> status
+21:37:07 <<< # j1 mode=POSITION pos=180.113 ref=180.000 duty=-0.015 homed=1 min=0 max=0 fault=none cal=0
+21:37:07 <<< # j2 mode=POSITION pos=125.083 ref=125.000 duty=-0.008 homed=1 min=0 max=0 fault=none cal=1
+21:37:07 <<< # j3 mode=POSITION pos=0.152 ref=0.000 duty=0.010 homed=1 min=0 max=0 fault=none cal=1
+21:37:07 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=59.0 prog=- line=0 planner=IDLE
+21:37:08 >>> speed 50
+21:37:08 <<< ok speed=50
+21:37:08 <<< evt ctrl taken usb
+21:37:09 >>> movej 186.39 125 67.53
+21:37:09 <<< ok t=2.85
+21:37:09 <<< evt robot state MOVING
+21:37:12 <<< evt robot move_done settled=1
+21:37:12 <<< evt robot state READY
+21:37:14 <<< evt ctrl released usb
+21:37:16 >>> speed 100
+21:37:16 <<< ok speed=100
+21:37:16 <<< evt ctrl taken usb
+21:37:17 >>> move j2 20
+21:37:17 <<< ok t=26.45
+21:37:17 <<< evt robot state MOVING
+21:37:43 <<< evt robot move_done settled=1
+21:37:43 <<< evt robot state READY
+21:37:43 <<< evt ctrl released usb
+21:37:47 >>> pos
+21:37:47 <<< ����������������������������������������������������������������4 x=-250.81 y=-199.29 z=-20.51
+21:37:48 >>> status
+21:37:48 <<< # j1 mode=TRACK pos=186.248 ref=186.390 duty=0.031 homed=1 min=0 max=0 fault=none cal=0
+21:37:48 <<< # j2 mode=TRACK pos=20.084 ref=20.000 duty=-0.006 homed=1 min=0 max=0 fault=none cal=1
+21:37:48 <<< # j3 mode=TRACK pos=67.424 ref=67.530 duty=-0.009 homed=1 min=0 max=0 fault=none cal=1
+21:37:48 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=59.0 prog=- line=0 planner=IDLE
+21:38:43 >>> move j2 70
+21:38:43 <<< ok t=12.70
+21:38:43 <<< evt ctrl taken usb
+21:38:43 <<< evt robot state MOVING
+21:38:56 <<< evt robot move_done settled=1
+21:38:56 <<< evt robot state READY
+21:38:56 <<< evt ctrl released usb
+21:38:58 >>> speed 50
+21:38:58 <<< ok speed=50
+21:38:58 <<< evt ctrl taken usb
+21:38:59 >>> movej 178.40 70 58.84
+21:38:59 <<< ok t=0.53
+21:38:59 <<< evt robot state MOVING
+21:39:00 <<< evt robot move_done settled=1
+21:39:00 <<< evt robot state READY
+21:39:04 <<< evt ctrl released usb
+21:39:04 >>> speed 100
+21:39:04 <<< ok speed=100
+21:39:04 <<< evt ctrl taken usb
+21:39:05 >>> move j2 25
+21:39:05 <<< ok t=11.45
+21:39:05 <<< evt robot state MOVING
+21:39:17 <<< evt robot move_done settled=1
+21:39:17 <<< evt robot state READY
+21:39:17 <<< evt ctrl released usb
+21:39:19 >>> status
+21:39:19 <<< # j1 mode=TRACK pos=178.542 ref=178.400 duty=0.032 homed=1 min=0 max=0 fault=none cal=0
+21:39:19 <<< # j2 mode=TRACK pos=25.086 ref=25.000 duty=-0.002 homed=1 min=0 max=0 fault=none cal=1
+21:39:19 <<< # j3 mode=TRACK pos=58.879 ref=58.840 duty=-0.007 homed=1 min=0 max=0 fault=none cal=1
+21:39:19 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=59.0 prog=- line=0 planner=IDLE
+21:39:59 >>> move j2 70
+21:39:59 <<< ok t=11.45
+21:39:59 <<< evt ctrl taken usb
+21:39:59 <<< evt robot state MOVING
+21:40:10 <<< evt robot move_done settled=1
+21:40:10 <<< evt robot state READY
+21:40:10 <<< evt ctrl released usb
+21:40:13 >>> speed 50
+21:40:13 <<< ok speed=50
+21:40:13 <<< evt ctrl taken usb
+21:40:14 >>> movej 177.70 70 38.03
+21:40:14 <<< ok t=0.95
+21:40:14 <<< evt robot state MOVING
+21:40:15 <<< evt robot move_done settled=1
+21:40:15 <<< evt robot state READY
+21:40:19 <<< evt ctrl released usb
+21:40:19 >>> speed 100
+21:40:19 <<< ok speed=100
+21:40:19 <<< evt ctrl taken usb
+21:40:20 >>> move j2 25
+21:40:20 <<< ok t=11.45
+21:40:20 <<< evt robot state MOVING
+21:40:32 <<< evt robot move_done settled=1
+21:40:32 <<< evt robot state READY
+21:40:32 <<< evt ctrl released usb
+21:40:34 >>> status
+21:40:34 <<< # j1 mode=TRACK pos=177.787 ref=177.700 duty=-0.048 homed=1 min=0 max=0 fault=none cal=0
+21:40:34 <<< # j2 mode=TRACK pos=25.086 ref=25.000 duty=-0.002 homed=1 min=0 max=0 fault=none cal=1
+21:40:34 <<< # j3 mode=TRACK pos=38.131 ref=38.030 duty=-0.005 homed=1 min=0 max=0 fault=none cal=1
+21:40:34 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=59.0 prog=- line=0 planner=IDLE
+21:41:00 >>> move j2 70
+21:41:00 <<< ok t=11.45
+21:41:00 <<< evt ctrl taken usb
+21:41:00 <<< evt robot state MOVING
+21:41:12 <<< evt robot move_done settled=1
+21:41:12 <<< evt robot state READY
+21:41:12 <<< evt ctrl released usb
+21:41:14 >>> speed 50
+21:41:15 <<< ok speed=50
+21:41:15 <<< evt ctrl taken usb
+21:41:15 >>> movej 175.69 70 -85.52
+21:41:16 <<< ok t=5.14
+21:41:16 <<< evt robot state MOVING
+21:41:21 <<< evt robot move_done settled=1
+21:41:21 <<< evt robot state READY
+21:41:21 <<< evt ctrl released usb
+21:41:25 >>> speed 100
+21:41:25 <<< ok speed=100
+21:41:25 <<< evt ctrl taken usb
+21:41:26 >>> move j2 25
+21:41:26 <<< ok t=11.45
+21:41:26 <<< evt robot state MOVING
+21:41:37 <<< evt robot move_done settled=1
+21:41:37 <<< evt robot state READY
+21:41:37 <<< evt ctrl released usb
+21:41:40 >>> status
+21:41:40 <<< # j1 mode=TRACK pos=175.599 ref=175.690 duty=-0.053 homed=1 min=0 max=0 fault=none cal=0
+21:41:40 <<< # j2 mode=TRACK pos=25.086 ref=25.000 duty=-0.001 homed=1 min=0 max=0 fault=none cal=1
+21:41:40 <<< # j3 mode=TRACK pos=-85.374 ref=-85.520 duty=0.010 homed=1 min=0 max=0 fault=none cal=1
+21:41:40 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=59.0 prog=- line=0 planner=IDLE
+21:44:09 >>> grip open
+21:44:09 <<< ok deg=92.0 us=1522
+21:44:09 <<< evt ctrl taken usb
+21:44:11 >>> move j2 50
+21:44:11 <<< ok t=6.45
+21:44:11 <<< evt robot state MOVING
+21:44:18 <<< evt robot move_done settled=1
+21:44:18 <<< evt robot state READY
+21:44:18 <<< evt ctrl released usb
+21:44:20 >>> movej 180 70 0
+21:44:21 <<< ���������������������������������������������������������������� robot state MOVING
+21:44:26 <<< evt robot move_done settled=1
+21:44:26 <<< evt robot state READY
+21:44:26 <<< evt ctrl released usb
+21:44:29 >>> status
+21:44:29 <<< # j1 mode=TRACK pos=179.835 ref=180.000 duty=0.032 homed=1 min=0 max=0 fault=none cal=0
+21:44:29 <<< # j2 mode=TRACK pos=69.910 ref=70.000 duty=0.000 homed=1 min=0 max=0 fault=none cal=1
+21:44:29 <<< # j3 mode=TRACK pos=0.152 ref=0.000 duty=-0.008 homed=1 min=0 max=0 fault=none cal=1
+21:44:29 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=92.0 prog=- line=0 planner=IDLE
+21:54:17 >>> lim
+21:54:18 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+21:54:18 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+21:54:18 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+21:54:18 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=0 nivel=1 conectado=si
+21:54:18 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+21:54:18 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+21:54:18 <<< ok pulsados=0 active_low=1
+21:54:19 >>> en
+21:54:19 <<< ok
+21:54:19 <<< evt ctrl taken usb
+21:54:20 >>> home j3
+21:54:20 <<< ok
+21:54:20 <<< evt robot state HOMING
+21:54:36 <<< evt j3 home_done off=-112.400 shift=-5.8687
+21:54:36 <<< evt robot state MOVING
+21:54:36 <<< evt j3 move_done pos=-110.222 err=0.178
+21:54:36 <<< evt ctrl released usb
+21:54:36 <<< evt robot state READY
+21:54:37 >>> status
+21:54:37 <<< # j1 mode=TRACK pos=179.825 ref=180.000 duty=0.006 homed=1 min=0 max=0 fault=none cal=0
+21:54:37 <<< # j2 mode=TRACK pos=100.912 ref=101.000 duty=0.007 homed=1 min=0 max=0 fault=none cal=1
+21:54:37 <<< # j3 mode=POSITION pos=-110.273 ref=-110.400 duty=-0.000 homed=1 min=0 max=0 fault=none cal=1
+21:54:37 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=92.0 prog=- line=0 planner=IDLE
+21:54:46 >>> speed 50
+21:54:46 <<< ok speed=50
+21:54:46 <<< evt ctrl taken usb
+21:54:47 >>> move j3 0
+21:54:47 <<< ok t=4.60
+21:54:47 <<< evt robot state MOVING
+21:54:51 <<< evt robot move_done settled=1
+21:54:51 <<< evt robot state READY
+21:54:52 <<< evt ctrl released usb
+21:54:54 >>> speed 100
+21:54:54 <<< ok speed=100
+21:54:54 <<< evt ctrl taken usb
+21:54:55 >>> status
+21:54:55 <<< # j1 mode=TRACK pos=179.825 ref=180.000 duty=0.006 homed=1 min=0 max=0 fault=none cal=0
+21:54:55 <<< # j2 mode=TRACK pos=100.912 ref=101.000 duty=0.007 homed=1 min=0 max=0 fault=none cal=1
+21:54:55 <<< # j3 mode=TRACK pos=-0.152 ref=0.000 duty=-0.011 homed=1 min=0 max=0 fault=none cal=1
+21:54:55 <<< ok state=READY homed=1,1,1 ctrl=usb speed=100 grip=92.0 prog=- line=0 planner=IDLE
+21:57:18 >>> home j3
+21:57:19 <<< ok
+21:57:19 <<< evt robot state HOMING
+21:57:34 <<< evt j3 home_done off=-112.400 shift=0.0000
+21:57:34 <<< evt robot state MOVING
+21:57:35 <<< evt j3 move_done pos=-110.212 err=0.188
+21:57:35 <<< evt ctrl released usb
+21:57:35 <<< evt robot state READY
+21:57:36 >>> speed 50
+21:57:36 <<< ok speed=50
+21:57:36 <<< evt ctrl taken usb
+21:57:37 >>> move j3 0
+21:57:37 <<< ok t=4.60
+21:57:37 <<< evt robot state MOVING
+21:57:41 <<< evt robot move_done settled=1
+21:57:41 <<< evt robot state READY
+21:57:42 <<< evt ctrl released usb
+21:57:44 >>> speed 100
+21:57:44 <<< ok speed=100
+21:57:44 <<< evt ctrl taken usb
+21:57:45 >>> status
+21:57:45 <<< # j1 mode=TRACK pos=179.825 ref=180.000 duty=0.006 homed=1 min=0 max=0 fault=none cal=0
+21:57:45 <<< # j2 mode=TRACK pos=100.910 ref=101.000 duty=0.006 homed=1 min=0 max=0 fault=none cal=1
+21:57:45 <<< # j3 mode=TRACK pos=-0.152 ref=0.000 duty=-0.010 homed=1 min=0 max=0 fault=none cal=1
+21:57:45 <<< ok state=READY homed=1,1,1 ctrl=usb speed=100 grip=92.0 prog=- line=0 planner=IDLE
+22:04:09 >>> en
+22:04:09 <<< ok
+22:04:09 <<< evt ctrl taken usb
+22:04:10 >>> grip open
+22:04:10 <<< ok deg=92.0 us=1522
+22:04:12 >>> lim
+22:04:12 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+22:04:12 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+22:04:12 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+22:04:12 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=0 nivel=1 conectado=si
+22:04:12 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+22:04:12 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+22:04:12 <<< ok pulsados=0 active_low=1
+22:04:13 >>> move j2 101
+22:04:13 <<< ok t=11.89
+22:04:13 <<< evt robot state MOVING
+22:04:25 <<< evt robot move_done settled=1
+22:04:25 <<< evt robot state READY
+22:04:25 <<< evt ctrl released usb
+22:04:27 >>> home j1
+22:04:27 <<< ok
+22:04:27 <<< evt ctrl taken usb
+22:04:27 <<< evt robot state HOMING
+22:04:30 <<< evt j1 home_done off=146.600 shift=1.1534
+22:04:30 <<< evt robot state MOVING
+22:04:31 <<< evt j1 move_done pos=150.999 err=0.399
+22:04:31 <<< evt robot state READY
+22:04:32 <<< evt ctrl released usb
+22:04:36 >>> home j3
+22:04:36 <<< ok
+22:04:36 <<< evt ctrl taken usb
+22:04:36 <<< evt robot state HOMING
+22:04:46 <<< evt j3 home_done off=-112.400 shift=0.0707
+22:04:46 <<< evt robot state MOVING
+22:04:46 <<< evt j3 move_done pos=-110.172 err=0.228
+22:04:46 <<< evt ctrl released usb
+22:04:46 <<< evt robot state READY
+22:04:54 >>> speed 50
+22:04:55 >>> movej 180 101 0
+22:04:55 <<< ����������������������������������������������������������������ok t=4.60
+22:04:55 <<< evt robot state MOVING
+22:05:00 <<< evt robot move_done settled=1
+22:05:00 <<< evt robot state READY
+22:05:00 <<< evt ctrl released usb
+22:05:03 >>> speed 100
+22:05:03 <<< ok speed=100
+22:05:03 <<< evt ctrl taken usb
+22:05:04 >>> status
+22:05:05 <<< # j1 mode=TRACK pos=180.093 ref=180.000 duty=-0.001 homed=1 min=0 max=0 fault=none cal=0
+22:05:05 <<< # j2 mode=TRACK pos=101.058 ref=101.000 duty=-0.017 homed=1 min=0 max=0 fault=none cal=1
+22:05:05 <<< # j3 mode=TRACK pos=-0.141 ref=0.000 duty=-0.010 homed=1 min=0 max=0 fault=none cal=1
+22:05:05 <<< ok state=READY homed=1,1,1 ctrl=usb speed=100 grip=92.0 prog=- line=0 planner=IDLE
+22:05:44 >>> en
+22:05:44 <<< ok
+22:05:44 <<< evt ctrl taken usb
+22:05:45 >>> speed 50
+22:05:45 <<< ok speed=50
+22:05:46 >>> movej 186.39 52.7 67.53
+22:05:46 <<< ok t=1.44
+22:05:46 <<< evt robot state MOVING
+22:05:47 <<< evt robot move_done settled=1
+22:05:47 <<< evt robot state READY
+22:05:51 <<< evt ctrl released usb
+22:05:52 >>> speed 100
+22:05:52 <<< ok speed=100
+22:05:52 <<< evt ctrl taken usb
+22:05:53 >>> move j2 25
+22:05:53 <<< ok t=7.13
+22:05:53 <<< evt robot state MOVING
+22:06:00 <<< evt robot move_done settled=1
+22:06:00 <<< evt robot state READY
+22:06:00 <<< evt ctrl released usb
+22:06:03 >>> status
+22:06:03 <<< # j1 mode=TRACK pos=186.308 ref=186.390 duty=-0.006 homed=1 min=0 max=0 fault=none cal=0
+22:06:03 <<< # j2 mode=TRACK pos=24.961 ref=25.000 duty=0.043 homed=1 min=0 max=0 fault=none cal=1
+22:06:03 <<< # j3 mode=TRACK pos=67.384 ref=67.530 duty=-0.010 homed=1 min=0 max=0 fault=none cal=1
+22:06:03 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=92.0 prog=- line=0 planner=IDLE
+22:06:36 >>> move j2 70
+22:06:36 <<< ok t=11.45
+22:06:36 <<< evt ctrl taken usb
+22:06:36 <<< evt robot state MOVING
+22:06:47 <<< evt robot move_done settled=1
+22:06:47 <<< evt robot state READY
+22:06:47 <<< evt ctrl released usb
+22:06:50 >>> movej 180 70 0
+22:06:50 <<< ok t=1.48
+22:06:50 <<< evt ctrl taken usb
+22:06:50 <<< evt robot state MOVING
+22:06:52 <<< evt robot move_done settled=1
+22:06:52 <<< evt robot state READY
+22:06:55 <<< evt ctrl released usb
+22:06:55 >>> status
+22:06:55 <<< # j1 mode=TRACK pos=179.914 ref=180.000 duty=-0.005 homed=1 min=0 max=0 fault=none cal=0
+22:06:55 <<< # j2 mode=TRACK pos=70.068 ref=70.000 duty=0.004 homed=1 min=0 max=0 fault=none cal=1
+22:06:55 <<< # j3 mode=TRACK pos=-0.263 ref=0.000 duty=0.064 homed=1 min=0 max=0 fault=none cal=1
+22:06:55 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=92.0 prog=- line=0 planner=IDLE

@@ -1,0 +1,25 @@
+<!-- A7b · Parámetros guardados: movimiento y control. Guion: guion/03_anexos.md, A7b.
+     Fuentes: docs/CALIBRACION.md §0 (maxduty 0,95; vmax/amax; kv/kf/ka; kp/ki/kd guardadas a las 21:59; homeduty/homeslow; pinza:
+     open 92°, close 59°, tocan a 64°, zumba a 57° o menos), informe/report_v2/sections/04_pid.tex, Tabla tab:gains (mismos valores),
+     firmware/include/config.h (HARD_MAX_DUTY 0.95), docs/ESTADO_2026-12-13.md (J3 reescalado por 99/80,93 = 1,22). -->
+<section style="--zf:1.4" class="st full zf" data-title="Motion and control">
+  <div class="eyebrow rv"><b>A7b</b> · Calibration and homing · Stored parameters</div>
+  <h2 class="h rv">Stored parameters: motion and control</h2>
+  <table class="tbl">
+    <tr class="rv"><th style="width:19%">Parameter</th><th style="width:15%">J1 base</th><th style="width:14%">J2 column (Z)</th><th style="width:17%">J3 elbow</th><th>How it was obtained</th></tr>
+    <tr class="rv"><td><b>Duty limit</b></td><td>0.95</td><td>0.95</td><td>0.95</td><td class="v">absolute cap of the firmware</td></tr>
+    <tr class="rv"><td><b>Profile speed / acceleration</b></td><td>40 °/s / 300 °/s²</td><td>4.0 mm/s / 20 mm/s²</td><td>49 °/s / 490 °/s²</td><td class="v">what each axis follows below the duty limit (<a class="go" data-go="a12">annex @A</a>)</td></tr>
+    <tr class="rv"><td><b>Feedforward kv / kf / ka</b></td><td>0.022 / 0.02 / 0.0015</td><td>0.22 / 0.04 / 0</td><td>0.0193 / 0.06 / 0.00147</td><td class="v">line fit of speed against PWM, then trimmed on the tracking error (<a class="go" data-go="a11">annex @A</a>)</td></tr>
+    <tr class="rv best"><td>PID Kp / Ki / Kd</td><td>0.12 / 0.01 / 0.008</td><td>0.8 / 0.1 / 0.03</td><td>0.0673 / 0.0245 / 0.00489</td><td class="v">step tests on the robot (<a class="go" data-go="gains_table">annex @A</a>)</td></tr>
+    <tr class="rv"><td><b>Homing duty, fast / slow</b></td><td>0.4 / 0.25</td><td>0.95 / 0.4</td><td>0.18 / 0.1</td><td class="v">Z needs high duty to start and about a minute for its stroke</td></tr>
+    <tr class="rv"><td><b>Gripper servo</b></td><td colspan="3">open 92°, closed 59° on a 25 mm cube</td><td class="v">found on a real cube: jaws touch at 64°, servo buzzes at 57° or below</td></tr>
+  </table>
+  <ul class="list" style="margin-top:calc(var(--u)*.6)">
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>J1 and Z gains were tuned on the robot</b> and used in the stacking run; tracking and three-joint tests were made earlier, with the simulation gains.</li>
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>J3 gains are the earlier tuning, rescaled by 1.22</b> when its scale was corrected; it is not another tuning.</li>
+  </ul>
+  <div class="foot rv" style="margin-top:auto">
+    <span class="src">Source: values stored in the robot (docs/CALIBRACION.md, section 0); report, Section 4, table of gains · MEASURED</span>
+  </div>
+  <aside class="notes">Todo se cambia desde la consola sin recompilar. Las ganancias de J3 son las mismas del ajuste anterior, reescaladas por 1,22 al corregir la escala; no es otro ajuste. Las de J1 y Z se ajustaron en el robot y con ellas se hizo el apilado. Los ángulos de la pinza se buscaron sobre un cubo real: a 64 grados las mordazas tocan y por debajo de 57 el servo zumba.</aside>
+</section>

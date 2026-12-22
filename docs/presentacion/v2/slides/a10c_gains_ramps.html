@@ -1,0 +1,16 @@
+<!-- A10c · Rampas de J1 con Z arriba y pinza montada: ganancias de simulación frente a ajustadas (vista añadida: reserva del guion).
+     Figura: assets/graficas/j1_pid.png (registros j1_ajuste/z230_sim.csv y z230_kp12.csv; versión 16:9 de fig/annex_j1_pid.png).
+     Números: informe/report_v2/fig/figure_data.json, j1_pid (máx |e| 0,81° → 0,31°; error en reposo 0,18° → 0,14°);
+     sections/05_curves.tex (rampas de 40 °/s con la pinza montada: 0,8 a 1,2° con las de simulación, 0,3° con las nuevas). -->
+<section class="st full" data-title="J1 ramps: simulation against tuned gains">
+  <div class="eyebrow rv"><b>A10c</b> · Control · PID tuning</div>
+  <h2 class="h rv">J1 ramps at 40 °/s with the gripper mounted and Z up</h2>
+  <figure class="fig rv">
+    <img src="assets/graficas/j1_pid.png" alt="J1 ramps between 152 and 199 degrees at 40 degrees per second with Z at 230 mm: tracking error with the simulation gains and with the tuned gains">
+    <figcaption>
+      <b>Same ramps, two gain sets. Maximum error while moving: 0.81° with the simulation gains, 0.31° with the gains tuned on the robot.</b>
+      <span class="src">Source: logs j1_ajuste/z230_sim.csv, z230_kp12.csv · MEASURED</span>
+    </figcaption>
+  </figure>
+  <aside class="notes">Además de los escalones, repetimos las rampas de J1 a 40 grados por segundo con la pinza ya montada y Z arriba, a 230 milímetros. Con las ganancias de simulación el error máximo en movimiento era de 0,81 grados; con las nuevas, 0,31. Estas son las ganancias guardadas.</aside>
+</section>

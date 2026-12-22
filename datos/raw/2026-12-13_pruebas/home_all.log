@@ -1,0 +1,577 @@
+18:17:57 >>> save
+18:17:57 <<< ok
+18:17:57 <<< evt ctrl taken usb
+18:17:58 >>> dis
+18:17:58 <<< ok
+18:17:58 <<< evt robot state DISABLED
+18:17:59 >>> en
+18:17:59 <<< ok
+18:17:59 <<< evt robot state ENABLED
+18:18:00 >>> home
+18:18:00 <<< err BAD_ARG falta el eje
+18:18:05 <<< evt ctrl released usb
+18:18:41 >>> status
+18:18:41 <<< # j1 mode=IDLE pos=179.875 ref=179.875 duty=0.000 homed=1 min=0 max=0 fault=none cal=0
+18:18:41 <<< # j2 mode=IDLE pos=-0.000 ref=-0.000 duty=0.000 homed=0 min=0 max=0 fault=none cal=1
+18:18:41 <<< # j3 mode=IDLE pos=0.000 ref=0.000 duty=0.000 homed=0 min=0 max=0 fault=none cal=1
+18:18:41 <<< ok state=ENABLED homed=1,0,0 ctrl=none speed=100 grip=off/0.0 prog=- line=0 planner=IDLE
+18:18:49 >>> home all
+18:18:49 <<< ok
+18:18:49 <<< evt ctrl taken usb
+18:18:49 <<< evt robot homeall_step 1 0
+18:18:49 <<< evt robot homeall_step 2 0
+18:18:49 <<< evt robot state HOMING
+18:18:54 <<< evt j2 move_done pos=19.704 err=-0.296
+18:18:54 <<< evt robot homeall_step 3 0
+18:18:54 <<< evt robot homeall_step 4 0
+18:19:00 <<< evt j1 home_done off=146.600 shift=-2.2273
+18:19:00 <<< evt robot homeall_step 5 0
+18:19:01 <<< evt j1 move_done pos=150.830 err=0.230
+18:19:06 <<< evt j3 home_done off=-112.400 shift=0.0000
+18:19:06 <<< evt robot homeall_step 6 0
+18:19:06 <<< evt j1 move_done pos=175.331 err=0.331
+18:19:07 <<< evt j3 move_done pos=-29.798 err=0.202
+18:19:07 <<< evt robot homeall_step 7 0
+18:19:22 <<< evt j2 home_done off=0.000 shift=0.0000
+18:19:22 <<< evt robot homeall_step 8 0
+18:19:25 <<< evt j2 move_done pos=12.217 err=0.217
+18:19:25 <<< evt robot homeall_done
+18:19:25 <<< evt robot state READY
+18:19:25 <<< evt ctrl released usb
+18:19:35 >>> status
+18:19:35 <<< # j1 mode=POSITION pos=175.062 ref=175.000 duty=-0.017 homed=1 min=0 max=0 fault=none cal=0
+18:19:35 <<< # j2 mode=POSITION pos=11.910 ref=12.000 duty=0.017 homed=1 min=0 max=0 fault=none cal=1
+18:19:35 <<< # j3 mode=POSITION pos=-29.848 ref=-30.000 duty=0.009 homed=1 min=0 max=0 fault=none cal=1
+18:19:35 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=off/0.0 prog=- line=0 planner=IDLE
+18:20:03 >>> en
+18:20:03 <<< ok
+18:20:03 <<< evt ctrl taken usb
+18:20:04 >>> move j3 -90
+18:20:04 <<< err OUT_OF_RANGE
+18:20:09 <<< evt ctrl released usb
+18:20:09 >>> move j2 246.6
+18:20:09 <<< ok t=58.87
+18:20:09 <<< evt ctrl taken usb
+18:20:09 <<< evt robot state MOVING
+18:21:08 <<< evt robot move_done settled=1
+18:21:08 <<< evt robot state READY
+18:21:08 <<< evt ctrl released usb
+18:21:11 >>> status
+18:21:11 <<< # j1 mode=TRACK pos=175.062 ref=175.062 duty=0.000 homed=1 min=0 max=0 fault=none cal=0
+18:21:11 <<< # j2 mode=TRACK pos=246.508 ref=246.600 duty=-0.007 homed=1 min=0 max=0 fault=none cal=1
+18:21:11 <<< # j3 mode=TRACK pos=-29.848 ref=-29.848 duty=0.000 homed=1 min=0 max=0 fault=none cal=1
+18:21:11 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=off/0.0 prog=- line=0 planner=IDLE
+18:21:18 >>> en
+18:21:18 <<< ok
+18:21:18 <<< evt ctrl taken usb
+18:21:19 >>> home all
+18:21:20 <<< ok
+18:21:20 <<< evt robot homeall_step 1 0
+18:21:20 <<< evt j2 move_done pos=246.508 err=-0.092
+18:21:20 <<< evt robot homeall_step 2 0
+18:21:20 <<< evt robot state HOMING
+18:21:20 <<< evt robot homeall_step 3 0
+18:21:20 <<< evt robot homeall_step 4 0
+18:21:22 <<< evt j1 home_done off=146.600 shift=0.7060
+18:21:22 <<< evt robot homeall_step 5 0
+18:21:22 <<< evt j1 move_done pos=151.854 err=1.254
+18:21:34 <<< evt j3 home_done off=-112.400 shift=-0.0202
+18:21:34 <<< evt robot homeall_step 6 0
+18:21:35 <<< evt j1 move_done pos=175.152 err=0.152
+18:21:37 <<< evt j3 move_done pos=-29.697 err=0.303
+18:21:37 <<< evt robot homeall_step 7 0
+18:22:35 <<< evt j2 home_done off=0.000 shift=-0.1832
+18:22:35 <<< evt robot homeall_step 8 0
+18:22:38 <<< evt j2 move_done pos=12.207 err=0.207
+18:22:38 <<< evt robot homeall_done
+18:22:38 <<< evt robot state READY
+18:22:38 <<< evt ctrl released usb
+18:23:01 >>> status
+18:23:01 <<< # j1 mode=POSITION pos=175.092 ref=175.000 duty=-0.015 homed=1 min=0 max=0 fault=none cal=0
+18:23:01 <<< # j2 mode=POSITION pos=11.910 ref=12.000 duty=0.016 homed=1 min=0 max=0 fault=none cal=1
+18:23:01 <<< # j3 mode=POSITION pos=-29.859 ref=-30.000 duty=0.010 homed=1 min=0 max=0 fault=none cal=1
+18:23:01 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=off/0.0 prog=- line=0 planner=IDLE
+18:23:08 >>> get j1
+18:23:08 <<< # kp=0.0612  (ganancia proporcional [duty/unidad])
+18:23:08 <<< # ki=0.0419  (ganancia integral [duty/(unidad·s)])
+18:23:08 <<< # kd=0.00379  (ganancia derivativa [duty·s/unidad])
+18:23:08 <<< # imax=0.15  (límite del término integral [duty])
+18:23:08 <<< # cpu=100.57  (cuentas de encoder por unidad)
+18:23:08 <<< # maxduty=0.95  (PWM máximo)
+18:23:08 <<< # minduty=0.06  (compensación de fricción [duty])
+18:23:08 <<< # db=0.2  (zona muerta [unidad])
+18:23:08 <<< # vmax=40  (velocidad máxima [unidad/s])
+18:23:08 <<< # amax=300  (aceleración máxima [unidad/s²])
+18:23:08 <<< # ff=0  (feedforward de gravedad [duty])
+18:23:09 <<< # kv=0.022  (feedforward de velocidad [duty/(unidad/s)])
+18:23:09 <<< # kf=0.02  (feedforward de rozamiento seco [duty])
+18:23:09 <<< # ka=0.0015  (feedforward de aceleración [duty/(unidad/s²)])
+18:23:09 <<< # homeduty=0.4  (PWM de aproximación al final)
+18:23:09 <<< # homeslow=0.25  (PWM de suelta y 2ª aproximación)
+18:23:09 <<< # homeoff=146.6  (posición en el borde del final de home)
+18:23:09 <<< # travel=58.1  (recorrido entre bordes de finales (cal))
+18:23:09 <<< # softmargin=4  (margen de los límites blandos)
+18:23:09 <<< # softmin=150.6  (límite blando inferior)
+18:23:09 <<< # softmax=200.7  (límite blando superior)
+18:23:09 <<< # stallduty=0.2  (|duty| a partir del que se vigila el calado)
+18:23:09 <<< # stallms=400  (tiempo de calado [ms])
+18:23:09 <<< # motdir=-1  (sentido del motor (1/-1))
+18:23:09 <<< # encdir=-1  (sentido del encoder (1/-1))
+18:23:09 <<< # homedir=-1  (-1 = home en MIN, 1 = en MAX)
+18:23:09 <<< # soft=1  (límites blandos activos (0/1))
+18:23:09 <<< # calibrated=0  (calibrado con cal (0/1))
+18:23:09 <<< # hometwice=1  (2ª aproximación lenta (0/1))
+18:23:09 <<< # faultbrake=0  (freno en vez de libre en fallo (0/1))
+18:23:09 <<< ok n=30
+18:23:09 >>> get j3
+18:23:10 <<< # kp=0.0673  (ganancia proporcional [duty/unidad])
+18:23:10 <<< # ki=0.0245  (ganancia integral [duty/(unidad·s)])
+18:23:10 <<< # kd=0.00489  (ganancia derivativa [duty·s/unidad])
+18:23:10 <<< # imax=0.15  (límite del término integral [duty])
+18:23:10 <<< # cpu=99  (cuentas de encoder por unidad)
+18:23:10 <<< # maxduty=0.95  (PWM máximo)
+18:23:10 <<< # minduty=0.06  (compensación de fricción [duty])
+18:23:10 <<< # db=0.16  (zona muerta [unidad])
+18:23:10 <<< # vmax=49  (velocidad máxima [unidad/s])
+18:23:10 <<< # amax=490  (aceleración máxima [unidad/s²])
+18:23:10 <<< # ff=0  (feedforward de gravedad [duty])
+18:23:10 <<< # kv=0.0193  (feedforward de velocidad [duty/(unidad/s)])
+18:23:10 <<< # kf=0.06  (feedforward de rozamiento seco [duty])
+18:23:10 <<< # ka=0.00147  (feedforward de aceleración [duty/(unidad/s²)])
+18:23:10 <<< # homeduty=0.18  (PWM de aproximación al final)
+18:23:10 <<< # homeslow=0.1  (PWM de suelta y 2ª aproximación)
+18:23:10 <<< # homeoff=-112.4  (posición en el borde del final de home)
+18:23:10 <<< # travel=191.3  (recorrido entre bordes de finales (cal))
+18:23:10 <<< # softmargin=2  (margen de los límites blandos)
+18:23:10 <<< # softmin=-110.4  (límite blando inferior)
+18:23:10 <<< # softmax=76.9  (límite blando superior)
+18:23:10 <<< # stallduty=0.2  (|duty| a partir del que se vigila el calado)
+18:23:10 <<< # stallms=400  (tiempo de calado [ms])
+18:23:10 <<< # motdir=1  (sentido del motor (1/-1))
+18:23:10 <<< # encdir=1  (sentido del encoder (1/-1))
+18:23:10 <<< # homedir=-1  (-1 = home en MIN, 1 = en MAX)
+18:23:10 <<< # soft=1  (límites blandos activos (0/1))
+18:23:10 <<< # calibrated=1  (calibrado con cal (0/1))
+18:23:10 <<< # hometwice=1  (2ª aproximación lenta (0/1))
+18:23:10 <<< # faultbrake=0  (freno en vez de libre en fallo (0/1))
+18:23:10 <<< ok n=30
+18:23:11 >>> en
+18:23:11 <<< ok
+18:23:11 <<< evt ctrl taken usb
+18:23:12 >>> move j2 13
+18:23:12 <<< ok t=0.47
+18:23:12 <<< evt robot state MOVING
+18:23:12 <<< evt robot move_done settled=1
+18:23:12 <<< evt robot state READY
+18:23:16 >>> move j1 180
+18:23:16 <<< ok t=0.26
+18:23:16 <<< evt robot state MOVING
+18:23:16 <<< evt robot move_done settled=1
+18:23:16 <<< evt robot state READY
+18:23:20 >>> move j3 0
+18:23:20 <<< ok t=0.71
+18:23:20 <<< evt robot state MOVING
+18:23:21 <<< evt robot move_done settled=1
+18:23:21 <<< evt robot state READY
+18:23:25 <<< evt ctrl released usb
+18:23:25 >>> status
+18:23:25 <<< # j1 mode=TRACK pos=179.815 ref=180.000 duty=-0.000 homed=1 min=0 max=0 fault=none cal=0
+18:23:25 <<< # j2 mode=TRACK pos=13.098 ref=13.000 duty=0.033 homed=1 min=0 max=0 fault=none cal=1
+18:23:25 <<< # j3 mode=TRACK pos=-0.061 ref=0.000 duty=0.011 homed=1 min=0 max=0 fault=none cal=1
+18:23:25 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=off/0.0 prog=- line=0 planner=IDLE
+18:25:05 >>> set homesafe 180
+18:25:05 <<< err BAD_ARG faltan argumentos
+18:25:05 <<< evt ctrl taken usb
+18:25:06 >>> set homesafe3 0
+18:25:06 <<< err BAD_ARG faltan argumentos
+18:25:07 >>> save
+18:25:07 <<< ok
+18:25:08 >>> dis
+18:25:08 <<< ok
+18:25:08 <<< evt robot state DISABLED
+18:25:09 >>> status
+18:25:09 <<< # j1 mode=DISABLED pos=179.815 ref=180.000 duty=0.000 homed=1 min=0 max=0 fault=none cal=0
+18:25:09 <<< # j2 mode=DISABLED pos=13.098 ref=13.000 duty=0.000 homed=1 min=0 max=0 fault=none cal=1
+18:25:09 <<< # j3 mode=DISABLED pos=-0.061 ref=0.000 duty=0.000 homed=1 min=0 max=0 fault=none cal=1
+18:25:09 <<< ok state=DISABLED homed=1,1,1 ctrl=usb speed=100 grip=off/0.0 prog=- line=0 planner=IDLE
+18:25:14 >>> set geom homesafe 180
+18:25:14 <<< ok homesafe=180
+18:25:14 <<< evt ctrl taken usb
+18:25:15 >>> set geom homesafe3 0
+18:25:15 <<< ok homesafe3=0
+18:25:16 >>> save
+19:21:09 >>> status
+19:21:09 <<< # Robot SCARA R-P-R fw 1.0.0 (robot)
+19:21:09 <<< # reset=poweron bt=ready heap=84388
+19:21:09 <<< # Ejes DESHABILITADOS. 'help' para ver los comandos.
+19:21:09 <<< # j1 mode=DISABLED pos=0.000 ref=0.000 duty=0.000 homed=0 min=0 max=0 fault=none cal=0
+19:21:09 <<< # j2 mode=DISABLED pos=0.000 ref=0.000 duty=0.000 homed=0 min=0 max=1 fault=none cal=1
+19:21:09 <<< # j3 mode=DISABLED pos=0.000 ref=0.000 duty=0.000 homed=0 min=0 max=0 fault=none cal=1
+19:21:09 <<< ok state=DISABLED homed=0,0,0 ctrl=none speed=100 grip=off/0.0 prog=- line=0 planner=IDLE
+19:21:09 <<< evt robot state DISABLED
+19:21:10 >>> lim
+19:21:10 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+19:21:10 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+19:21:10 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+19:21:10 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=1 nivel=0 conectado=si
+19:21:10 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+19:21:10 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+19:21:10 <<< ok pulsados=1 active_low=1
+19:21:11 >>> clear
+19:21:11 <<< ok
+19:21:11 <<< evt ctrl taken usb
+19:21:12 >>> grip open
+19:21:12 <<< ok deg=92.0 us=1522
+19:21:13 >>> en
+19:21:13 <<< ok
+19:21:13 <<< evt robot state ENABLED
+19:21:14 >>> home all
+19:21:14 <<< ok
+19:21:14 <<< evt robot homeall_step 1 0
+19:21:14 <<< evt robot homeall_step 3 0
+19:21:14 <<< evt robot state HOMING
+19:21:14 <<< evt robot homeall_step 4 0
+19:21:15 <<< evt j1 stall -0 -0.4
+19:21:15 <<< evt j1 fault reason=stall
+19:21:15 <<< evt j2 fault reason=none
+19:21:15 <<< evt j3 fault reason=none
+19:21:15 <<< evt robot fault reason=none
+19:21:15 <<< evt robot homeall_fail -1 0
+19:21:15 <<< evt robot state FAULT
+19:21:19 <<< evt ctrl released usb
+19:23:00 >>> status
+19:23:00 <<< # j1 mode=FAULT pos=-0.000 ref=-0.000 duty=0.000 homed=0 min=0 max=0 fault=stall cal=0
+19:23:00 <<< # j2 mode=FAULT pos=-0.000 ref=-0.000 duty=0.000 homed=0 min=0 max=1 fault=none cal=1
+19:23:00 <<< # j3 mode=FAULT pos=0.000 ref=0.000 duty=0.000 homed=0 min=0 max=0 fault=none cal=1
+19:23:00 <<< ok state=FAULT homed=0,0,0 ctrl=none speed=100 grip=92.0 prog=- line=0 planner=IDLE
+19:23:06 >>> clear
+19:23:06 <<< ok
+19:23:06 <<< evt ctrl taken usb
+19:23:06 <<< evt robot state DISABLED
+19:23:07 >>> enc
+19:23:07 <<< ok j1=0 j2=0 j3=0
+19:23:08 >>> en j3
+19:23:09 <<< ok
+19:23:09 <<< evt robot state ENABLED
+19:23:10 >>> pwm j3 0.35 300
+19:23:10 <<< ok duty=0.350 ms=300
+19:23:10 <<< evt robot state MOVING
+19:23:10 <<< evt j3 pwm_done 0 0
+19:23:10 <<< evt robot state ENABLED
+19:23:11 >>> enc
+19:23:11 <<< ok j1=0 j2=0 j3=0
+19:23:12 >>> pwm j3 -0.35 300
+19:23:12 <<< ok duty=-0.350 ms=300
+19:23:12 <<< evt robot state MOVING
+19:23:12 <<< evt j3 pwm_done 0 0
+19:23:12 <<< evt robot state ENABLED
+19:23:13 >>> enc
+19:23:13 <<< ok j1=0 j2=0 j3=0
+19:23:14 >>> dis
+19:23:14 <<< ok
+19:23:14 <<< evt robot state DISABLED
+19:23:15 >>> clear
+19:23:15 <<< ok
+19:23:16 >>> en j1
+19:23:16 <<< ok
+19:23:16 <<< evt robot state ENABLED
+19:23:17 >>> pwm j1 0.3 300
+19:23:17 <<< ok duty=0.300 ms=300
+19:23:17 <<< evt robot state MOVING
+19:23:17 <<< evt j1 pwm_done -0 0
+19:23:17 <<< evt robot state ENABLED
+19:23:18 >>> enc
+19:23:18 <<< ok j1=0 j2=0 j3=0
+19:23:19 >>> pwm j1 -0.3 300
+19:23:19 <<< ok duty=-0.300 ms=300
+19:23:19 <<< evt robot state MOVING
+19:23:19 <<< evt j1 pwm_done -0 0
+19:23:19 <<< evt robot state ENABLED
+19:23:20 >>> enc
+19:23:20 <<< ok j1=0 j2=0 j3=0
+19:23:21 >>> dis
+19:23:21 <<< ok
+19:23:21 <<< evt robot state DISABLED
+19:23:22 >>> lim
+19:23:22 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+19:23:22 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+19:23:22 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+19:23:22 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=1 nivel=0 conectado=si
+19:23:22 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+19:23:22 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+19:23:22 <<< ok pulsados=1 active_low=1
+19:26:09 >>> clear
+19:26:09 <<< ok
+19:26:09 <<< evt ctrl taken usb
+19:26:10 >>> grip open
+19:26:10 <<< ok deg=92.0 us=1522
+19:26:11 >>> en
+19:26:11 <<< ok
+19:26:11 <<< evt robot state ENABLED
+19:26:12 >>> home all
+19:26:12 <<< ok
+19:26:12 <<< evt robot homeall_step 1 0
+19:26:12 <<< evt robot homeall_step 3 0
+19:26:12 <<< evt robot state HOMING
+19:26:12 <<< evt robot homeall_step 4 0
+19:26:21 <<< evt j1 stall -121.7 -0.25
+19:26:21 <<< evt j1 fault reason=stall
+19:26:21 <<< evt j2 fault reason=none
+19:26:21 <<< evt j3 fault reason=none
+19:26:21 <<< evt robot fault reason=none
+19:26:21 <<< evt robot homeall_fail -1 0
+19:26:21 <<< evt robot state FAULT
+19:26:21 <<< evt ctrl released usb
+19:27:58 >>> status
+19:27:58 <<< # j1 mode=FAULT pos=-121.627 ref=-0.000 duty=0.000 homed=0 min=0 max=1 fault=stall cal=0
+19:27:58 <<< # j2 mode=FAULT pos=-0.000 ref=-0.000 duty=0.000 homed=0 min=0 max=1 fault=none cal=1
+19:27:58 <<< # j3 mode=FAULT pos=0.000 ref=0.000 duty=0.000 homed=0 min=0 max=0 fault=none cal=1
+19:27:58 <<< ok state=FAULT homed=0,0,0 ctrl=none speed=100 grip=92.0 prog=- line=0 planner=IDLE
+19:28:40 >>> lim
+19:28:40 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=NO
+19:28:40 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=1 nivel=0 conectado=si
+19:28:40 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+19:28:40 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=1 nivel=0 conectado=si
+19:28:40 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+19:28:40 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+19:28:40 <<< ok pulsados=2 active_low=1
+19:28:41 >>> enc
+19:28:41 <<< ok j1=12232 j2=0 j3=0
+19:32:57 >>> lim
+19:32:57 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=NO
+19:32:57 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=1 nivel=0 conectado=si
+19:32:57 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+19:32:57 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=1 nivel=0 conectado=si
+19:32:57 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+19:32:57 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+19:32:57 <<< ok pulsados=2 active_low=1
+19:32:58 >>> status
+19:32:58 <<< # j1 mode=DISABLED pos=-0.000 ref=0.000 duty=0.000 homed=0 min=0 max=1 fault=none cal=0
+19:32:58 <<< # j2 mode=DISABLED pos=-0.000 ref=0.000 duty=0.000 homed=0 min=0 max=1 fault=none cal=1
+19:32:58 <<< # j3 mode=DISABLED pos=0.000 ref=0.000 duty=0.000 homed=0 min=0 max=0 fault=none cal=1
+19:32:58 <<< ok state=DISABLED homed=0,0,0 ctrl=none speed=100 grip=off/0.0 prog=- line=0 planner=IDLE
+19:34:37 >>> lim
+19:34:37 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=NO
+19:34:37 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=1 nivel=0 conectado=si
+19:34:37 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+19:34:37 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=1 nivel=0 conectado=si
+19:34:37 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+19:34:37 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+19:34:37 <<< ok pulsados=2 active_low=1
+19:34:38 >>> enc
+19:34:38 <<< ok j1=0 j2=0 j3=0
+19:35:01 >>> clear
+19:35:01 <<< ok
+19:35:01 <<< evt ctrl taken usb
+19:35:02 >>> en j1
+19:35:02 <<< ok
+19:35:02 <<< evt robot state ENABLED
+19:35:03 >>> enc
+19:35:03 <<< ok j1=0 j2=0 j3=0
+19:35:04 >>> pwm j1 -0.25 200
+19:35:04 <<< ok duty=-0.250 ms=200
+19:35:04 <<< evt robot state MOVING
+19:35:04 <<< evt j1 pwm_done -0 0
+19:35:04 <<< evt robot state ENABLED
+19:35:05 >>> enc
+19:35:05 <<< ok j1=0 j2=0 j3=0
+19:35:06 >>> lim
+19:35:06 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=NO
+19:35:06 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=1 nivel=0 conectado=si
+19:35:06 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+19:35:06 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=1 nivel=0 conectado=si
+19:35:06 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+19:35:06 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+19:35:06 <<< ok pulsados=2 active_low=1
+19:35:07 >>> dis
+19:35:07 <<< ok
+19:35:07 <<< evt robot state DISABLED
+19:35:13 >>> clear
+19:35:13 <<< ok
+19:35:13 <<< evt ctrl taken usb
+19:35:14 >>> en j1
+19:35:14 <<< ok
+19:35:14 <<< evt robot state ENABLED
+19:35:15 >>> pwm j1 -0.3 350
+19:35:15 <<< ok duty=-0.300 ms=350
+19:35:15 <<< evt robot state MOVING
+19:35:16 <<< evt j1 pwm_done -0 0
+19:35:16 <<< evt robot state ENABLED
+19:35:16 >>> enc
+19:35:16 <<< ok j1=0 j2=0 j3=0
+19:35:17 >>> lim
+19:35:17 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=NO
+19:35:17 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=1 nivel=0 conectado=si
+19:35:17 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+19:35:17 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=1 nivel=0 conectado=si
+19:35:17 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+19:35:17 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+19:35:17 <<< ok pulsados=2 active_low=1
+19:35:18 >>> dis
+19:35:18 <<< ok
+19:35:18 <<< evt robot state DISABLED
+19:36:07 >>> clear
+19:36:07 <<< ok
+19:36:07 <<< evt ctrl taken usb
+19:36:08 >>> lim
+19:36:09 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=NO
+19:36:09 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=1 nivel=0 conectado=si
+19:36:09 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+19:36:09 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=1 nivel=0 conectado=si
+19:36:09 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+19:36:09 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+19:36:09 <<< ok pulsados=2 active_low=1
+19:36:09 >>> en j1
+19:36:10 <<< ok
+19:36:10 <<< evt robot state ENABLED
+19:36:10 >>> enc
+19:36:11 <<< ok j1=0 j2=0 j3=0
+19:36:11 >>> pwm j1 -0.3 350
+19:36:12 <<< ok duty=-0.300 ms=350
+19:36:12 <<< evt robot state MOVING
+19:36:12 <<< evt j1 pwm_done -4.325 0
+19:36:12 <<< evt robot state ENABLED
+19:36:13 >>> enc
+19:36:13 <<< ok j1=448 j2=0 j3=0
+19:36:14 >>> lim
+19:36:14 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=NO
+19:36:14 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+19:36:14 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+19:36:14 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=1 nivel=0 conectado=si
+19:36:14 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+19:36:14 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+19:36:14 <<< ok pulsados=1 active_low=1
+19:36:15 >>> dis
+19:36:15 <<< ok
+19:36:15 <<< evt robot state DISABLED
+19:36:23.29 >>> clear
+19:36:23.32 <<< ok
+19:36:23.32 <<< evt ctrl taken usb
+19:36:23.82 >>> en j1
+19:36:23.85 <<< ok
+19:36:23.85 <<< evt robot state ENABLED
+19:36:24.32 >>> enc
+19:36:24.35 <<< ok j1=448 j2=0 j3=0
+19:36:24.82 ### j1 hacia min a PWM 0.25; cuentas al empezar: 448
+19:36:24.86 <<< ok duty=-0.250 ms=1000
+19:36:24.86 <<< evt robot state MOVING
+19:36:25.36 <<< ok duty=-0.250 ms=1000
+19:36:25.86 <<< ok duty=-0.250 ms=1000
+19:36:26.35 <<< ok duty=-0.250 ms=1000
+19:36:26.92 <<< ok duty=-0.250 ms=1000
+19:36:27.36 <<< ok duty=-0.250 ms=1000
+19:36:27.87 <<< ok duty=-0.250 ms=1000
+19:36:28.37 <<< ok duty=-0.250 ms=1000
+19:36:28.87 <<< ok duty=-0.250 ms=1000
+19:36:30.03 >>> stop
+19:36:30.86 >>> enc
+19:36:31.39 >>> lim
+19:36:32.21 >>> dis j1
+19:36:32.71 ### FIN por tiempo máximo. Cuentas de j1: 448 -> None (recorrido None) en 5.2 s
+19:36:37 >>> stop
+19:36:38 >>> dis
+19:36:39 >>> enc
+19:36:40 >>> lim
+19:36:41 >>> status
+19:36:42 >>> info
+19:38:03 >>> info
+19:38:04 >>> lim
+19:38:05 >>> status
+19:46:31 >>> info
+19:46:31 <<< ok fw=1.0.0 app=robot reset=poweron heap=76536 bt=ready uptime_s=30 ctrl=none ticks=6074 ev_lost=0
+19:46:32 >>> lim
+19:46:32 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=NO
+19:46:32 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+19:46:32 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+19:46:32 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=1 nivel=0 conectado=si
+19:46:32 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+19:46:32 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+19:46:32 <<< ok pulsados=1 active_low=1
+19:46:33 >>> enc
+19:46:33 <<< ok j1=0 j2=0 j3=0
+19:46:34 >>> status
+19:46:34 <<< # j1 mode=DISABLED pos=-0.000 ref=0.000 duty=0.000 homed=0 min=0 max=0 fault=none cal=0
+19:46:34 <<< # j2 mode=DISABLED pos=-0.000 ref=0.000 duty=0.000 homed=0 min=0 max=1 fault=none cal=1
+19:46:34 <<< # j3 mode=DISABLED pos=0.000 ref=0.000 duty=0.000 homed=0 min=0 max=0 fault=none cal=1
+19:46:34 <<< ok state=DISABLED homed=0,0,0 ctrl=none speed=100 grip=off/0.0 prog=- line=0 planner=IDLE
+19:48:08 >>> lim
+19:48:08 <<<   �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�  �"�# j1 min gpio=23 nombre="J1 inicio" pulsado=1 nivel=0 conectado=si
+19:48:08 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+19:48:08 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+19:48:08 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=1 nivel=0 conectado=si
+19:48:08 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+19:48:08 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+19:48:08 <<< ok pulsados=2 active_low=1
+19:48:09 >>> status
+19:48:09 <<< # j1 mode=DISABLED pos=-0.000 ref=0.000 duty=0.000 homed=0 min=1 max=0 fault=none cal=0
+19:48:09 <<< # j2 mode=DISABLED pos=-0.000 ref=0.000 duty=0.000 homed=0 min=0 max=1 fault=none cal=1
+19:48:09 <<< # j3 mode=DISABLED pos=-0.040 ref=0.000 duty=0.000 homed=0 min=0 max=0 fault=none cal=1
+19:48:09 <<< ok state=DISABLED homed=0,0,0 ctrl=none speed=100 grip=off/0.0 prog=- line=0 planner=IDLE
+19:48:15 >>> clear
+19:48:15 <<< ok
+19:48:15 <<< evt ctrl taken usb
+19:48:16 >>> grip open
+19:48:16 <<< ok deg=92.0 us=1522
+19:48:17 >>> en
+19:48:17 <<< ok
+19:48:17 <<< evt robot state ENABLED
+19:48:18 >>> home all
+19:48:18 <<< ok
+19:48:18 <<< evt robot homeall_step 1 0
+19:48:18 <<< evt robot homeall_step 3 0
+19:48:18 <<< evt robot state HOMING
+19:48:18 <<< evt robot homeall_step 4 0
+19:48:19 <<< evt j1 home_done off=146.600 shift=0.0000
+19:48:19 <<< evt robot homeall_step 5 0
+19:48:19 <<< evt j1 move_done pos=150.820 err=0.220
+19:48:35 <<< evt j3 home_done off=-112.400 shift=0.0000
+19:48:35 <<< evt robot homeall_step 6 0
+19:48:36 <<< evt j1 move_done pos=180.113 err=0.113
+19:48:38 <<< evt j3 move_done pos=0.313 err=0.313
+19:48:38 <<< evt robot homeall_step 7 0
+19:48:38 <<< evt j2 home_fail reason=wrong_dir step=0
+19:48:38 <<< evt robot homeall_fail 7 0
+19:48:38 <<< evt robot state ENABLED
+19:48:38 <<< evt ctrl released usb
+19:50:04 >>> status
+19:50:04 <<< # j1 mode=IDLE pos=180.103 ref=180.103 duty=0.000 homed=1 min=0 max=0 fault=none cal=0
+19:50:04 <<< # j2 mode=IDLE pos=-0.000 ref=-0.000 duty=0.000 homed=0 min=0 max=1 fault=wrong_dir cal=1
+19:50:04 <<< # j3 mode=IDLE pos=0.313 ref=0.313 duty=0.000 homed=1 min=0 max=0 fault=none cal=1
+19:50:04 <<< ok state=ENABLED homed=1,0,1 ctrl=none speed=100 grip=92.0 prog=- line=0 planner=IDLE
+19:50:12 >>> clear
+19:50:12 <<< ok
+19:50:12 <<< evt ctrl taken usb
+19:50:12 <<< evt robot state DISABLED
+19:50:13 >>> en
+19:50:13 <<< ok
+19:50:13 <<< evt robot state ENABLED
+19:50:14 >>> enc
+19:50:14 <<< ok j1=-3661 j2=0 j3=34
+19:50:15 >>> pwm j2 -0.6 1500
+19:50:15 <<< ok duty=-0.600 ms=1500
+19:50:15 <<< evt robot state MOVING
+19:50:17 <<< evt j2 pwm_done -3.673 0
+19:50:17 <<< evt robot state ENABLED
+19:50:17 >>> enc
+19:50:17 <<< ok j1=-3661 j2=5577 j3=34
+19:50:18 >>> lim
+19:50:18 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+19:50:18 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+19:50:18 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+19:50:18 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=0 nivel=1 conectado=si
+19:50:18 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+19:50:18 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+19:50:18 <<< ok pulsados=0 active_low=1
+19:50:19 >>> home j2
+19:50:20 <<< ok
+19:50:20 <<< evt robot state HOMING
+19:51:19 <<< evt j2 home_done off=0.000 shift=0.0000
+19:51:19 <<< evt robot state MOVING
+19:51:22 <<< evt j2 move_done pos=12.790 err=0.790
+19:51:22 <<< evt ctrl released usb
+19:51:22 <<< evt robot state READY
+19:51:36 >>> status
+19:51:36 <<< # j1 mode=IDLE pos=180.103 ref=180.103 duty=0.000 homed=1 min=0 max=0 fault=none cal=0
+19:51:36 <<< # j2 mode=POSITION pos=11.911 ref=12.000 duty=0.017 homed=1 min=0 max=0 fault=none cal=1
+19:51:36 <<< # j3 mode=IDLE pos=0.313 ref=0.313 duty=0.000 homed=1 min=0 max=0 fault=none cal=1
+19:51:36 <<< ok state=READY homed=1,1,1 ctrl=none speed=100 grip=92.0 prog=- line=0 planner=IDLE

@@ -1,0 +1,190 @@
+{
+ "movel_demo_2215.log": {
+  "line_mm": 363.2,
+  "A": [
+   -376.0,
+   80.3
+  ],
+  "B": [
+   -222.1,
+   -248.7
+  ],
+  "legs": [
+   {
+    "order": "movel -222.1 -248.7 60.403",
+    "kind": "movel",
+    "length_mm": 363.2,
+    "max_abs_dev_mm": 1.97,
+    "signed_dev_at_max_mm": -1.97,
+    "at_s_mm": 44.7,
+    "state_at_max": "MOVING",
+    "rms_dev_moving_mm": 0.99,
+    "max_abs_dev_reference_mm": 0.03,
+    "moving_s": 13.88,
+    "end_error_mm": 1.38
+   },
+   {
+    "order": "movel -376 80.3 60.403",
+    "kind": "movel",
+    "length_mm": 363.2,
+    "max_abs_dev_mm": 2.86,
+    "signed_dev_at_max_mm": 2.86,
+    "at_s_mm": -3.8,
+    "state_at_max": "MOVING",
+    "rms_dev_moving_mm": 1.08,
+    "max_abs_dev_reference_mm": 0.0,
+    "moving_s": 14.08,
+    "end_error_mm": 0.85
+   },
+   {
+    "order": "movej 199.5 101 60.05",
+    "kind": "movej",
+    "length_mm": 363.2,
+    "max_abs_dev_mm": 59.74,
+    "signed_dev_at_max_mm": -59.74,
+    "at_s_mm": 183.8,
+    "state_at_max": "MOVING",
+    "rms_dev_moving_mm": 38.97,
+    "max_abs_dev_reference_mm": 59.94,
+    "moving_s": 1.36,
+    "end_error_mm": 1.42
+   },
+   {
+    "order": "movej 165.06 101 6",
+    "kind": "movej",
+    "length_mm": 363.2,
+    "max_abs_dev_mm": 58.7,
+    "signed_dev_at_max_mm": -58.7,
+    "at_s_mm": 184.5,
+    "state_at_max": "MOVING",
+    "rms_dev_moving_mm": 36.86,
+    "max_abs_dev_reference_mm": 59.87,
+    "moving_s": 1.46,
+    "end_error_mm": 1.09
+   }
+  ],
+  "movel_max_abs_dev_mm": 2.86,
+  "movej_max_abs_dev_mm": 59.74,
+  "rows": 1683,
+  "dropped_garbage_lines": 0,
+  "sample_gaps": 0
+ },
+ "movel_demo_2213.log": {
+  "vertices": [
+   [
+    -350.0,
+    -100.0
+   ],
+   [
+    -250.0,
+    -200.0
+   ],
+   [
+    -345.0,
+    -160.0
+   ]
+  ],
+  "side_lengths_mm": [
+   141.4,
+   103.1,
+   60.2
+  ],
+  "legs": [
+   {
+    "order": "movel -250 -200 60.403",
+    "kind": "movel",
+    "length_mm": 141.4,
+    "max_abs_dev_mm": 0.9,
+    "signed_dev_at_max_mm": 0.9,
+    "at_s_mm": 101.9,
+    "state_at_max": "MOVING",
+    "rms_dev_moving_mm": 0.65,
+    "max_abs_dev_reference_mm": 0.0,
+    "moving_s": 4.0,
+    "end_error_mm": 0.72,
+    "side": 1,
+    "target_minus_vertex_mm": 0.0
+   },
+   {
+    "order": "movel -345 -160 60.403",
+    "kind": "movel",
+    "length_mm": 103.1,
+    "max_abs_dev_mm": 2.75,
+    "signed_dev_at_max_mm": -2.75,
+    "at_s_mm": 104.4,
+    "state_at_max": "MOVING",
+    "rms_dev_moving_mm": 1.56,
+    "max_abs_dev_reference_mm": 0.0,
+    "moving_s": 3.1,
+    "end_error_mm": 1.52,
+    "side": 2,
+    "target_minus_vertex_mm": 0.0
+   },
+   {
+    "order": "movel -350 -100 60.403",
+    "kind": "movel",
+    "length_mm": 60.2,
+    "max_abs_dev_mm": 0.6,
+    "signed_dev_at_max_mm": 0.6,
+    "at_s_mm": 1.5,
+    "state_at_max": "MOVING",
+    "rms_dev_moving_mm": 0.17,
+    "max_abs_dev_reference_mm": 0.0,
+    "moving_s": 1.98,
+    "end_error_mm": 0.77,
+    "side": 3,
+    "target_minus_vertex_mm": 0.0
+   },
+   {
+    "order": "movej 186.39 101 67.53",
+    "kind": "movej",
+    "length_mm": 141.4,
+    "max_abs_dev_mm": 11.52,
+    "signed_dev_at_max_mm": -11.52,
+    "at_s_mm": 72.1,
+    "state_at_max": "MOVING",
+    "rms_dev_moving_mm": 7.03,
+    "max_abs_dev_reference_mm": 10.45,
+    "moving_s": 0.94,
+    "end_error_mm": 0.33,
+    "side": 1,
+    "target_minus_vertex_mm": 0.01
+   },
+   {
+    "order": "movej 196.28 101 17.91",
+    "kind": "movej",
+    "length_mm": 103.1,
+    "max_abs_dev_mm": 12.99,
+    "signed_dev_at_max_mm": 12.99,
+    "at_s_mm": 52.2,
+    "state_at_max": "MOVING",
+    "rms_dev_moving_mm": 8.53,
+    "max_abs_dev_reference_mm": 11.14,
+    "moving_s": 1.32,
+    "end_error_mm": 0.03,
+    "side": 2,
+    "target_minus_vertex_mm": 0.02
+   },
+   {
+    "order": "movej 177.7 101 38.03",
+    "kind": "movej",
+    "length_mm": 60.2,
+    "max_abs_dev_mm": 2.75,
+    "signed_dev_at_max_mm": 2.75,
+    "at_s_mm": 32.9,
+    "state_at_max": "MOVING",
+    "rms_dev_moving_mm": 1.8,
+    "max_abs_dev_reference_mm": 2.63,
+    "moving_s": 0.6,
+    "end_error_mm": 0.32,
+    "side": 3,
+    "target_minus_vertex_mm": 0.0
+   }
+  ],
+  "movel_max_abs_dev_mm": 2.75,
+  "movej_max_abs_dev_mm": 12.99,
+  "rows": 788,
+  "dropped_garbage_lines": 1,
+  "sample_gaps": 2
+ }
+}

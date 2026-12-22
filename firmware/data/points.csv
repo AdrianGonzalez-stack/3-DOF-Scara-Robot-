@@ -1,0 +1,11 @@
+# EJEMPLO: puntos de ejemplo, NO reales. Enseñarlos con la GUI (pestaña Puntos) o con "p save <nombre>".
+# Dentro de la ventana de J1 [157,6; 192,7] (D17). Pinza v2 a 94,85° del antebrazo (D19): c1-c3 en la franja
+# q1 + q3 = 265,15° (codo +) y pila en q1 + q3 = 85,15° (codo -), donde el cubo va a escuadra con la mesa.
+# TCP (x, y) mm: c1 (-205.9, -122.5), c2 (-214.5, -163.4), c3 (-214.5, -205.2), pila (-183.6, 201.7);
+# separación 41,8 mm entre cubos (las mordazas cierran en X). park = postura segura de home all, 100 mm más alta.
+# nombre,j1_deg,j2_mm,j3_deg,pinza_deg
+c1,162.000,20.000,103.150,
+c2,174.000,20.000,91.150,
+c3,186.000,20.000,79.150,
+pila,175.000,20.000,-89.850,
+park,175.000,100.000,-30.000,

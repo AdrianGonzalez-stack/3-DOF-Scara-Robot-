@@ -1,0 +1,28 @@
+<!-- A2b · Velocidad frente a PWM y comprobaciones de escala. Guion: guion/03_anexos.md, A2b.
+     Figura: assets/graficas/speed_pwm.png (versión 16:9 de informe/report_v2/fig/speed_pwm.png; ver assets/graficas/INDICE.md).
+     Fuentes de los números: informe/report_v2/sections/03_sensors.tex (382 299 cuentas, 258 mm, 1482, 99,5; J1 teórica),
+     sections/01_selection.tex (235 mm en 59 s a 4 mm/s; 1,6 kN ideal a 21 kg·cm), fig/figure_data.json (z_speed 4,07 / 4,46 mm/s a 0,95).
+     0,25 s por mm = 1 / 4 mm/s (cuenta propia del guion). -->
+<section class="st full" data-title="Speed against PWM and scale checks">
+  <div class="eyebrow rv"><b>A2b</b> · Design and cost · Transmissions</div>
+  <h2 class="h rv">Speed against PWM: resolution is not the limit, speed is</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/speed_pwm.png" alt="Steady speed against PWM duty in open loop for Z, J1 and J3, both directions">
+      <figcaption>
+        <b>Open loop, both directions. Z tops out at 4.1 mm/s up and 4.5 mm/s down at duty 0.95.</b>
+        <span class="src">Source: logs z_velocidades, j1_finales, j1_velocidades, j3_dinamica_095 · MEASURED</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <ul class="list">
+        <li class="rv"><b>Z scale, tape measure.</b> 382 299 counts in 258 mm = 1482 counts/mm, 0.2 % from the theoretical 1485.</li>
+        <li class="rv"><b>J3 scale, corner of a sheet of paper.</b> 99.5 counts/degree against 99.0 stored.</li>
+        <li class="rv"><b>J1 scale is theoretical</b> (100.57 counts/degree), not checked against a measured angle.</li>
+        <li class="rv"><b>Speed is the limit.</b> At 4 mm/s the 235 mm working stroke of Z takes 59 s: 0.25 s per millimetre.</li>
+        <li class="rv"><b>Force is not.</b> Ideal (lossless) thrust at the listed 21 kg·cm is about 1.6 kN.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">La resolución sobra; lo que falta es velocidad en Z, porque el husillo de 8 milímetros con 37 revoluciones por minuto da menos de 5 milímetros por segundo. Las escalas se comprobaron con metro en Z y con la esquina de un folio en J3; la de J1 es teórica y lo decimos. La gráfica es en lazo abierto, en los dos sentidos: Z baja algo más rápido que sube por la gravedad.</aside>
+</section>

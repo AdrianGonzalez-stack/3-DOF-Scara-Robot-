@@ -1,0 +1,70 @@
+\section{PID tuning}\label{sec:pid}
+
+\paragraph{Controller.} Each joint runs our own controller in C++ every 5\,ms. References never jump: a trapezoidal
+profile gives position $r$, speed $\dot r$ and acceleration $\ddot r$, and the duty sent to the driver is
+\begin{equation*}
+u = \underbrace{K_p\,e + K_i\!\int\! e\,dt - K_d\,\dot y}_{\text{PID}}
+  \;+\; \underbrace{k_v\,\dot r + k_f\,\operatorname{sign}(\dot r) + k_a\,\ddot r}_{\text{feedforward}},
+  \qquad e = r - y .
+\end{equation*}
+The derivative acts on the filtered measurement, so a new target gives no kick; the integrator is frozen while the
+output saturates in the direction of the error; a dead band avoids hunting on backlash. All gains are parameters
+stored in flash and changed from the console without recompiling.
+
+\begin{figure}[htbp]\centering
+\includegraphics[height=5.6cm]{diagram_loop}
+\caption{Closed loop of one joint, with the homing path that sets the encoder zero and the safety supervisor. The
+feedforward is added to the PID output. \src{Source: drawn from the firmware structure.}}\label{fig:loop}
+\end{figure}
+
+\paragraph{Method used on the robot.} The tuning that worked has three steps, repeated on each axis.
+\begin{enumerate}
+\item \textbf{Speed against PWM in open loop} (Figure~\ref{fig:speedpwm}). A constant duty is applied in both
+  directions and the steady speed is read from the encoder.
+\item \textbf{Feedforward from that line.} Its slope is $k_v$ (duty per unit of speed) and its intercept is the dry
+  friction $k_f$ (Table~\ref{tab:gains}). With them the motor already receives most of the duty a move needs, and the
+  maximum speed and acceleration of the profile are set to what the axis can really follow below the duty limit.
+\item \textbf{PID on the tracking error.} With the feedforward in place the PID only corrects what is left; gains are
+  changed looking at the error during a move and at the stop, and $k_v$, $k_f$ and $k_a$ are trimmed on the same plot.
+\end{enumerate}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{speed_pwm}
+\caption{Steady speed against PWM duty in open loop, both directions of each joint. Z goes down faster than up
+(gravity); the lines of J1 and Z cut the duty axis close to zero, J3 needs about 0.075 to start. J3 angles are rescaled
+to the calibrated 99.0 counts/$^\circ$. \src{Source: measured on the robot; logs \file{z_velocidades.log},
+\file{j1_finales.log}, \file{j1_velocidades.log} and \file{j3_dinamica_095.log}.}}\label{fig:speedpwm}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Feedforward fitted to Figure~\ref{fig:speedpwm} and the values finally stored on the robot, in duty per
+unit (mm for Z, degrees for J1 and J3). The PID gains of J1 and Z were tuned on the robot and the stacking run
+(Section~\ref{sec:task}) used them; the tracking and three-joint tests of Section~\ref{sec:curves} were made earlier with
+the gains of the simulation study (J1 0.0612 / 0.0419 / 0.00379, Z 0.371 / 0.919 / 0.0146).}\label{tab:gains}
+\begin{tabular}{@{}lcccccccc@{}}\toprule
+ & \multicolumn{2}{c}{Line fit} & \multicolumn{3}{c}{Stored feedforward} & \multicolumn{2}{c}{Profile limits} & Stored PID \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Joint & $k_v$ & $k_f$ & $k_v$ & $k_f$ & $k_a$ & speed & accel. & $K_p$ / $K_i$ / $K_d$ \\\midrule
+J1 & 0.0196 & 0.00 & 0.022 & 0.02 & 0.0015 & 40\,$^\circ$/s & 300\,$^\circ$/s$^2$ & 0.12 / 0.01 / 0.008 \\
+J2 (Z), up & 0.225 & 0.03 & 0.22 & 0.04 & 0 & 4.0\,mm/s & 20\,mm/s$^2$ & 0.8 / 0.1 / 0.03 \\
+J3 & 0.0149 & 0.075 & 0.0193 & 0.06 & 0.00147 & 49\,$^\circ$/s & 490\,$^\circ$/s$^2$ & 0.0673 / 0.0245 / 0.00489 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the method taught us on J3.} We began the other way round, with PID gains taken from a simulation and
+plain steps. On the robot those gains overshot by 20\,\%; retuning by hand removed the overshoot
+(Figure~\ref{fig:j3step}). But as soon as the elbow had to \emph{follow} a moving reference the error was several
+degrees even with the PID retuned, and with the PID unchanged it fell from 3.1 to 0.5$^\circ$ only when the
+feedforward was completed term by term (Figure~\ref{fig:j3ff}): mostly a feedforward problem, not a PID problem. That is why Z and J1 were tuned
+feedforward first. With the PID gains of the simulation study they already tracked within 0.34\,mm and 0.67$^\circ$
+(Section~\ref{sec:curves}); their PID was then retuned with step tests on the robot (Figure~\ref{fig:j1zstep}) and
+those gains are the ones stored.
+On J1 one tracking test was enough to correct the fitted line: raising $k_v$ from 0.019 to 0.022 and adding $k_a$
+lowered the maximum error from 2.9$^\circ$ to 0.67$^\circ$ (Annex~\ref{anx:curves}).
+
+\paragraph{Theoretical study (simulation).} Before the hardware was ready, each axis was modelled as an integrator
+with a first-order lag and a delay, $G(s) = K e^{-Ls}/\big(s(\tau s+1)\big)$, and four tunings were compared on the
+model with the saturation and dead band of the firmware: by hand, SIMC, Ziegler--Nichols and an optimisation of the
+ITAE index. The ITAE gains gave the fastest response without overshoot in simulation and became the starting gains of
+the firmware. The study is in Annex~\ref{anx:pidstudy}; its plant used the catalogue gearbox (1:30), so its numbers
+describe the method, not this robot.

@@ -1,0 +1,13 @@
+registro;pasada;tramo;ir a la cogida [s];bajar [s];coger [s];transportar [s];posar [s];retirar [s];total [s]
+apilar_2206.log;22:06 (100 %);cubo 1;5,82;7,82;0,74;5,0;7,76;6,74;33,88
+apilar_2206.log;22:06 (100 %);cubo 2;3,08;7,82;0,74;9,78;7,78;6,74;35,94
+apilar_2206.log;22:06 (100 %);cubo 3;7,24;7,82;0,75;16,04;7,78;6,76;46,39
+apilar_2206.log;22:06 (100 %);3 cubos;16,14;23,46;2,23;30,82;23,33;20,24;116,21
+apilar_2206.log;22:06 (100 %);vuelta a reposo (movej 180 101 0);;;;;;;1,86
+apilar_2206.log;22:06 (100 %);registro completo (primera a última muestra);;;;;;;118,81
+apilar_2145.log;21:45 (60 %);cubo 1;9,5;10,62;0,74;8,0;6,98;11,06;46,91
+apilar_2145.log;21:45 (60 %);cubo 2;5,06;10,62;0,76;15,94;6,98;11,06;50,43
+apilar_2145.log;21:45 (60 %);cubo 3;11,9;10,64;0,74;26,34;7,0;11,12;67,74
+apilar_2145.log;21:45 (60 %);3 cubos;26,46;31,88;2,24;50,28;20,96;33,24;165,07
+apilar_2145.log;21:45 (60 %);vuelta a reposo (movej 180 101 0);;;;;;;3,04
+apilar_2145.log;21:45 (60 %);registro completo (primera a última muestra);;;;;;;168,85

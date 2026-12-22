@@ -1,0 +1,14 @@
+# Dependencias del software de PC (versiones fijadas; Python 3.11+)
+pyserial==3.5
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.0
+matplotlib==3.11.2
+PyYAML==6.0.3
+sympy==1.14.0
+pillow==13.0.0          # informe/report_v2/make_figures.py (recortes de imágenes)
+shapely==2.2.0          # analysis/mapa_mesa.py
+pytest==9.1.1
+platformio==6.2.0
+# CAD (OpenCASCADE): pip install -r requirements-cad.txt
+# Mando (opcional): pip install pygame

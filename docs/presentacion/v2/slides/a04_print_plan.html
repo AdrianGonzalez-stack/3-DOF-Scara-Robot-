@@ -1,0 +1,28 @@
+<!-- A4a · Plan de impresión 3D. Guion: guion/03_anexos.md, A4.
+     Fuentes: docs/impresion/plan_impresion.md (perfiles A-D; platos P01-P12 con horas y gramos; 12 platos, 69 h, 2,02 kg),
+     informe/report_v2/sections/02_cad.tex, párrafo «Printing» (12 platos, 69 h, 2,0 kg, 310 mm, cama de 256 mm).
+     Sumas por perfil (comprobadas): A = P02+P08+P09+P10+P11+P12 = 46,9 h y 1418 g; B = P03+P05+P06+P07 = 12,9 h y 365 g;
+     C = P04 = 6,0 h y 146 g; D = P01 = 3,1 h y 86 g; total 68,9 h y 2015 g. MISSING.md §3: datos reales de impresión sin confirmar. -->
+<section style="--zf:1.15" class="st full zf" data-family="Design and cost" data-annex="3D printing plan"
+         data-title="3D printing plan" data-desc="Four profiles, 12 plates, 69 h, 2.0 kg of PETG (slicing plan)">
+  <div class="eyebrow rv"><b>A4</b> · Design and cost · Manufacturing</div>
+  <h2 class="h rv">3D printing plan: 12 plates, 69 h, 2.0 kg of PETG</h2>
+  <table class="tbl" style="font-size:calc(var(--u)*1.35)">
+    <tr class="rv"><th>Profile</th><th>Used for</th><th class="n">Walls</th><th class="n">Infill</th><th class="n">Plates</th><th class="n">Time</th><th class="n">PETG</th></tr>
+    <tr class="rv"><td><b>A</b>, large structural</td><td>base, elbow block and covers, forearm, top plate</td><td class="n">3</td><td class="n">10 %</td><td class="n">6</td><td class="n">46.9 h</td><td class="n">1418 g</td></tr>
+    <tr class="rv"><td><b>B</b>, bearing seats and brackets</td><td>fixed plates, base lid, gripper housing, J1 actuator</td><td class="n">4</td><td class="n">25 %</td><td class="n">4</td><td class="n">12.9 h</td><td class="n">365 g</td></tr>
+    <tr class="rv"><td><b>C</b>, gears</td><td>J1 ring gear (64) and pinion (21), gripper pinion and racks</td><td class="n">6</td><td class="n">60 %</td><td class="n">1</td><td class="n">6.0 h</td><td class="n">146 g</td></tr>
+    <tr class="rv"><td><b>D</b>, small precise parts</td><td>tensioner supports, jaws, gripper cover</td><td class="n">4</td><td class="n">40 %</td><td class="n">1</td><td class="n">3.1 h</td><td class="n">86 g</td></tr>
+    <tr class="rv best"><td>Total</td><td></td><td class="n"></td><td class="n"></td><td class="n">12</td><td class="n">68.9 h</td><td class="n">2015 g</td></tr>
+  </table>
+  <ul class="list" style="margin-top:calc(var(--u)*.8)">
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>All parts in PETG,</b> 0.20 mm layers, 0.4 mm nozzle. Longest plates: base 15.0 h (550 g), elbow block 11.1 h, forearm 10.5 h.</li>
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>The elbow block and its cover are 310 mm long:</b> they do not fit a 256 mm bed and were sliced for a larger printer.</li>
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>These are the figures of the slicing plan,</b> not a record of the actual prints.</li>
+  </ul>
+  <div class="foot rv" style="margin-top:auto">
+    <span class="src">Source: slicing plan of the project (docs/impresion/plan_impresion.md); report, Section 2 · PLAN (slicer estimate, not measured)</span>
+    <a class="more" data-go="print_plates">The twelve plates · @A</a>
+  </div>
+  <aside class="notes">Hay cuatro perfiles según la función: pocas paredes y poco relleno en las piezas grandes, más paredes donde se aprietan rodamientos y tuercas, y seis paredes en los engranajes para que los dientes salgan macizos. Las 69 horas y los 2 kilos son del plan de laminado; no tenemos apuntado el tiempo real de impresión. El codo mide 310 milímetros y necesitó una impresora de cama mayor.</aside>
+</section>

@@ -1,0 +1,60 @@
+\section{Component selection}\label{sec:selection}
+
+\paragraph{Why a SCARA.} Gravity loads only the vertical axis; J1 and J3 move in a horizontal plane and never hold the
+arm up, so one independent controller per joint is enough. Stacking is mostly an up-and-down motion, and a separate Z
+axis makes the approach, the grip and the release vertical by construction.
+
+\paragraph{Calculations with measured data.} The three motors carry the same 1:270 gearbox (confirmed on the robot,
+Section~\ref{sec:sensors}), which agrees with the 37\,rpm of the part number. Table~\ref{tab:calc} compares what the
+transmission of each joint should give at 37\,rpm with what the robot does at the firmware duty limit of 0.95.
+
+\begin{table}[H]\centering\small
+\caption{Transmissions: expected and measured speed and resolution. Counts per unit = $44 \times 270$ counts per output
+turn divided by the travel per turn. \src{Source: measured on the robot.}}\label{tab:calc}
+\begin{tabular}{@{}lllccc@{}}\toprule
+Joint & Transmission & Counts per unit & No-load, 37\,rpm & Measured, duty 0.95 & Resolution at the tool \\\midrule
+J1 base & ring gear 64/21 & 100.57 per degree & 73\,$^\circ$/s & 48--49\,$^\circ$/s & 0.07\,mm at 385\,mm \\
+J2 column (Z) & screw, 8\,mm per turn & 1485 per mm & 4.9\,mm/s & 4.1 up, 4.5 down\,mm/s & 0.7\,µm \\
+J3 elbow & GT2 belt 20/60 & 99.0 per degree & 74\,$^\circ$/s & 57--60\,$^\circ$/s & 0.03\,mm at 185\,mm \\\bottomrule
+\end{tabular}
+\end{table}
+
+The resolution is far finer than the task needs; the weak point of the selection is speed. Z is the slow axis: at
+4\,mm/s the 235\,mm working stroke takes 59\,s, and a 30\,mm lift to clear one cube costs about 8\,s each way, so the
+task programme has to keep vertical moves short. Force is not the limit: with the 8\,mm screw, the ideal
+(lossless) thrust at the 21\,kg\,cm maximum torque listed for the gearmotor would be about 1.6\,kN. The J1 figure is a
+mean over a 58$^\circ$ stroke that includes the start, which is why it sits further below the no-load value.
+
+\paragraph{Components.} Table~\ref{tab:components} lists the main components and what each one is for.
+
+\begin{table}[H]\centering\small
+\caption{Main components and what each one is used for (part numbers as in the budget, Annex~\ref{anx:bom}).}\label{tab:components}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth} >{\raggedright\arraybackslash}p{0.27\linewidth} >{\raggedright\arraybackslash}X@{}}\toprule
+Function & Component & Reason \\\midrule
+Joint motors & 3\,$\times$\,JGB37-520, 12\,V, 37\,rpm, Hall encoder & DC gearmotor with the encoder built in; one model
+  for the three axes, so one bracket, one driver type and one set of firmware parameters to learn. \\
+Controller & ESP32-WROOM-32 board & Hardware quadrature counters (PCNT) for the three encoders, so no pulse costs
+  processor time; two cores; Bluetooth on board (not used in the final robot). \\
+Motor drivers & 2\,$\times$\,TB6612FNG & 1.2\,A per channel (3.2\,A peak), up to 13.5\,V, 3.3\,V logic. J1 and J2 share
+  one module; J3 uses the two channels of the other in parallel. \\
+Z axis & T8 lead screw, 12\,mm shafts, LMF12UU bearings, 6--8\,mm coupling & The screw turns the motor torque into a
+  large vertical force and holds its position without power (Z does not fall with the motor free). \\
+J1 and J3 & Printed ring gear 64/21 on AXK needle thrust bearings; GT2 belt 20/60 & A reduction of about 3 on both
+  rotary joints, with parts that are printed or standard for 3D printers. \\
+Homing & 6 limit-switch modules & Two per axis: the start switch is the homing reference, the end switch protects the
+  axis and gives the travel. \\
+Gripper & SG90-type micro servo & Open/close needs no closed loop; a servo is allowed here because the gripper is not a
+  main axis. \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{What we discarded.} A first J3 belt tensioner, with a 17\,$\times$\,30 bearing inside the belt, cut the elbow range to about $-102^\circ$, so it was replaced by the S-shaped one (the belt path needs 291\,mm). Printing the servo spline was ruled out as too fine for FDM, so the stock servo horn is pressed into the pinion.\todo{alternatives for motors, drivers and controller that
+the team really considered: see MISSING.md}
+
+\paragraph{Budget.} The priced bill of materials adds up to \textbf{\bomtotal\,\euro} for \bomlines{} lines, inside the
+150--180\,\euro{} window (Table~\ref{tab:budget}; full list in Annex~\ref{anx:bom}).
+
+\begin{table}[H]\centering\small
+\caption{Budget summary. \src{Source: the team's bill of materials, \file{docs/BOM/BOM.xlsx}.}}\label{tab:budget}
+\input{generated/tab_bom_summary.tex}
+\end{table}

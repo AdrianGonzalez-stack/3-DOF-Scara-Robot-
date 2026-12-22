@@ -1,0 +1,35 @@
+<!-- A6b · Un mismo código, tres destinos (esquema G11 dibujado en HTML). Guion: guion/03_anexos.md, A6b.
+     Fuentes: docs/GUIA_CODIGO.md §5 (Hal.h separa el control del hardware; archivos Sim* no se cargan en la placa) y §7;
+     firmware/platformio.ini (entornos robot y native); firmware/src (Robot, Axis, Pid, Trajectory, Kinematics, Shell; Esp32Hal / SimHal);
+     recuento del 14/12 de RUN_TEST por carpeta en firmware/test/: integration 13, kinematics 9, parsing 7, pid 8, pointstore 5,
+     programrunner 6, trajectory 6 = 54; informe/report_v2/sections/06_extras.tex («54 for the firmware, more than 300 for the PC tools»;
+     programas comprobados leyéndolos de vuelta); HECHOS.md n.º 13. -->
+<section class="st full" data-title="One code base, three targets">
+  <div class="eyebrow rv"><b>A6b</b> · Electronics and firmware · Firmware</div>
+  <h2 class="h rv">One code base, three targets</h2>
+  <div style="zoom:1.4;display:flex;flex-direction:column;gap:calc(var(--u)*.8)">
+  <div class="panelbox rv" style="border-color:var(--orange);padding:calc(var(--u)*.9);text-align:center">
+    <div class="eyebrow"><b>Control code in C++</b> · written against a small hardware interface (<code>Hal.h</code>)</div>
+    <div class="chips" style="justify-content:center;margin-top:calc(var(--u)*.6)">
+      <span>Robot</span><span>Axis</span><span>Pid</span><span>Trajectory</span><span>Kinematics</span><span>Shell</span>
+    </div>
+  </div>
+  <div class="rv" style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font:900 calc(var(--u)*1.6)/1 var(--f-display);color:var(--orange)">
+    <span>↓</span><span>↓</span><span>↓</span>
+  </div>
+  <div class="tiles rv">
+    <div class="tile"><h3>ESP32 firmware</h3><p>The robot. Real motors, encoders and switches behind the interface.</p></div>
+    <div class="tile"><h3>Unit tests on the PC</h3><p><b>54 tests.</b> Every firmware change goes through them before reaching the board.</p></div>
+    <div class="tile"><h3>PC simulator</h3><p>A simulated plant behind the same interface. The teach pendant connects to it exactly as to the robot.</p></div>
+  </div>
+  <div class="eyebrow rv" style="margin-top:calc(var(--u)*.6)"><b>Firmware tests by folder</b></div>
+  <div class="chips rv">
+    <span>integration 13</span><span>kinematics 9</span><span>parsing 7</span><span>pid 8</span><span>pointstore 5</span><span>programrunner 6</span><span>trajectory 6</span><span style="border-color:var(--orange);color:var(--orange-ink)">total 54</span>
+  </div>
+  </div>
+  <div class="foot rv" style="margin-top:auto">
+    <b>PC tools: more than 300 tests. The three programs stored on the robot were checked by reading them back, not run from the board.</b>
+    <span class="src">DIAGRAM drawn from the firmware structure (docs/GUIA_CODIGO.md) · test counts: repository</span>
+  </div>
+  <aside class="notes">El control está escrito contra una interfaz de hardware pequeña, así que el mismo C++ se compila para la placa, los tests y un simulador al que la consola se conecta igual que al robot. Los arreglos del día 13 pasaron antes por los tests. Hay 54 de firmware; los del PC son 314 recogidos, no ejecutados hoy, por eso en pantalla va «más de 300». Los programas guardados en el robot se leyeron de vuelta, no se ejecutaron desde la placa.</aside>
+</section>

@@ -1,0 +1,28 @@
+<!-- A5a · Arquitectura de alimentación. Guion: guion/03_anexos.md, A5a.
+     Esquema: assets/anexos/diagram_wiring.png = informe/report_v2/fig/diagram_wiring.png (el vigente, con MB102 y finales de J3 18/13;
+     NO diagram_electronics.png). Fuentes: informe/report_v2/annexes/e_wiring.tex (3,8 V y 2,4 V; MB102 desde el 08/12; 20 kHz y 10 bits;
+     finales ALTO en reposo; STBY a VCC), sections/01_selection.tex (el servo no funcionaba desde el pin de 5 V y caía el USB),
+     docs/PINOUT.md l.87 («No quedan pines libres útiles»). -->
+<section class="st full" data-family="Electronics and firmware" data-annex="Power architecture and pin map"
+         data-title="Power architecture">
+  <div class="eyebrow rv"><b>A5</b> · Electronics and firmware · Wiring</div>
+  <h2 class="h rv">Power architecture: 12 V for the motors, the logic from the ESP32</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/anexos/diagram_wiring.png" alt="Block diagram of the power and signal wiring: 12 V supply, ESP32 powered by USB, two TB6612 drivers, three motors, six switches and the servo">
+      <figcaption>
+        <b>As wired now: 12 V straight to the drivers; the ESP32 (USB) gives 3.3 V to logic, encoders and switches, and 5 V to the servo only.</b>
+        <span class="src">Source: report, Annex E, drawn from docs/PINOUT.md · DIAGRAM</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <ul class="list">
+        <li class="rv"><b>One supply for the motors, USB for the rest.</b> The 12 V supply only feeds the drivers; the ESP32 board, powered by USB, gives 3.3 V to the logic and sensors and 5 V to the servo.</li>
+        <li class="rv"><b>Signals.</b> Motor PWM 20 kHz, 10 bits. Switches read HIGH at rest and LOW when pressed. No useful pins are left free.</li>
+        <li class="rv"><b>STBY of both drivers is tied to VCC:</b> software can release the motors, not cut their power.</li>
+      </ul>
+      <a class="more rv" data-go="pin_map">Pin map · @A</a>
+    </div>
+  </div>
+  <aside class="notes">Los 12 voltios van directos de la fuente a los dos drivers, nunca por la placa de pruebas. La lógica y el servo se alimentan ahora desde la propia placa del ESP32, que va por USB y comparte masa con todo lo demás. Los drivers están siempre habilitados: por software solo se sueltan los motores.</aside>
+</section>

@@ -1,0 +1,28 @@
+<!-- A10a · Ganancias del PID antes y después: escalones. Guion: guion/03_anexos.md, A10.
+     Fuentes: docs/ESTADO_2026-12-13.md (tabla de escalones de J1 y Z con los tres juegos: l.264 J1 0,09/0,015/0,006, 0 %, 0,69 s;
+     l.267 Z 0,5/0,2/0,03, 6 %, 3,3-5,7 s; guardado a las 21:59), informe/report_v2/fig/figure_data.json (j1_z_step: 12,8-13,4 % y
+     3,51-3,79 s; 0,65-0,69 s; 0,53-0,60 s; 8,3-8,7 % y 2,15-2,23 s; 5,8 % y 3,31-5,74 s; 0,88-1,01 s; j3_step: 20,1 %/2,86 s y 0 %/0,85 s;
+     j3_ff board_summary: kp 0,0378, ki 0,0486, kd 0,00116 y 0,055/0,02/0,004), sections/05_curves.tex (Tabla tab:results; pie de
+     fig:j1zstep: anticipación apagada, zona muerta 0,2° y 0,1 mm; J3: banda del 2 %), docs/CALIBRACION.md §0 (J3 0,0673/0,0245/0,00489). -->
+<section style="--zf:1.45" class="st full zf" data-family="Control" data-annex="PID gains before and after: step tests"
+         data-title="PID gains before and after: step tests" data-desc="Three gain sets per joint, overshoot and settling on the robot">
+  <div class="eyebrow rv"><b>A10</b> · Control · PID tuning</div>
+  <h2 class="h rv">PID gains before and after: step tests on the robot</h2>
+  <table class="tbl">
+    <tr class="rv"><th>Joint (step)</th><th>Kp / Ki / Kd</th><th>Gain set</th><th class="n">Overshoot</th><th class="n">Settling</th></tr>
+    <tr class="rv"><td><b>J1</b> (8°)</td><td>0.0612 / 0.0419 / 0.00379</td><td class="v">from simulation</td><td class="n">13 %</td><td class="n">3.8 s</td></tr>
+    <tr class="rv"><td></td><td>0.09 / 0.015 / 0.006</td><td class="v">intermediate</td><td class="n">0 %</td><td class="n">0.69 s</td></tr>
+    <tr class="rv best"><td></td><td>0.12 / 0.01 / 0.008</td><td>stored</td><td class="n">0 %</td><td class="n">0.60 s</td></tr>
+    <tr class="rv"><td><b>Z</b> (3 mm)</td><td>0.371 / 0.919 / 0.0146</td><td class="v">from simulation</td><td class="n">8 %</td><td class="n">2.2 s</td></tr>
+    <tr class="rv"><td></td><td>0.5 / 0.2 / 0.03</td><td class="v">intermediate</td><td class="n">6 %</td><td class="n">3.3–5.7 s</td></tr>
+    <tr class="rv best"><td></td><td>0.8 / 0.1 / 0.03</td><td>stored</td><td class="n">0 %</td><td class="n">1.0 s</td></tr>
+    <tr class="rv"><td><b>J3</b> (8°)</td><td>0.0378 / 0.0486 / 0.00116</td><td class="v">from simulation</td><td class="n">20 %</td><td class="n">2.9 s</td></tr>
+    <tr class="rv best"><td></td><td>0.055 / 0.02 / 0.004</td><td>stored (as 0.0673 / 0.0245 / 0.00489 after rescaling)</td><td class="n">0 %</td><td class="n">0.85 s</td></tr>
+  </table>
+  <p class="lead rv" style="font-size:calc(var(--u)*1.4);margin-top:calc(var(--u)*.5)"><b>In all three, less integral and more proportional and derivative action.</b> Feedforward switched off in the J1 and Z steps; settling = time to stay inside the dead band (0.2°, 0.1 mm; 2 % band for J3).</p>
+  <div class="foot rv" style="margin-top:auto">
+    <span class="src">Source: robot (J1, Z: duty limit 0.95, logs in escalones/; J3: duty limit 0.35, gains per provisional degree) · MEASURED</span>
+    <div class="mores"><a class="more" data-go="gains_steps">Step responses · @A</a><a class="more" data-go="gains_ramps">J1 ramps · @A</a></div>
+  </div>
+  <aside class="notes">En los tres ejes la simulación daba demasiada acción integral. Con menos integral y más proporcional y derivativa, llegan sin sobrepaso en un segundo o menos. Con las ganancias nuevas de J1 y Z se hizo el apilado; el seguimiento y la prueba de tres ejes son anteriores. Las de J3 están tecleadas por grado provisional, y sus escalones se hicieron con el PWM limitado a 0,35; los de J1 y Z, a 0,95.</aside>
+</section>

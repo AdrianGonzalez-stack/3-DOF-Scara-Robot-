@@ -1,0 +1,26 @@
+<!-- CHARLA 3 · guion/01_principal.md §3. Fuentes: componentes: informe/report_v2/sections/01 l.34–47 (tab:components);
+     1:270 confirmado: sections/01 l.7–8, sections/03 l.9–10; J3 con dos canales en paralelo: sections/01 l.38–39;
+     alimentación (12 V a los drivers, MB102 3,3 V y 5 V, USB): annexes/e_wiring.tex l.4–7.
+     Figura: informe/report_v2/fig/diagram_wiring.png (el vigente; NO diagram_electronics.png). -->
+<section class="st full" data-title="Electronics · as wired">
+  <div class="eyebrow rv"><b>03</b> · Electronics</div>
+  <h2 class="h rv">One motor model, two drivers, two supplies</h2>
+  <div class="side even">
+    <figure class="fig rv">
+      <img src="assets/charla/diagram_wiring.png" alt="Power and signal wiring diagram">
+      <figcaption><span class="src">DIAGRAM drawn from docs/PINOUT.md, as wired now.</span></figcaption>
+    </figure>
+    <div class="txt" style="zoom:1.25">
+      <table class="tbl rv">
+        <tr><th>Component</th><th>Role</th></tr>
+        <tr><td><b>3 × JGB37-520</b>, 12 V, 1:270, Hall encoder</td><td class="v">the three joints; one model, one driver type</td></tr>
+        <tr><td><b>ESP32-WROOM-32</b> board</td><td class="v">control; counts the encoders in hardware</td></tr>
+        <tr><td><b>2 × TB6612FNG</b></td><td class="v">H-bridges; J3 uses two channels in parallel</td></tr>
+        <tr><td><b>12 V supply</b> + USB</td><td class="v">12 V for the motors; the ESP32 gives 3.3 V to logic and sensors, 5 V to the servo</td></tr>
+        <tr><td><b>6 limit switches</b>, SG90 servo</td><td class="v">homing references; gripper</td></tr>
+      </table>
+      <a class="more rv" data-go="a5">Power and pin map · @A</a>
+    </div>
+  </div>
+  <aside class="notes">La electrónica es corta a propósito. Los tres ejes llevan el mismo motorreductor con encoder: un solo tipo de driver y un solo juego de parámetros. El ESP32 cuenta los encoders por hardware. Los doce voltios van directos a los drivers; la lógica, los sensores y el servo salen de la placa del ESP32, que va por USB. Seis finales de carrera, dos por eje, dan la referencia. El PC se conecta por USB.</aside>
+</section>

@@ -1,0 +1,21 @@
+# Valores del hardware que NO están en el CAD (se editan a mano tras medir; docs/RUNBOOK_MEDIDAS.md §2–3).
+#
+# Cadena: este archivo -> pc/cad_tools/export_geometry.py -> pc/config/geometry.yaml (generado)
+#         -> a mano: firmware/include/geometry.h (HW_ENCODER_CPR, HW_GEARBOX_RATIO, HW_SCREW_LEAD;
+#            pc/tests/test_coherence.py comprueba que coinciden) y pc/config/plant.yaml (cpr, gear_ratio, lead_mm).
+# Tras `cal` el firmware usa las cuentas por unidad MEDIDAS (cpu), así que estos valores nominales solo cambian el
+# punto de partida antes de calibrar y el simulador.
+# estado: "PENDING:t07" mientras sea un EJEMPLO; "medido <fecha> (<prueba>)" cuando salga de una medida.
+
+encoder_cpr:
+  valor: 44.0
+  estado: "PENDING:t07"
+  nota: "cuentas x4 por vuelta del eje del MOTOR (11 PPR típicos); t02 'r' da las cuentas por vuelta de salida"
+gearbox_ratio:
+  valor: 30.0
+  estado: "PENDING:t07"
+  nota: "reducción del JGB37-520 (EJEMPLO 1:30) = cuentas por vuelta de salida / encoder_cpr"
+screw_lead:
+  valor: 8.0
+  estado: "PENDING:t07"
+  nota: "avance del husillo de J2 en mm/vuelta (TR8x8 = 8, TR8x2 = 2; Z no cae con el motor libre -> TR8x2)"

@@ -1,0 +1,37 @@
+\clearpage
+\section{Use of AI tools}\label{anx:ai}
+
+\begin{quote}\small\itshape
+Draft written from what the project folder shows (\PENDING{ai-review}). The team must check every sentence, complete
+the gaps and delete this note before delivery.
+\end{quote}
+
+We used \textbf{Claude Code} (Anthropic), an AI coding assistant that reads and writes files in the project folder and
+runs commands, during the whole project. The folder keeps traces of it: session notes with instructions written for the
+assistant, scripts it was allowed to run, and the change logs of each work session.
+
+\paragraph{What the assistant produced, under our instructions.}
+\begin{itemize}
+\item most of the firmware source code (control loop, PID, kinematics, trajectories, homing, safety supervisor,
+  protocol) and its unit tests;
+\item the PC tools: teach pendant, simulators, digital twin and test scripts;
+\item the analysis scripts that generate the tables and figures of this report (identification, PID comparison, Z
+  measurements, simulations of the task);
+\item the scripts that extract the geometry from the STEP export, check the CAD and generate the drawings and the wiring
+  documents;
+\item the internal documentation and the first drafts of this report, of the presentation and of the demo script.
+\end{itemize}
+
+\paragraph{What the team did.} \PENDING{ai-review}: for example, the requirements and design decisions recorded in the
+decision log, the CAD in Solid Edge, buying and printing the parts, the assembly and wiring, running the hardware tests,
+and reviewing and correcting the generated code and text.
+
+\paragraph{How we checked it.} The geometry, the controller parameters, the generated tables and the measured Z speeds are
+read by scripts from the CAD export, the firmware, the logs and the simulation outputs. The descriptions of the design
+changes and of the hardware sessions (for example Tables~\ref{tab:iterations} and~\ref{tab:sensors} and the voltage
+readings) were written from our decision log and session notes. Each figure states where its data come from. The code is
+covered by automated tests, and the hardware tests are run by the team on the real robot.
+\PENDING{ai-review}: add how each member reviewed the code they present.
+
+\paragraph{Limits.} The assistant cannot see or touch the robot. The results that need hardware (calibration, homing
+repeatability, real PID curves, the stacking task) are marked as pending in this report until we measure them ourselves.

@@ -1,0 +1,22 @@
+\section*{Introduction}\label{sec:intro}
+\addcontentsline{toc}{section}{Introduction}
+
+The assignment asks for a low-cost arm with at least three degrees of freedom, two of them in closed loop with DC
+motors (no steppers or servos), homing because the encoders are relative, a PID written by the group, a budget of
+150--180\,\euro{} and one task: stacking cubes. We built a \textbf{SCARA R-P-R} arm (Figure~\ref{fig:robot}): J1 turns
+the base, J2 is a vertical lead-screw axis (Z) and J3 is the elbow; a rack-and-pinion gripper is driven by an SG90
+servo. The three main joints are identical DC gearmotors with encoders, so the robot has \emph{three} closed-loop DC
+axes, one more than required. An ESP32 runs our own PID with feedforward at 200\,Hz, the kinematics, the homing and the
+safety checks; a PC teach pendant commands it over a text protocol.
+
+\begin{figure}[htbp]\centering
+\includegraphics[height=5.8cm]{render_robot_iso}\hspace{0.06\linewidth}%
+\includegraphics[height=5.8cm]{render_robot_iso_rear}
+\caption{The robot: final CAD assembly seen from the arm side (left) and from the opposite side, with the J1 actuator and
+its two limit switches (right). A photograph of the built robot is on the cover. \src{Source: CAD renders.}}\label{fig:robot}
+\end{figure}
+
+The report follows the five points of the assignment: component selection (Section~\ref{sec:selection}), CAD work
+(\ref{sec:cad}), sensors (\ref{sec:sensors}), PID tuning (\ref{sec:pid}) and response curves (\ref{sec:curves}), then
+the extras and the stacking task. Every number given as measured comes from the logs or the session notes of the robot; the annexes hold the
+full budget, drawings, the simulation study of the PID, more curves, the wiring and the repository map.

@@ -1,0 +1,24 @@
+<!-- A8b · Desplazamiento del cero entre homings consecutivos. Guion: guion/03_anexos.md, A8b.
+     Fuente: docs/imagenes_2026-12-13/graficas/numeros_homing.json (j1: 0, 0, 0, 0,0398, 0,0099; j3: −0,0202, 0,0303, −0,0404, 0, −0,0101;
+     z_low: 3,0646, −1,4047, −1,2593, 3,1495, −2,1744; z_up: 0,1993, 0,0189, −0,1993, 0,1441, −0,0525, 0,0195; máximos 0,04° / 0,04° /
+     3,15 mm / 0,20 mm). El registro tiene seis home all; la primera pasada se deja fuera (first_run_left_out), como en el informe. -->
+<section style="--zf:1.4" class="st full zf" data-title="Zero shift between consecutive homings">
+  <div class="eyebrow rv"><b>A8b</b> · Calibration and homing · Homing</div>
+  <h2 class="h rv">Zero shift between consecutive homings, run by run</h2>
+  <table class="tbl" style="font-size:calc(var(--u)*1.35)">
+    <tr class="rv"><th>Axis and home switch</th><th class="n">Runs</th><th style="padding-left:calc(var(--u)*2)">Zero shifts</th><th class="n">Largest</th></tr>
+    <tr class="rv"><td><b>J1</b>, start switch</td><td class="n">5</td><td style="padding-left:calc(var(--u)*2)">0.00, 0.00, 0.00, 0.04, 0.01°</td><td class="n">0.04°</td></tr>
+    <tr class="rv"><td><b>J3</b>, start switch</td><td class="n">5</td><td style="padding-left:calc(var(--u)*2)">−0.02, 0.03, −0.04, 0.00, −0.01°</td><td class="n">0.04°</td></tr>
+    <tr class="rv"><td><b>Z</b>, bottom switch (before)</td><td class="n">5</td><td style="padding-left:calc(var(--u)*2)">3.06, −1.40, −1.26, 3.15, −2.17 mm</td><td class="n">3.15 mm</td></tr>
+    <tr class="rv best"><td>Z, top switch (now)</td><td class="n">6</td><td style="padding-left:calc(var(--u)*2)">0.20, 0.02, −0.20, 0.14, −0.05, 0.02 mm</td><td class="n">0.20 mm</td></tr>
+  </table>
+  <ul class="list" style="margin-top:calc(var(--u)*.8)">
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>Same encoder, different switch:</b> the top switch of Z repeats far better than the bottom one, so Z homes on the top switch.</li>
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>The shift is what the firmware reports at each homing,</b> relative to the previous zero; it is not an external measurement.</li>
+    <li class="rv" style="font-size:calc(var(--u)*1.35)"><b>J1 and J3:</b> five consecutive <code>home all</code>. <b>Z, top switch:</b> six <code>home j2</code> from the rest height.</li>
+  </ul>
+  <div class="foot rv" style="margin-top:auto">
+    <span class="src">Source: robot; logs home_all_repetibilidad.log and home_j2_arriba_repetibilidad.log · MEASURED</span>
+  </div>
+  <aside class="notes">Cinco home all seguidos: J1 y J3 repiten cuatro centésimas de grado. Z, con el final inferior, se movía hasta 3 milímetros; con el superior, seis homings dan como mucho 0,2. El desplazamiento es el que informa el firmware en cada homing respecto del cero anterior.</aside>
+</section>

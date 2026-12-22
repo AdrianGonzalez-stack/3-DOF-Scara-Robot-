@@ -1,0 +1,22 @@
+<!-- A14b · Task points (tabla). Guion: guion/03_anexos.md, A14. Estilos: a11_ff_terms.html. -->
+<section style="--zf:1.1" class="st full zf x2" data-title="Task points">
+  <div class="eyebrow rv"><b>A14b</b> · Kinematics · the four points of the task</div>
+  <h2 class="h rv">Task points: joint angles, model and encoders</h2>
+  <!-- Ángulos: datos/raw/2026-12-13_pruebas/puntos_y_programas.log («p list», 22:22:09) y docs/mapa_mesa/casillas.csv (A4, B5, C6, F3;
+       A3 85.52°, B4 81.62°). Punta: docs/imagenes_2026-12-13/graficas/numeros_apilado.json, tip_at_grip:
+       cogida3 −349.47, −101.46 · cogida2 −300.73, −148.89 · cogida1 −250.36, −199.29 · pila −200.13…−200.72, 199.32…199.36.
+       Límite medido de J3 +76.9°: HECHOS.md. -->
+  <table class="tbl t2">
+    <tr class="rv"><th>Point</th><th class="n">J1</th><th class="n">Z</th><th class="n">J3</th><th class="n">x, y (model)</th><th class="n">Tip from the encoders, gripping / releasing</th></tr>
+    <tr class="rv"><td><b>Pick 1</b> <span class="src">· cell A4</span></td><td class="n">186.39°</td><td class="n">25 mm</td><td class="n">67.53°</td><td class="n">−250, −200 mm</td><td class="n">−250.4, −199.3 mm</td></tr>
+    <tr class="rv"><td><b>Pick 2</b> <span class="src">· cell B5</span></td><td class="n">178.40°</td><td class="n">25 mm</td><td class="n">58.84°</td><td class="n">−300, −150 mm</td><td class="n">−300.7, −148.9 mm</td></tr>
+    <tr class="rv"><td><b>Pick 3</b> <span class="src">· cell C6</span></td><td class="n">177.70°</td><td class="n">25 mm</td><td class="n">38.03°</td><td class="n">−350, −100 mm</td><td class="n">−349.5, −101.5 mm</td></tr>
+    <tr class="rv"><td><b>Pile</b> <span class="src">· cell F3</span></td><td class="n">175.69°</td><td class="n">25, 50, 75 mm</td><td class="n">−85.52°</td><td class="n">−200, +200 mm</td><td class="n">−200.1 to −200.7, 199.3 to 199.4 mm</td></tr>
+  </table>
+  <p class="x2-note rv">The robot went to the nominal joint angles of four cells of the table map and the cube supports were placed underneath. Two of the cells first designed needed J3 at 85.5° and 81.6°, beyond the measured limit of +76.9°. Model and encoders differ by at most 1.5 mm.</p>
+  <div class="foot end rv">
+    <b>Positions are those of the kinematic model and of the encoders, not an external measurement.</b>
+    <span class="src">Source: puntos_y_programas.log, stacking log, docs/mapa_mesa/casillas.csv · MEASURED (encoders) + model</span>
+  </div>
+  <aside class="notes">Los puntos no se enseñaron a mano: el robot fue a los ángulos nominales de cuatro casillas del mapa y debajo se colocaron los soportes. De las casillas diseñadas al principio, dos pedían J3 más allá de su recorrido medido, por eso se usaron A4, B5, C6 y F3. La última columna es la cinemática directa de los encoders en el momento de coger y soltar: no hay medida exterior.</aside>
+</section>

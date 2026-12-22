@@ -1,0 +1,95 @@
+\clearpage
+\section{Additional response curves}\label{anx:curves}
+
+All figures of this annex are measurements on the robot, drawn from the raw logs of the sessions by the same script as
+those of Section~\ref{sec:curves}. Figures~\ref{fig:zmoves} and~\ref{fig:j1ff} were recorded with the PID gains of the
+simulation study, before the gains tuned on the robot were stored.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth]{annex_z_moves}
+\caption{Z in closed loop: three moves (to 70, 20 and 45\,mm) at 3.6\,mm/s, the first setting of the profile. Maximum
+error 0.28\,mm, mean 0.09\,mm. The duty needed is higher going up (about 0.84) than going down (about 0.78).
+\src{Source: measured on the robot; log \file{z_lazo_cerrado.log}.}}\label{fig:zmoves}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth]{annex_j1_feedforward}
+\caption{J1, same ramps with the first feedforward (top) and the final one (bottom). With the first one the duty
+stays near 0.8 during the ramp and the joint lags by up to 2.9$^\circ$; the final setting keeps the error below
+0.7$^\circ$.
+\src{Source: measured on the robot; logs \file{j1_lazo_cerrado.log} and \file{j1_lazo_cerrado_kv0.022.log}.}}\label{fig:j1ff}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth]{annex_j1_pid}
+\caption{J1, same ramps with the PID gains of the simulation (top) and with the gains tuned on the robot (bottom), Z
+raised to 230\,mm and the gripper mounted; the feedforward is the final one in both. The tuned gains were stored in
+the robot after this test.
+\src{Source: measured on the robot; files \file{j1_ajuste/z230_sim.csv} and \file{j1_ajuste/z230_kp12.csv}.}}\label{fig:j1pid}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\linewidth]{annex_stacking}
+\caption{The stacking run at 100\,\% speed (Section~\ref{sec:task}): reference and position of the three joints.
+Each cube is one joint move to the pick, short Z-only segments to take it, one joint move to the pile and Z-only
+segments to release it. It was made with the PID gains of J1 and Z tuned on the robot; maximum errors
+0.38$^\circ$, 0.37\,mm and 1.5$^\circ$.
+\src{Source: measured on the robot; stacking log.}}\label{fig:stacking}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.49\linewidth]{photo_stacking}\hfill
+\includegraphics[width=0.49\linewidth]{photo_pile}\\[4pt]
+\includegraphics[width=0.49\linewidth]{photo_pile_cubes}
+\caption{The stacking task on the robot: the arm placing a cube on the pile, with the three empty cube supports
+in front (top left); the gripper releasing the third cube (top right); detail of the gripper on the pile (bottom).
+\src{Source: photographs; background and table retouched with AI (Gemini), robot and cubes unchanged.}}\label{fig:stackphotos}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Points of the task. The $x$, $y$ values are those of the kinematic model for these angles, not measured on the
+table. \src{Source: \file{scripts/consola/apilar.py}; log \file{puntos_ensenados.log}.}}\label{tab:points}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Point & J1 & Z & J3 & $x$, $y$ (model) & Release height \\\midrule
+Pick 1 & 186.39$^\circ$ & 25\,mm & 67.53$^\circ$ & $-250$, $-200$\,mm & 75\,mm (third cube) \\
+Pick 2 & 178.40$^\circ$ & 25\,mm & 58.84$^\circ$ & $-300$, $-150$\,mm & 50\,mm (second) \\
+Pick 3 & 177.70$^\circ$ & 25\,mm & 38.03$^\circ$ & $-350$, $-100$\,mm & 25\,mm (first) \\
+Pile & 175.69$^\circ$ & 25\,mm & $-85.52^\circ$ & $-200$, $+200$\,mm & \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{annex_j3_profile}
+\caption{J3, three trapezoidal moves of 45$^\circ$ at 49\,$^\circ$/s and 490\,$^\circ$/s$^2$ with the final gains, while
+Z runs at duty 0.95. Each move takes about 1\,s; the error stays below 1.4$^\circ$ during the move and is
+0.4--0.6$^\circ$ when the record ends. \src{Source: measured on the robot; log \file{j3_ajuste/07_rampas.log};
+angles rescaled to real degrees.}}\label{fig:j3profile}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth]{annex_j3_speeds}
+\caption{J3, sine references of increasing peak speed with the final feedforward (with and without Z moving). The error
+stays near 0.4--0.5$^\circ$ up to 57\,$^\circ$/s, but from about 49\,$^\circ$/s the duty reaches the 0.95 limit, which
+is why the profile speed was set to 49\,$^\circ$/s. \src{Source: measured on the robot; log
+\file{j3_ajuste/06_velocidades.log}; angles rescaled to real degrees.}}\label{fig:j3speeds}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Open-loop speed of Z at constant duty. \src{Source: measured on the robot; log
+\file{z_velocidades.log}; end-to-end runs: \file{z_final_a_final_095_b.log}.}}\label{tab:zspeed}
+\begin{tabular}{@{}lccccc@{}}\toprule
+PWM duty & 0.45 & 0.55 & 0.65 & 0.80 & 0.95 \\\midrule
+Up [mm/s] & 1.85 & 2.30 & 2.73 & 3.42 & 4.07 \\
+Down [mm/s] & 1.96 & 2.45 & 2.92 & 3.69 & 4.46 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\linewidth]{annex_movel}
+\caption{Straight-line demonstration: the longest line that fits inside the joint limits (363\,mm, from A to B and
+back) with the Cartesian move \texttt{movel} and with a joint move between the same ends. The tip stays within 2.9\,mm
+of the line with \texttt{movel} and leaves it by 60\,mm with the joint move, which is ten times faster. The tip
+position is computed from the encoders, not measured from outside.
+\src{Source: measured on the robot; straight-line demo log; drawn by
+\file{docs/imagenes_2026-12-13/graficas/scripts/g_movel.py}.}}\label{fig:movel}
+\end{figure}

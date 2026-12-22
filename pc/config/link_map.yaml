@@ -1,0 +1,871 @@
+descripcion: Mapa de eslabones generado por pc/cad_tools/link_map.py a partir del STEP. Revisar las piezas de confianza baja.
+grupos:
+- base
+- j1
+- j2
+- j3
+- gripper
+ejes:
+  J1:
+    tipo: rotacion
+    eje:
+    - 0
+    - 0
+    - 1
+    punto:
+    - 5.440293064388088e-15
+    - -4.880274329699624e-15
+    - 0.0
+    mueve:
+    - j1
+    - j2
+    - j3
+    - gripper
+  J2:
+    tipo: prismatico
+    eje:
+    - 0
+    - 0
+    - 1
+    mueve:
+    - j2
+    - j3
+    - gripper
+  J3:
+    tipo: rotacion
+    eje:
+    - 0
+    - 0
+    - 1
+    punto:
+    - -192.0599407766
+    - 55.79407808169795
+    - 0.0
+    mueve:
+    - j3
+    - gripper
+  pose_cad:
+    theta1_deg: 163.8012359911653
+    d2_mm: 186.96692657470703
+    theta3_deg: 51.00758641317228
+piezas:
+  SCARA_final/PlatoBase#1:
+    group: base
+    confidence: media
+    reason: plato fijo entre los dos rodamientos axiales de J1
+  SCARA_final/PlatoInferior_Base#1:
+    group: j1
+    confidence: media
+    reason: plato inferior que aprieta los rodamientos; gira con la corona
+  SCARA_final/RodAxial_104x80mm#1:
+    group: base
+    confidence: baja
+    reason: rodamiento axial de J1 (una pista fija y otra giratoria)
+  SCARA_final/RodAxial_104x80mm#2:
+    group: base
+    confidence: baja
+    reason: rodamiento axial de J1 (una pista fija y otra giratoria)
+  SCARA_final/Rod_22x8mm#1:
+    group: j2
+    confidence: alta
+    reason: rodamientos radiales del eje de J3 en el codo
+  SCARA_final/Rod_22x8mm#2:
+    group: j2
+    confidence: alta
+    reason: rodamientos radiales del eje de J3 en el codo
+  SCARA_final/Barra_150mm#1:
+    group: j3
+    confidence: baja
+    reason: eje de J3 (puede ir fijo al antebrazo o al codo)
+  SCARA_final/Base#1:
+    group: base
+    confidence: alta
+    reason: carcasa de la base apoyada en el suelo (z mín. = -68 mm)
+  SCARA_final/Columna#1:
+    group: j1
+    confidence: alta
+    reason: varillas guía de Z (r = 50 mm), giran con J1
+  SCARA_final/Columna#2:
+    group: j1
+    confidence: alta
+    reason: varillas guía de Z (r = 50 mm), giran con J1
+  SCARA_final/Columna#3:
+    group: j1
+    confidence: alta
+    reason: varillas guía de Z (r = 50 mm), giran con J1
+  SCARA_final/Columna#4:
+    group: j1
+    confidence: alta
+    reason: varillas guía de Z (r = 50 mm), giran con J1
+  SCARA_final/RodAxial_42x25mm#1:
+    group: j2
+    confidence: media
+    reason: rodamientos axiales de J3 (pista fija en el codo)
+  SCARA_final/Pinion_Base#1:
+    group: base
+    confidence: alta
+    reason: piñón de J1 en el eje del motor fijo (x = 85 mm)
+  SCARA_final/Codo#1:
+    group: j2
+    confidence: alta
+    reason: cuerpo del codo (carro Z)
+  SCARA_final/acoplador#1:
+    group: j1
+    confidence: alta
+    reason: acoplamiento motor Z - husillo
+  SCARA_final/Tornillo_sin_fin#1:
+    group: j1
+    confidence: alta
+    reason: husillo de Z (gira sobre sí mismo, va montado en J1)
+  SCARA_final/LimiteSuperoior#1:
+    group: j1
+    confidence: alta
+    reason: placa superior que une las columnas
+  SCARA_final/motor_dc#1:
+    group: j1
+    confidence: media
+    reason: motor de Z bajo el husillo; gira con J1 (cable con torsión)
+  SCARA_final/antebrazo#1:
+    group: j3
+    confidence: alta
+    reason: antebrazo
+  SCARA_final/SoporteMotor#1:
+    group: j1
+    confidence: media
+    reason: soporte del motor de Z
+  SCARA_final/RodAxial_42x25mm#2:
+    group: j2
+    confidence: media
+    reason: rodamientos axiales de J3 (pista fija en el codo)
+  SCARA_final/Polea44mm#1:
+    group: j3
+    confidence: alta
+    reason: polea conducida de 44 mm, solidaria al antebrazo
+  SCARA_final/Polea_16mm#1:
+    group: j2
+    confidence: alta
+    reason: polea motriz de 16 mm en el motor de J3
+  SCARA_final/motor_dc#2:
+    group: j2
+    confidence: alta
+    reason: motor de J3 colgado del codo
+  SCARA_final/SoporteMotor#2:
+    group: j2
+    confidence: alta
+    reason: soporte del motor de J3
+  SCARA_final/PlatoSuperior_Base_0#1:
+    group: j1
+    confidence: alta
+    reason: corona de 64 dientes solidaria al giro de J1
+  SCARA_final/Cobertura_Codo#1:
+    group: j2
+    confidence: alta
+    reason: cubierta del codo
+  SCARA_final/Codo_superior#1:
+    group: j2
+    confidence: alta
+    reason: tapa superior del codo
+  SCARA_final/motor_dc#3:
+    group: base
+    confidence: alta
+    reason: motor de J1, fijo en la base junto al piñón
+  SCARA_final/SoporteMotor#3:
+    group: base
+    confidence: alta
+    reason: soporte del motor de J1
+  SCARA_final/Rod_22x8mm#3:
+    group: j1
+    confidence: alta
+    reason: rodamiento superior del husillo en la placa superior
+  SCARA_final/fin_carrera_soporte_superior#1:
+    group: j1
+    confidence: alta
+    reason: soporte del final de Z arriba
+  SCARA_final/FinalCarrera#1:
+    group: j3
+    confidence: alta
+    reason: 'finales de J3 (inicio/fin): apoyados en el antebrazo (distancia 0), su palanca toca el codo'
+  SCARA_final/FinalCarrera#2:
+    group: j3
+    confidence: alta
+    reason: 'finales de J3 (inicio/fin): apoyados en el antebrazo (distancia 0), su palanca toca el codo'
+  SCARA_final/FinalCarrera#3:
+    group: j1
+    confidence: media
+    reason: final de Z abajo (home) sobre la corona
+  SCARA_final/FinalCarrera#4:
+    group: j1
+    confidence: media
+    reason: final de Z arriba bajo la placa superior
+  SCARA_final/Tapa_Base_mitad_A#1:
+    group: base
+    confidence: alta
+    reason: tapa de la base (fija), dos mitades impresas
+  SCARA_final/Tapa_Base_mitad_B#1:
+    group: base
+    confidence: alta
+    reason: tapa de la base (fija), dos mitades impresas
+  SCARA_final/Accionador_J1#1:
+    group: j1
+    confidence: alta
+    reason: accionador de faldón de los finales de J1, gira con la corona
+  SCARA_final/FinalCarrera#5:
+    group: base
+    confidence: alta
+    reason: finales de J1 (inicio/fin) en las peanas de la tapa
+  SCARA_final/FinalCarrera#6:
+    group: base
+    confidence: alta
+    reason: finales de J1 (inicio/fin) en las peanas de la tapa
+  SCARA_final/Tensor_Soporte_superior#1:
+    group: j2
+    confidence: alta
+    reason: tensor de la correa de J3, fijo al codo
+  SCARA_final/Tensor_Soporte_inferior#1:
+    group: j2
+    confidence: alta
+    reason: tensor de la correa de J3, fijo al codo
+  SCARA_final/Tensor_Buje_O#1:
+    group: j2
+    confidence: alta
+    reason: tensor de la correa de J3, fijo al codo
+  SCARA_final/Tensor_Anillo_O#1:
+    group: j2
+    confidence: alta
+    reason: tensor de la correa de J3, fijo al codo
+  SCARA_final/Tensor_Buje_I#1:
+    group: j2
+    confidence: alta
+    reason: tensor de la correa de J3, fijo al codo
+  SCARA_final/Tensor_Anillo_I#1:
+    group: j2
+    confidence: alta
+    reason: tensor de la correa de J3, fijo al codo
+  SCARA_final/Rod_22x8mm#4:
+    group: j2
+    confidence: alta
+    reason: rodillos del tensor de J3, fijos al codo
+  SCARA_final/Rod_22x8mm#5:
+    group: j2
+    confidence: alta
+    reason: rodillos del tensor de J3, fijos al codo
+  SCARA_final/Correa_J3#1:
+    group: j2
+    confidence: alta
+    reason: correa de J3 entre la polea motriz, el tensor y la polea conducida
+  SCARA_final/Torn_base_ISO4762M5x16_1#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M5x16_2#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M5x16_3#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M5x16_4#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_j1_ISO4762M5x20_5#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Tuer_j1_ISO4032M5_1#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M5x20_6#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Tuer_j1_ISO4032M5_2#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M5x20_7#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Tuer_j1_ISO4032M5_3#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M5x20_8#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Tuer_j1_ISO4032M5_4#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M3x10_9#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Tuer_j1_ISO4032M3_5#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M3x10_10#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Tuer_j1_ISO4032M3_6#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M3x12_11#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Tuer_j1_ISO4032M3_7#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M3x12_12#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Tuer_j1_ISO4032M3_8#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_base_ISO10642M6x20_13#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M6_9#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO10642M6x20_14#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M6_10#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M3x16_15#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M3_11#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M3x16_16#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M3_12#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M3x16_17#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M3_13#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M3x16_18#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M3_14#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO10642M6x20_19#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M6_15#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO10642M6x20_20#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M6_16#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_j2_ISO4762M3x10_21#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M3_17#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M3x10_22#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M3_18#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M3x10_23#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M3_19#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M3x10_24#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M3_20#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M5x90_25#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M5_21#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M5x90_26#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M5_22#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M5x90_27#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M5_23#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M5x90_28#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M5_24#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M4x15_29#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M4_25#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M4x15_30#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M4_26#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M4x10_31#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M4_27#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M4x10_32#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M4_28#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j3_ISO4762M4x25_33#1:
+    group: j3
+    confidence: alta
+    reason: tornillería del antebrazo
+  SCARA_final/Tuer_j3_ISO4032M4_29#1:
+    group: j3
+    confidence: alta
+    reason: tornillería del antebrazo
+  SCARA_final/Torn_j3_ISO4762M4x25_34#1:
+    group: j3
+    confidence: alta
+    reason: tornillería del antebrazo
+  SCARA_final/Tuer_j3_ISO4032M4_30#1:
+    group: j3
+    confidence: alta
+    reason: tornillería del antebrazo
+  SCARA_final/Torn_j3_ISO4762M4x25_35#1:
+    group: j3
+    confidence: alta
+    reason: tornillería del antebrazo
+  SCARA_final/Tuer_j3_ISO4032M4_31#1:
+    group: j3
+    confidence: alta
+    reason: tornillería del antebrazo
+  SCARA_final/Torn_j3_ISO4762M4x25_36#1:
+    group: j3
+    confidence: alta
+    reason: tornillería del antebrazo
+  SCARA_final/Tuer_j3_ISO4032M4_32#1:
+    group: j3
+    confidence: alta
+    reason: tornillería del antebrazo
+  SCARA_final/Torn_j1_ISO4762M3x6_37#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M3x6_38#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M3x6_39#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M3x6_40#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M3x6_41#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M3x6_42#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j2_ISO4762M3x6_43#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M3x6_44#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M3x6_45#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M3x6_46#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M3x6_47#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M3x6_48#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j1_ISO4762M4x12_49#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Tuer_j1_ISO4032M4_33#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M4x12_50#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Tuer_j1_ISO4032M4_34#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j2_ISO4762M4x15_51#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M4_35#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M4x15_52#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M4_36#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_base_ISO4762M3x6_53#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M3x6_54#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M3x6_55#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M3x6_56#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M3x6_57#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M3x6_58#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_j1_ISO4762M4x12_59#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Tuer_j1_ISO4032M4_37#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_j1_ISO4762M4x12_60#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Tuer_j1_ISO4032M4_38#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_base_ISO4762M3x8_61#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M3_39#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M3x8_62#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M3_40#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_j1_ISO4762M3x30_63#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Tuer_j1_ISO4032M3_41#1:
+    group: j1
+    confidence: alta
+    reason: tornillería de la columna
+  SCARA_final/Torn_base_ISO4762M3x10_64#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M3_42#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M3x10_65#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M3_43#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M3x10_66#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M3_44#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_base_ISO4762M3x10_67#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Tuer_base_ISO4032M3_45#1:
+    group: base
+    confidence: alta
+    reason: tornillería de la base
+  SCARA_final/Torn_gripper_ISO4762M3x10_68#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Tuer_gripper_ISO4032M3_46#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Torn_gripper_ISO4762M3x10_69#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Tuer_gripper_ISO4032M3_47#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Torn_gripper_ISO4762M3x10_70#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Tuer_gripper_ISO4032M3_48#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Torn_gripper_ISO4762M3x10_71#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Tuer_gripper_ISO4032M3_49#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Torn_gripper_ISO4762M3x10_72#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Tuer_gripper_ISO4032M3_50#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Torn_gripper_ISO4762M3x10_73#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Tuer_gripper_ISO4032M3_51#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Torn_gripper_ISO4762M3x10_74#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Tuer_gripper_ISO4032M3_52#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Torn_gripper_ISO4762M3x10_75#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Tuer_gripper_ISO4032M3_53#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Torn_gripper_ISO4762M3x10_76#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Tuer_gripper_ISO4032M3_54#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Torn_gripper_ISO4762M3x10_77#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Tuer_gripper_ISO4032M3_55#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Torn_gripper_ISO4762M3x10_78#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Tuer_gripper_ISO4032M3_56#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Torn_gripper_ISO4762M3x10_79#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Tuer_gripper_ISO4032M3_57#1:
+    group: gripper
+    confidence: alta
+    reason: tornillería de la pinza
+  SCARA_final/Aran_j2_ISO7089M4_1#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M4x30_80#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Aran_j2_ISO7089M4_2#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M4_58#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Aran_j2_ISO7089M4_3#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Torn_j2_ISO4762M4x30_81#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Aran_j2_ISO7089M4_4#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/Tuer_j2_ISO4032M4_59#1:
+    group: j2
+    confidence: alta
+    reason: tornillería del codo
+  SCARA_final/pinza_v2#1/Carcasa_v2#1:
+    group: gripper
+    confidence: alta
+    reason: cuerpo de la pinza v2
+  SCARA_final/pinza_v2#1/Tapa_pinza_v2#1:
+    group: gripper
+    confidence: alta
+    reason: cuerpo de la pinza v2
+  SCARA_final/pinza_v2#1/Pinon_v2#1:
+    group: gripper
+    confidence: alta
+    reason: cuerpo de la pinza v2
+  SCARA_final/pinza_v2#1/Cremallera_v2#1:
+    group: gripper
+    confidence: alta
+    reason: cremallera/mordaza de la pinza v2 (móvil al abrir/cerrar)
+  SCARA_final/pinza_v2#1/Cremallera_v2#2:
+    group: gripper
+    confidence: alta
+    reason: cremallera/mordaza de la pinza v2 (móvil al abrir/cerrar)
+  SCARA_final/pinza_v2#1/Mordaza_v2#1:
+    group: gripper
+    confidence: alta
+    reason: cremallera/mordaza de la pinza v2 (móvil al abrir/cerrar)
+  SCARA_final/pinza_v2#1/Mordaza_v2#2:
+    group: gripper
+    confidence: alta
+    reason: cremallera/mordaza de la pinza v2 (móvil al abrir/cerrar)
+  SCARA_final/pinza_v2#1/Brazo_SG90#1:
+    group: gripper
+    confidence: alta
+    reason: brazo en cruz del SG90, encajado en el piñón v2.2 (gira con él)
+  SCARA_final/pinza_v2#1/Servomotor#1:
+    group: gripper
+    confidence: alta
+    reason: cuerpo de la pinza
+ambiguas:
+- SCARA_final/RodAxial_104x80mm#1
+- SCARA_final/RodAxial_104x80mm#2
+- SCARA_final/Barra_150mm#1

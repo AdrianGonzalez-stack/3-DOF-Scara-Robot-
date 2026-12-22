@@ -1,0 +1,25 @@
+<!-- A16 · Limitations and open issues (tabla). Guion: guion/03_anexos.md, A16. Estilos: a11_ff_terms.html. -->
+<section style="--zf:1.15" class="st full zf x2" data-family="Extras and project record" data-annex="Limitations and open issues"
+         data-title="Limitations and open issues" data-desc="What is not checked or not solved, and what we would do next">
+  <div class="eyebrow rv"><b>A16</b> · Project record · what is not checked or solved</div>
+  <h2 class="h rv">Limitations and open issues</h2>
+  <!-- informe/report_v2/sections/07_task.tex («Result», «Limitations»: −5.87°, +1.15°, sin parada por hardware, Bluetooth, estudio sin repetir);
+       annexes/d_curves.tex (punta por encoders); docs/PENDIENTES_HW.md §0; MISSING.md §2 y §6; graficas/numeros_homing.json (3.15 mm);
+       docs/CALIBRACION.md (100.57 cuentas/° teórica, sin comprobar). La columna derecha es propuesta: nada está hecho. -->
+  <table class="tbl t2 dense">
+    <tr class="rv"><th>Issue</th><th>Status</th><th>What we would do next</th></tr>
+    <tr class="rv"><td><b>J1 scale is theoretical</b> (100.57 counts/°)</td><td class="v">not checked against a measured angle</td><td class="v">measure two known angles, as done for J3</td></tr>
+    <tr class="rv"><td><b>Tip positions come from the encoders</b></td><td class="v">forward kinematics of the joint readings; nothing measured from outside</td><td class="v">measure the tip on the table with a ruler or a printed grid</td></tr>
+    <tr class="rv"><td><b>Z is slow</b> (4 mm/s), near the duty limit</td><td class="v">set by the 8 mm/turn screw and the 1:270 gearbox</td><td class="v">a faster screw or a lower gear ratio</td></tr>
+    <tr class="rv"><td><b>Lower Z switch does not repeat</b> (up to 3.15 mm)</td><td class="v">Z homes on the upper switch; cause not investigated</td><td class="v">inspect the switch and its lever</td></tr>
+    <tr class="rv"><td><b>Zero shifts outside the series</b> (<a class="go" data-go="a8c">annex @A</a>)</td><td class="v">J3 −5.87° after a failed run (belt jump suspected, not confirmed); J1 +1.15° once (cause not found)</td><td class="v">check the belt tension; repeat the homing series with the gripper mounted</td></tr>
+    <tr class="rv"><td><b>No hardware emergency stop</b></td><td class="v">drivers always enabled; 12 V cut by hand</td><td class="v">switch in series with the 12 V line</td></tr>
+    <tr class="rv"><td><b>Tests made before the final gains</b></td><td class="v">tracking and three-joint tests used the simulation gains of J1 and Z; the PID study used the earlier 1:30 model</td><td class="v">repeat with the stored gains; refit the plant and redo the study</td></tr>
+    <tr class="rv"><td><b>Not run on the robot</b></td><td class="v">measured stacking launched from the PC; stored programs only uploaded; Bluetooth not tested</td><td class="v">run the stored program on the robot; test the Bluetooth link</td></tr>
+  </table>
+  <div class="foot end rv">
+    <b>The right-hand column is a proposal: none of it has been done.</b>
+    <span class="src">Source: report, Section 7 («Limitations»), and the list of open items of the project · MEASURED (status) · PLAN (next steps)</span>
+  </div>
+  <aside class="notes">Son las limitaciones del informe y lo que sigue abierto. La derecha son propuestas, no trabajo hecho. Dos cosas para decir sin que pregunten: la escala de J1 no está comprobada con una medida exterior y las posiciones de la punta salen de los encoders. El apilado medido se lanzó desde el PC; los programas de la placa solo se leyeron de vuelta. No hay parada de emergencia física.</aside>
+</section>

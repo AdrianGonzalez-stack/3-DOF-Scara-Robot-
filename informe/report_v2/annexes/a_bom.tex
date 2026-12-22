@@ -1,0 +1,23 @@
+\section{Bill of materials and budget}\label{anx:bom}
+
+Table~\ref{tab:bom_full} reproduces the priced bill of materials kept by the team. It adds up to
+\textbf{\bomtotal\,\euro} for \bomlines{} lines and \bomparts{} parts, inside the 150--180\,\euro{} window of the
+assignment. The sheet states \bomstatedparts{} parts because it also holds one row with a quantity of 1 and no part,
+which is not counted here.
+
+\input{generated/tab_bom_full.tex}
+
+\paragraph{Items of the robot that the priced sheet does not list.} The design bill of materials of the project
+(\file{docs/BOM.csv}, quantities taken from the CAD assembly and the wiring) also contains the items of
+Table~\ref{tab:bom_absent}. They are listed for completeness, without prices.
+
+\begin{table}[htbp]\centering\small
+\caption{Items of the design bill of materials with no line in the priced sheet.}\label{tab:bom_absent}
+\input{generated/tab_bom_absent.tex}
+\end{table}
+
+\paragraph{Where the two lists disagree.} The priced sheet is used as it stands; its quantities and descriptions are not
+reconciled with the design list. The sheet has two 608ZZ bearings and the design list five (the J3 shaft and the two of
+the belt tensioner); two hollow guide shafts HS12-6-400 against four smooth rods of 12\,$\times$\,400\,mm; four LMF12UU
+bearings that the design list does not carry; a 30-pin ESP32 board with a CH340C against a 38-pin DevKitC with a CP2102;
+and a servo pack of two where the robot uses one.

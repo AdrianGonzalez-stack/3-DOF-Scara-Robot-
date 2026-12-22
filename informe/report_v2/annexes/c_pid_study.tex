@@ -1,0 +1,57 @@
+\clearpage
+\section{Theoretical PID study (simulation, earlier model)}\label{anx:pidstudy}
+
+\textbf{Everything in this annex is simulation.} It was done before the hardware was ready, on a plant model written
+from catalogue values: a 1:30 gearbox and transmissions that the measurements of Section~\ref{sec:sensors} have since
+corrected (the real gearbox is 1:270). It documents the method and where the starting gains of the firmware came from;
+its numbers are not the response of the robot, and the study was not repeated with the measured plant.
+
+\paragraph{Model.} A joint in position control is an integrator with a first-order lag and a delay,
+$G(s) = K e^{-Ls}/\big(s(\tau s+1)\big)$, identified from an open-loop PWM step (Figure~\ref{fig:simident}). The
+simulation includes the saturation, dead band and minimum duty of the firmware.
+
+\paragraph{Tunings compared.} (1) a hand tuning; (2) SIMC (lambda tuning) from $K$, $\tau$ and $L$; (3)
+Ziegler--Nichols from the ultimate gain and period; (4) an optimisation of the three gains that minimises
+$\mathrm{ITAE} = \int t\,|e|\,dt$ with penalties on overshoot and steady-state error (Nelder--Mead, started from three
+points to avoid local minima). The Cohen--Coon and CHR rules were not used: they assume a self-regulating first-order
+process, which a joint in position is not.
+
+\paragraph{Criterion.} Overshoot $\le 2$\,\% and steady-state error at the gripper tip $\le 1$\,mm; among the tunings
+that pass, the lowest ITAE. Table~\ref{tab:simpid} and Figure~\ref{fig:simpid} give the result: the ITAE-optimised
+gains pass on the three joints, while SIMC and Ziegler--Nichols overshoot by 17--20\,\% on J1 and J3.
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Simulation, earlier model: 10-unit step (10$^\circ$ or 10\,mm) with the four tunings. In bold, the tuning
+selected by the criterion. \src{Source: simulation.}}\label{tab:simpid}
+\begin{tabular}{llccccccccc}\toprule
+ & Tuning & $K_p$ & $K_i$ & $K_d$ & rise [s] & overshoot [\%] & settling [s] & tip error [mm] & ITAE & pass \\ \midrule
+J1 & Manual (hand-tuned) & 0.03 & 0.02 & 0.004 & 0.26 & 0.0 & 0.38 & 0.06 & 0.181 & yes \\
+ & SIMC (lambda) & 0.03301 & 0.06577 & 0.00359 & 0.17 & 17.1 & 1.50 & 1.23 & 1.119 & no \\
+ & Ziegler--Nichols & 0.2077 & 2.199 & 0.0049 & 0.09 & 17.5 & 0.54 & 0.70 & 0.289 & no \\
+ & \textbf{ITAE-optimised} & 0.06118 & 0.04182 & 0.00379 & 0.15 & 0.0 & 0.26 & 0.00 & 0.071 & yes \\
+\addlinespace[3pt]
+J2 & Manual (hand-tuned) & 0.18 & 0.15 & 0.0005 & 0.53 & 0.0 & 0.72 & 0.00 & 0.874 & yes \\
+ & SIMC (lambda) & 0.3637 & 0.9233 & 0.0131 & 0.53 & 0.1 & 0.71 & 0.01 & 0.890 & yes \\
+ & Ziegler--Nichols & 2.13 & 35.65 & 0.0318 & 0.53 & 1.6 & 0.69 & 0.05 & 0.944 & yes \\
+ & \textbf{ITAE-optimised} & 0.381 & 0.9161 & 0.0152 & 0.53 & 0.0 & 0.71 & 0.00 & 0.867 & yes \\
+\addlinespace[3pt]
+J3 & Manual (hand-tuned) & 0.03 & 0.02 & 0.0005 & 0.07 & 12.8 & 1.03 & 0.39 & 0.375 & no \\
+ & SIMC (lambda) & 0.02198 & 0.05371 & 0.00122 & 0.11 & 17.0 & 1.11 & 0.38 & 0.643 & no \\
+ & Ziegler--Nichols & 0.1661 & 2.663 & 0.00259 & 0.06 & 19.6 & 1.99 & 0.19 & 0.738 & no \\
+ & \textbf{ITAE-optimised} & 0.03782 & 0.04864 & 0.00115 & 0.08 & 0.0 & 0.12 & 0.00 & 0.023 & yes \\
+\bottomrule\end{tabular}
+\end{table}
+
+\figs[3.6cm]{sim_pid_j1,sim_pid_j2,sim_pid_j3}{\textbf{Simulation, earlier model.} Step response of J1, J2 and J3 with
+the four tunings. \src{Source: simulation.}}{fig:simpid}
+
+\figs[3.5cm]{sim_ident_j1,sim_ident_j2,sim_ident_j3}{\textbf{Simulation, earlier model.} Identification of the model of
+each joint from an open-loop step of the simulated plant. \src{Source: simulation.}}{fig:simident}
+
+\paragraph{What the robot said.} On J3 the ITAE gains, which gave no overshoot in the simulation, overshot by 20\,\% on
+the real joint (Figure~\ref{fig:j3step}): the model did not describe the real joint. The gains loaded in the firmware
+(J1 0.0612 / 0.0419 / 0.00379, Z 0.371 / 0.919 / 0.0146, J3 0.0378 / 0.0486 / 0.00116 per provisional degree) are
+the ITAE gains of this study, slightly different from the rounded values of the table (J3 $K_d$ 0.00116 against
+0.00115). J1 and Z ran them in the tracking tests of Section~\ref{sec:curves}, with the feedforward of
+Section~\ref{sec:pid} doing most of the work. On the real joints they overshot by 13\,\% and 8\,\% in the step test
+(Figure~\ref{fig:j1zstep}) and were replaced by the gains tuned on the robot (Table~\ref{tab:gains}).

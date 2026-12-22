@@ -1,0 +1,25 @@
+<!-- A13d · Tracking error during the stacking run (figura + 3 viñetas). Guion: guion/03_anexos.md, A13 (vista añadida). -->
+<section class="st full x2" data-title="Tracking error during the stacking run">
+  <div class="eyebrow rv"><b>A13d</b> · The stacking task · run at 100 %</div>
+  <h2 class="h rv">Tracking error during the stacking run</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/apilado_error.png" alt="Tracking error of J1, Z and J3 during the stacking run, with the maximum of each marked">
+      <figcaption>
+        <b>Reference minus encoder for each joint; the maximum is marked.</b>
+        <span class="src">Source: stacking log, J1 and Z tuned gains · MEASURED</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <!-- docs/imagenes_2026-12-13/graficas/numeros_apilado.json: max_err 0.38° (t 36.94 s) / 0.368 mm (70.86 s) / 1.507° (17.8 s);
+           max_abs_state_READY 0.334 / 0.291 / 0.192; err_at_grip: máximos |·| 0.197° / 0.155 mm / 0.157°; max_abs_duty 0.12 / 0.95 / 0.95. -->
+      <ul class="list">
+        <li class="rv"><b>Whole run:</b> at most 0.38° in J1, 0.37 mm in Z and 1.51° in J3, each at the start of a joint move (J3's, in the first carry). The duty of J3 reaches the 0.95 limit.</li>
+        <li class="rv"><b>When the gripper closes or opens</b> (six instants): at most 0.20° in J1, 0.16 mm in Z and 0.16° in J3.</li>
+        <li class="rv"><b>Robot stopped:</b> J1 within 0.33°, Z within 0.29 mm, J3 within 0.19°.</li>
+      </ul>
+      <p class="small rv">Error means reference minus encoder; nothing was measured from outside.</p>
+    </div>
+  </div>
+  <aside class="notes">El error que importa para apilar es el de coger y soltar, y ahí los tres ejes están dentro de dos décimas de grado y de milímetro. Los máximos de los tres ejes aparecen al arrancar un traslado; el grado y medio de J3, en el primer transporte. J1 conserva unas dos décimas de grado en parado, que es su zona muerta. Todo es error respecto de la referencia, medido con los encoders.</aside>
+</section>

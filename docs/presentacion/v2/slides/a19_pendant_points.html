@@ -1,0 +1,28 @@
+<!-- A19a · Points tab (captura del SIMULADOR + 3 viñetas). Guion: guion/03_anexos.md, A19.
+     Imagen: docs/imagenes_2026-12-13/interfaz/03_puntos.png -> assets/anx_sim_pendant_points.png. Es del SIMULADOR (HECHOS n.º 9). -->
+<section class="st full x2" data-family="Extras and project record" data-annex="Teach pendant: points, programs and telemetry" data-order="2"
+         data-title="Points tab">
+  <div class="eyebrow rv"><b>A19</b> · Teach pendant · points</div>
+  <h2 class="h rv">Teach pendant: the Points tab</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/anx_sim_pendant_points.png" alt="Simulator screenshot of the teach pendant, Points tab, with the five stored points">
+      <figcaption>
+        <span class="tag sim">Simulator</span>
+        <span class="src">Screenshot: SIMULATOR, 13/12 — not the real robot (UI in Spanish). Points: read from the robot, puntos_y_programas.log, 22:22</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <span class="x2-flag sim rv">Simulator screenshot · not the real robot</span>
+      <!-- datos/raw/2026-12-13_pruebas/puntos_y_programas.log («p list» → cinco puntos, «ok n=5», 22:22:09); informe/report_v2/sections/06_extras.tex;
+           guion/02_extras.md §1 fila 7: guardados y leídos; sin registro de un «ir a punto» en el robot. -->
+      <ul class="list">
+        <li class="rv"><b>Save the current pose under a name;</b> go back to it with a joint move or with a straight line.</li>
+        <li class="rv"><b>Points live in the flash of the ESP32</b> and survive a power cycle.</li>
+        <li class="rv"><b>The robot holds five:</b> three picks, the pile and the rest pose. They were stored and read back on the robot.</li>
+      </ul>
+      <p class="small rv">«Go to point» from this tab does not appear in any robot log. The real screenshot of the pendant (Move tab) is in the talk.</p>
+    </div>
+  </div>
+  <aside class="notes">La charla enseña la pestaña Mover con una captura real; esta es del simulador, con la misma consola. Los cinco puntos sí están leídos del robot: tres cogidas, la pila y el reposo. Ir a un punto desde esta pestaña no consta en ningún registro del robot, así que no lo afirmamos.</aside>
+</section>

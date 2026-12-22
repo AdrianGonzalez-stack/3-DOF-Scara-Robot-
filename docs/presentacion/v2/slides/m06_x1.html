@@ -1,0 +1,32 @@
+<!-- CHARLA 6 (extras 1) · guion/01_principal.md §6. Fuentes: cuatro pestañas: pc/gui/teach_pendant.py l.287–290, informe/report_v2/sections/06
+     l.12–16; gemelo con telemetría: docs/GUIA_CODIGO.md l.166; cinemática inversa en cada ciclo: sections/06 l.29–30.
+     Recta de 363,2 mm: movel máx. 2,86 mm, movej máx. 59,74 mm: docs/imagenes_2026-12-13/graficas/numeros_movel.json (movel_demo_2215.log).
+     Imágenes: informe/report_v2/fig/gui_mover.png (captura REAL, 13/12) y assets/graficas/movel_recta.png. -->
+<section class="st full" data-title="Extras · teach pendant and movel">
+  <div class="eyebrow rv"><b>06</b> · Extras you can see</div>
+  <h2 class="h rv">A teach pendant, and straight lines by firmware</h2>
+  <div class="figrow">
+    <figure class="fig rv">
+      <img src="assets/charla/gui_mover.png" alt="Teach pendant window, Move tab, connected to the robot">
+      <figcaption><span class="src">Screenshot: the teach pendant connected to the robot (UI in Spanish).</span></figcaption>
+    </figure>
+    <figure class="fig rv">
+      <img src="assets/graficas/movel_recta.png" alt="363 mm line with movel and with movej: path and deviation">
+      <figcaption><span class="src">Line: MEASURED, straight-line demo log; tip position computed from the encoders, not measured from outside.</span></figcaption>
+    </figure>
+  </div>
+  <ul class="list two tight">
+    <li class="rv"><b>Python teach pendant:</b> Move, Points, Programs and Console tabs</li>
+    <li class="rv"><b>Inverse kinematics</b> solved on the ESP32 every 5 ms</li>
+    <li class="rv"><b>Live twin</b> drawn from the encoder telemetry</li>
+    <li class="rv"><b>363 mm line:</b> 2.9 mm off with <code>movel</code>, 60 mm with <code>movej</code></li>
+  </ul>
+  <div class="foot rv">
+    <div class="mores">
+      <a class="more" data-go="a19">Teach pendant · @A</a>
+      <a class="more" data-go="a14c">Straight line · @A</a>
+      <a class="more" data-go="a14">Kinematics · @A</a>
+    </div>
+  </div>
+  <aside class="notes">Dos extras que se ven. La consola es una aplicación nuestra en Python: mueve cada eje, guarda puntos y programas y dibuja el brazo en vivo con los encoders. Y el ESP32 resuelve la cinemática inversa en cada ciclo, así que la punta puede ir en línea recta: en 363 milímetros se desvía menos de tres; con el movimiento articular, sesenta. A cambio, tarda diez veces más.</aside>
+</section>

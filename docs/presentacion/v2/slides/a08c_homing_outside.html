@@ -1,0 +1,23 @@
+<!-- A8c · Desplazamientos del cero fuera de la serie de repetibilidad. Guion: guion/03_anexos.md, A8c.
+     Fuentes (leídas el 14/12): datos/raw/2026-12-13_pruebas/home_all.log l.27 (18:19:00 j1 shift=-2.2273) y l.75 (18:21:22 j1 shift=0.7060);
+     puntos_ensenados.log l.154 (21:54:36 j3 shift=-5.8687) y l.229 (22:04:30 j1 shift=1.1534); home_all_repetibilidad.log (cinco
+     home all de la serie: órdenes de 20:49:35 a 20:55:45, último home_done 20:56:44; el guion decía «20:30-21:10»: manda el registro);
+     informe/report_v2/sections/07_task.tex (pasada de 21:51 fallida, cubo pegado; hipótesis de la correa; causa de J1 no encontrada);
+     numeros_homing.json (0,04°). 360°/60 = 6° por diente. -->
+<section style="--zf:1.25" class="st full zf" data-title="Zero shifts outside the repeatability series">
+  <div class="eyebrow rv"><b>A8c</b> · Calibration and homing · Homing</div>
+  <h2 class="h rv">Four zero shifts outside the repeatability series</h2>
+  <table class="tbl" style="font-size:calc(var(--u)*1.35)">
+    <tr class="rv"><th style="width:13%">When (13/12)</th><th style="width:11%">Joint</th><th style="width:18%">Zero shift at homing</th><th>Context</th></tr>
+    <tr class="rv"><td>18:19</td><td><b>J1</b></td><td>−2.23°</td><td>first <code>home all</code> of the day</td></tr>
+    <tr class="rv"><td>18:21</td><td><b>J1</b></td><td>+0.71°</td><td>second <code>home all</code></td></tr>
+    <tr class="rv best"><td>20:49–20:56</td><td>J1 and J3</td><td>at most 0.04°</td><td>five consecutive <code>home all</code>: the repeatability series</td></tr>
+    <tr class="rv"><td>21:54</td><td><b>J3</b></td><td>−5.87°</td><td>after the failed stacking run of 21:51 (a cube stayed stuck to the gripper); about one tooth of the 60-tooth pulley; belt jump suspected, not confirmed</td></tr>
+    <tr class="rv"><td>22:04</td><td><b>J1</b></td><td>+1.15°</td><td>before the last stacking run; cause not found</td></tr>
+  </table>
+  <p class="lead rv" style="font-size:calc(var(--u)*1.4);margin-top:calc(var(--u)*.8)">The shift is the value the firmware reports at each homing, relative to the previous zero. The task places were marked with the robot, so they depend on this repeatability and not on the accuracy of the model.</p>
+  <div class="foot rv" style="margin-top:auto">
+    <span class="src">Source: robot, 13/12; logs home_all.log, home_all_repetibilidad.log and puntos_ensenados.log · MEASURED</span>
+  </div>
+  <aside class="notes">La serie de cinco homings repite cuatro centésimas de grado, pero ese día vimos cuatro desplazamientos mayores. Los dos primeros de J1 son de la primera puesta en marcha. El de J3 vino tras la pasada en la que un cubo se quedó pegado; equivale a un diente de la polea, y sospechamos de la correa sin haberlo confirmado. El último de J1 no tiene causa conocida.</aside>
+</section>

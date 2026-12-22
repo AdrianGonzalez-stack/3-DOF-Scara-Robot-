@@ -1,0 +1,28 @@
+<!-- A8a · Homing: secuencia y repetibilidad. Guion: guion/03_anexos.md, A8a.
+     Figura: assets/graficas/homing_repetibilidad.png (registros home_all_repetibilidad.log y home_j2_arriba_repetibilidad.log).
+     Fuentes: informe/report_v2/sections/03_sensors.tex (secuencia en dos pasadas; home all: subir Z 20 mm, J1, J3, ceros 180°/0°,
+     Z hacia arriba y bajar a 125 mm; 62 s con home_all_z_arriba.log; 253,9 mm), docs/imagenes_2026-12-13/graficas/numeros_homing.json
+     (z_low max 3,1495 mm; z_up max 0,1993 mm; home all 89,9-91,5 s referenciando abajo). -->
+<section class="st full" data-family="Calibration and homing" data-annex="Homing sequence and repeatability"
+         data-title="Sequence and repeatability">
+  <div class="eyebrow rv"><b>A8</b> · Calibration and homing · Homing</div>
+  <h2 class="h rv">Homing: sequence and repeatability, Z bottom against top</h2>
+  <div class="side">
+    <figure class="fig rv">
+      <img src="assets/graficas/homing_repetibilidad.png" alt="Zero shift between consecutive homings for J1, J3 and Z on its bottom and top switch">
+      <figcaption>
+        <b>Zero shift between consecutive homings. Z: up to 3.15 mm on the bottom switch, 0.20 mm on the top one.</b>
+        <span class="src">Source: logs home_all_repetibilidad.log, home_j2_arriba_repetibilidad.log · MEASURED</span>
+      </figcaption>
+    </figure>
+    <div class="txt">
+      <ul class="list">
+        <li class="rv"><b>Each joint:</b> approach the switch, back off until it releases, approach again slowly, take the zero at that edge.</li>
+        <li class="rv"><b><code>home all</code>:</b> lift Z 20 mm with the encoder alone → home J1, then J3, go to 180° and 0° → home Z upwards, come down to 125 mm. 62 s starting with Z near the top.</li>
+        <li class="rv"><b>Moving the Z home was one parameter.</b> The top switch (253.9 mm) was read in the existing coordinates, so every stored height kept its value.</li>
+      </ul>
+      <div class="mores rv"><a class="more" data-go="homing_shift">Shifts, run by run · @A</a></div>
+    </div>
+  </div>
+  <aside class="notes">Con el final inferior, el cero de Z se movía hasta 3 milímetros entre un homing y otro; con el superior, 0,2. El encoder era el mismo, así que el fallo estaba en el final inferior, y no hemos investigado por qué. Si preguntan por el tiempo: 62 segundos con Z cerca de arriba; las cinco pasadas de repetibilidad, con Z aún referenciando abajo, duraron unos 91 cada una.</aside>
+</section>

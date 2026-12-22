@@ -1,0 +1,23 @@
+<!-- A13a · Time by phase (tabla). Guion: guion/03_anexos.md, A13. Estilos .tbl.t2 / .foot.end: en a11_ff_terms.html. -->
+<section style="--zf:1.25" class="st full zf x2" data-family="The stacking task" data-annex="Stacking time, phase by phase" data-title="Time by phase">
+  <div class="eyebrow rv"><b>A13</b> · The stacking task · run at 100 %</div>
+  <h2 class="h rv">Stacking at 100 %: where the 119 s go</h2>
+  <!-- docs/imagenes_2026-12-13/graficas/apilado_tiempos.md (tabla de fases, 22:06) y numeros_apilado.json (phases_100).
+       Alturas de suelta 25, 50, 75 mm: informe/report_v2/sections/07_task.tex y puntos_y_programas.log. -->
+  <table class="tbl t2">
+    <tr class="rv"><th>Phase [s]</th><th class="n">Cube 1</th><th class="n">Cube 2</th><th class="n">Cube 3</th><th class="n">Three cubes</th></tr>
+    <tr class="rv"><td>Go to the pick <span class="src">· joint move</span></td><td class="n">5.8</td><td class="n">3.1</td><td class="n">7.2</td><td class="n">16.1</td></tr>
+    <tr class="rv"><td>Lower over the cube <span class="src">· Z only</span></td><td class="n">7.8</td><td class="n">7.8</td><td class="n">7.8</td><td class="n">23.5</td></tr>
+    <tr class="rv"><td>Grip</td><td class="n">0.7</td><td class="n">0.7</td><td class="n">0.8</td><td class="n">2.2</td></tr>
+    <tr class="rv"><td>Carry <span class="src">· lift and joint move to above the pile</span></td><td class="n">5.0</td><td class="n">9.8</td><td class="n">16.0</td><td class="n">30.8</td></tr>
+    <tr class="rv"><td>Place <span class="src">· lower at half speed and open the gripper</span></td><td class="n">7.8</td><td class="n">7.8</td><td class="n">7.8</td><td class="n">23.3</td></tr>
+    <tr class="rv"><td>Retreat <span class="src">· Z only, 26 mm</span></td><td class="n">6.7</td><td class="n">6.7</td><td class="n">6.8</td><td class="n">20.2</td></tr>
+    <tr class="rv tot"><td>Total</td><td class="n">33.9</td><td class="n">35.9</td><td class="n">46.4</td><td class="n">116.2</td></tr>
+  </table>
+  <p class="x2-note rv">Three cubes 116.2 s + return to rest 1.9 s + 0.7 s before cube 1 (gripper opens); the whole log spans 118.8 s. Phase boundaries ±0.06 s. Columns may differ from the sum of the rounded cells by 0.1 s.</p>
+  <div class="foot end rv">
+    <b>The carry grows with the pile (5.0 → 16.0 s) because the release height grows: 25, 50, 75 mm, and Z sets the duration of the joint move.</b>
+    <span class="src">Source: stacking log, robot clock, samples every 20 ms · MEASURED</span>
+  </div>
+  <aside class="notes">Las fases que solo mueven Z, bajar, posar y retirar, suman 67 segundos de 116. Además el transporte crece de 5 a 16 segundos porque el cubo se suelta cada vez más alto y es Z quien marca la duración del movimiento conjunto. El registro completo dura 118,8 segundos, que es el «119» que decimos; los tres cubos, 116,2, más 1,9 de vuelta a reposo y 0,7 al principio, cuando se abre la pinza.</aside>
+</section>

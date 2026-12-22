@@ -1,0 +1,47 @@
+# Transcripción "golden" del protocolo: la cumplen el SIL (firmware) y el simulador Python.
+# "> orden"  se envía (con id);  "< regex"  debe casar con la respuesta completa (ok/err ...).
+# "! evento" espera un evento con ese nombre (timeout 60 s).  "= j1 j2 j3 tol" comprueba 'pos'.
+
+> ping
+< ok pong
+> movej 0 50 30
+< err (DISABLED|NOT_HOMED).*
+> zzz
+< err UNKNOWN_CMD.*
+> speed 0
+< err BAD_ARG.*
+> en
+< ok.*
+> movej 0 50 30
+< err NOT_HOMED.*
+> home all
+< ok.*
+! homeall_done
+> status
+< ok state=READY homed=1,1,1.*
+> movej 0 500 0
+< err OUT_OF_RANGE.*
+> movel -1000 0 100
+< err UNREACHABLE.*
+> movej 30 60 40
+< err OUT_OF_RANGE.*
+> movej 175 60 40
+< ok t=[\d.]+.*
+! move_done
+= 175 60 40 1.0
+> p put g1 170 80 40
+< ok.*
+> p go nada
+< err NOT_FOUND.*
+> p go g1
+< ok.*
+! move_done
+= 170 80 40 1.0
+> ik 1000 0 0
+< err UNREACHABLE.*
+> estop
+< ok.*
+> movej 0 50 30
+< err ESTOP.*
+> clear
+< ok.*

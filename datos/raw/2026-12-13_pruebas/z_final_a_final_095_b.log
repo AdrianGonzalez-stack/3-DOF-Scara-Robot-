@@ -1,0 +1,317 @@
+17:12:39 >>> set j2 soft 0
+17:12:39 <<< ok soft=0
+17:12:39 <<< evt ctrl taken usb
+17:12:40 >>> clear
+17:12:40 <<< ok
+17:12:41 >>> en j2
+17:12:41 <<< ok
+17:12:41 <<< evt robot state ENABLED
+17:12:42 >>> set j2 maxduty 0.95
+17:12:42 <<< ok maxduty=0.95
+17:12:42 >>> enc
+17:12:42 <<< ok j1=8522 j2=300559 j3=8107
+17:12:43 ### Z hacia abajo; cuentas de J2 al empezar: 300559
+17:12:43 >>> pwm j2 -0.95 2000
+17:12:43 <<< ok duty=-0.950 ms=2000
+17:12:43 <<< evt robot state MOVING
+17:12:44 >>> pwm j2 -0.95 2000
+17:12:44 <<< ok duty=-0.950 ms=2000
+17:12:45 >>> pwm j2 -0.95 2000
+17:12:45 <<< ok duty=-0.950 ms=2000
+17:12:47 <<< evt j2 limit_min -4.195 0
+17:12:47 <<< evt robot state ENABLED
+17:12:47 >>> stop
+17:12:47 <<< ok
+17:12:48 >>> enc
+17:12:48 <<< ok j1=8522 j2=324632 j3=8107
+17:12:48 >>> lim
+17:12:48 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+17:12:48 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+17:12:48 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=1 nivel=0 conectado=si
+17:12:48 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=0 nivel=1 conectado=si
+17:12:48 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+17:12:48 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+17:12:48 <<< ok pulsados=1 active_low=1
+17:12:49 >>> dis j2
+17:12:49 <<< ok
+17:12:49 <<< evt robot state DISABLED
+17:12:50 ### FIN por final de carrera. Cuentas de J2: 300559 -> 324632 (recorrido 24073) en 7 s
+17:12:50 >>> clear
+17:12:50 <<< ok
+17:12:51 >>> en j2
+17:12:51 <<< ok
+17:12:51 <<< evt robot state ENABLED
+17:12:51 >>> set j2 maxduty 0.95
+17:12:51 <<< ok maxduty=0.95
+17:12:52 >>> enc
+17:12:52 <<< ok j1=8522 j2=324510 j3=8107
+17:12:53 ### Z hacia arriba; cuentas de J2 al empezar: 324510
+17:12:53 >>> pwm j2 0.95 2000
+17:12:53 <<< ok duty=0.950 ms=2000
+17:12:53 <<< evt robot state MOVING
+17:12:54 >>> pwm j2 0.95 2000
+17:12:54 <<< ok duty=0.950 ms=2000
+17:12:55 >>> pwm j2 0.95 2000
+17:12:55 <<< ok duty=0.950 ms=2000
+17:12:56 >>> pwm j2 0.95 2000
+17:12:56 <<< ok duty=0.950 ms=2000
+17:12:58 >>> pwm j2 0.95 2000
+17:12:58 <<< ok duty=0.950 ms=2000
+17:12:59 >>> pwm j2 0.95 2000
+17:13:00 >>> pwm j2 0.95 2000
+17:13:00 <<< ����������������������������������������������������������������ok duty=0.950 ms=2000
+17:13:01 >>> pwm j2 0.95 2000
+17:13:01 <<< ok duty=0.950 ms=2000
+17:13:03 >>> pwm j2 0.95 2000
+17:13:03 <<< ok duty=0.950 ms=2000
+17:13:04 >>> pwm j2 0.95 2000
+17:13:04 <<< ok duty=0.950 ms=2000
+17:13:05 >>> pwm j2 0.95 2000
+17:13:05 <<< ok duty=0.950 ms=2000
+17:13:06 >>> pwm j2 0.95 2000
+17:13:06 <<< ok duty=0.950 ms=2000
+17:13:08 >>> pwm j2 0.95 2000
+17:13:08 <<< ok duty=0.950 ms=2000
+17:13:09 >>> pwm j2 0.95 2000
+17:13:09 <<< ok duty=0.950 ms=2000
+17:13:10 >>> pwm j2 0.95 2000
+17:13:10 <<< ok duty=0.950 ms=2000
+17:13:11 >>> pwm j2 0.95 2000
+17:13:11 <<< ok duty=0.950 ms=2000
+17:13:13 >>> pwm j2 0.95 2000
+17:13:13 <<< ok duty=0.950 ms=2000
+17:13:14 >>> pwm j2 0.95 2000
+17:13:14 <<< ok duty=0.950 ms=2000
+17:13:15 >>> pwm j2 0.95 2000
+17:13:15 <<< ok duty=0.950 ms=2000
+17:13:16 >>> pwm j2 0.95 2000
+17:13:16 <<< ok duty=0.950 ms=2000
+17:13:18 >>> pwm j2 0.95 2000
+17:13:18 <<< ok duty=0.950 ms=2000
+17:13:19 >>> pwm j2 0.95 2000
+17:13:19 <<< ok duty=0.950 ms=2000
+17:13:20 >>> pwm j2 0.95 2000
+17:13:20 <<< ok duty=0.950 ms=2000
+17:13:21 >>> pwm j2 0.95 2000
+17:13:21 <<< ok duty=0.950 ms=2000
+17:13:23 >>> pwm j2 0.95 2000
+17:13:23 <<< ok duty=0.950 ms=2000
+17:13:24 >>> pwm j2 0.95 2000
+17:13:24 <<< ok duty=0.950 ms=2000
+17:13:25 >>> pwm j2 0.95 2000
+17:13:25 <<< ok duty=0.950 ms=2000
+17:13:26 >>> pwm j2 0.95 2000
+17:13:26 <<< ok duty=0.950 ms=2000
+17:13:28 >>> pwm j2 0.95 2000
+17:13:28 <<< ok duty=0.950 ms=2000
+17:13:29 >>> pwm j2 0.95 2000
+17:13:29 <<< ok duty=0.950 ms=2000
+17:13:30 >>> pwm j2 0.95 2000
+17:13:30 <<< ok duty=0.950 ms=2000
+17:13:31 >>> pwm j2 0.95 2000
+17:13:31 <<< ok duty=0.950 ms=2000
+17:13:33 >>> pwm j2 0.95 2000
+17:13:33 <<< ok duty=0.950 ms=2000
+17:13:34 >>> pwm j2 0.95 2000
+17:13:34 <<< ok duty=0.950 ms=2000
+17:13:35 >>> pwm j2 0.95 2000
+17:13:35 <<< ok duty=0.950 ms=2000
+17:13:36 >>> pwm j2 0.95 2000
+17:13:37 <<< ok duty=0.950 ms=2000
+17:13:38 >>> pwm j2 0.95 2000
+17:13:38 <<< ok duty=0.950 ms=2000
+17:13:39 >>> pwm j2 0.95 2000
+17:13:39 <<< ok duty=0.950 ms=2000
+17:13:40 >>> pwm j2 0.95 2000
+17:13:40 <<< ok duty=0.950 ms=2000
+17:13:41 >>> pwm j2 0.95 2000
+17:13:42 <<< ok duty=0.950 ms=2000
+17:13:43 >>> pwm j2 0.95 2000
+17:13:43 <<< ok duty=0.950 ms=2000
+17:13:44 >>> pwm j2 0.95 2000
+17:13:44 <<< ok duty=0.950 ms=2000
+17:13:45 >>> pwm j2 0.95 2000
+17:13:45 <<< ok duty=0.950 ms=2000
+17:13:46 >>> pwm j2 0.95 2000
+17:13:47 <<< ok duty=0.950 ms=2000
+17:13:48 >>> pwm j2 0.95 2000
+17:13:48 <<< ok duty=0.950 ms=2000
+17:13:49 >>> pwm j2 0.95 2000
+17:13:49 <<< ok duty=0.950 ms=2000
+17:13:50 >>> pwm j2 0.95 2000
+17:13:50 <<< ok duty=0.950 ms=2000
+17:13:51 >>> pwm j2 0.95 2000
+17:13:52 <<< ok duty=0.950 ms=2000
+17:13:53 >>> pwm j2 0.95 2000
+17:13:53 <<< ok duty=0.950 ms=2000
+17:13:53 <<< evt j2 limit_max 256.2 0
+17:13:53 <<< evt robot state ENABLED
+17:13:54 >>> stop
+17:13:54 <<< ok
+17:13:55 >>> enc
+17:13:55 <<< ok j1=8522 j2=-61669 j3=8107
+17:13:55 >>> lim
+17:13:56 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+17:13:56 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+17:13:56 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=0 nivel=1 conectado=si
+17:13:56 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=1 nivel=0 conectado=si
+17:13:56 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+17:13:56 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+17:13:56 <<< ok pulsados=1 active_low=1
+17:13:56 >>> dis j2
+17:13:56 <<< ok
+17:13:56 <<< evt robot state DISABLED
+17:13:57 ### FIN por final de carrera. Cuentas de J2: 324510 -> -61669 (recorrido -386179) en 64 s
+17:13:58 >>> clear
+17:13:58 <<< ok
+17:13:58 >>> en j2
+17:13:58 <<< ok
+17:13:58 <<< evt robot state ENABLED
+17:13:59 >>> set j2 maxduty 0.95
+17:13:59 <<< ok maxduty=0.95
+17:13:59 >>> enc
+17:13:59 <<< ok j1=8522 j2=-61669 j3=8107
+17:14:00 ### Z hacia abajo; cuentas de J2 al empezar: -61669
+17:14:00 >>> pwm j2 -0.95 2000
+17:14:00 <<< ok duty=-0.950 ms=2000
+17:14:00 <<< evt robot state MOVING
+17:14:01 >>> pwm j2 -0.95 2000
+17:14:01 <<< ok duty=-0.950 ms=2000
+17:14:03 >>> pwm j2 -0.95 2000
+17:14:03 <<< ok duty=-0.950 ms=2000
+17:14:04 >>> pwm j2 -0.95 2000
+17:14:04 <<< ok duty=-0.950 ms=2000
+17:14:05 >>> pwm j2 -0.95 2000
+17:14:05 <<< ok duty=-0.950 ms=2000
+17:14:06 >>> pwm j2 -0.95 2000
+17:14:06 <<< ok duty=-0.950 ms=2000
+17:14:08 >>> pwm j2 -0.95 2000
+17:14:08 <<< ok duty=-0.950 ms=2000
+17:14:09 >>> pwm j2 -0.95 2000
+17:14:09 <<< ok duty=-0.950 ms=2000
+17:14:10 >>> pwm j2 -0.95 2000
+17:14:10 <<< ok duty=-0.950 ms=2000
+17:14:11 >>> pwm j2 -0.95 2000
+17:14:11 <<< ok duty=-0.950 ms=2000
+17:14:13 >>> pwm j2 -0.95 2000
+17:14:13 <<< ok duty=-0.950 ms=2000
+17:14:14 >>> pwm j2 -0.95 2000
+17:14:14 <<< ok duty=-0.950 ms=2000
+17:14:15 >>> pwm j2 -0.95 2000
+17:14:15 <<< ok duty=-0.950 ms=2000
+17:14:16 >>> pwm j2 -0.95 2000
+17:14:16 <<< ok duty=-0.950 ms=2000
+17:14:18 >>> pwm j2 -0.95 2000
+17:14:18 <<< ok duty=-0.950 ms=2000
+17:14:19 >>> pwm j2 -0.95 2000
+17:14:19 <<< ok duty=-0.950 ms=2000
+17:14:20 >>> pwm j2 -0.95 2000
+17:14:20 <<< ok duty=-0.950 ms=2000
+17:14:21 >>> pwm j2 -0.95 2000
+17:14:21 <<< ok duty=-0.950 ms=2000
+17:14:23 >>> pwm j2 -0.95 2000
+17:14:23 <<< ok duty=-0.950 ms=2000
+17:14:24 >>> pwm j2 -0.95 2000
+17:14:24 <<< ok duty=-0.950 ms=2000
+17:14:25 >>> pwm j2 -0.95 2000
+17:14:25 <<< ok duty=-0.950 ms=2000
+17:14:26 >>> pwm j2 -0.95 2000
+17:14:26 <<< ok duty=-0.950 ms=2000
+17:14:28 >>> pwm j2 -0.95 2000
+17:14:28 <<< ok duty=-0.950 ms=2000
+17:14:29 >>> pwm j2 -0.95 2000
+17:14:29 <<< ok duty=-0.950 ms=2000
+17:14:30 >>> pwm j2 -0.95 2000
+17:14:30 <<< ok duty=-0.950 ms=2000
+17:14:31 >>> pwm j2 -0.95 2000
+17:14:31 <<< ok duty=-0.950 ms=2000
+17:14:32 >>> pwm j2 -0.95 2000
+17:14:33 <<< ok duty=-0.950 ms=2000
+17:14:34 >>> pwm j2 -0.95 2000
+17:14:34 <<< ok duty=-0.950 ms=2000
+17:14:35 >>> pwm j2 -0.95 2000
+17:14:35 <<< ok duty=-0.950 ms=2000
+17:14:36 >>> pwm j2 -0.95 2000
+17:14:36 <<< ok duty=-0.950 ms=2000
+17:14:37 >>> pwm j2 -0.95 2000
+17:14:38 <<< ok duty=-0.950 ms=2000
+17:14:39 >>> pwm j2 -0.95 2000
+17:14:39 <<< ok duty=-0.950 ms=2000
+17:14:40 >>> pwm j2 -0.95 2000
+17:14:40 <<< ok duty=-0.950 ms=2000
+17:14:41 >>> pwm j2 -0.95 2000
+17:14:41 <<< ok duty=-0.950 ms=2000
+17:14:42 >>> pwm j2 -0.95 2000
+17:14:43 <<< ok duty=-0.950 ms=2000
+17:14:44 >>> pwm j2 -0.95 2000
+17:14:44 <<< ok duty=-0.950 ms=2000
+17:14:45 >>> pwm j2 -0.95 2000
+17:14:45 <<< ok duty=-0.950 ms=2000
+17:14:46 >>> pwm j2 -0.95 2000
+17:14:46 <<< ok duty=-0.950 ms=2000
+17:14:47 >>> pwm j2 -0.95 2000
+17:14:48 <<< ok duty=-0.950 ms=2000
+17:14:49 >>> pwm j2 -0.95 2000
+17:14:49 <<< ok duty=-0.950 ms=2000
+17:14:50 >>> pwm j2 -0.95 2000
+17:14:50 <<< ok duty=-0.950 ms=2000
+17:14:51 >>> pwm j2 -0.95 2000
+17:14:51 <<< ok duty=-0.950 ms=2000
+17:14:52 >>> pwm j2 -0.95 2000
+17:14:53 <<< ok duty=-0.950 ms=2000
+17:14:54 >>> pwm j2 -0.95 2000
+17:14:54 <<< ok duty=-0.950 ms=2000
+17:14:55 >>> pwm j2 -0.95 2000
+17:14:55 <<< ok duty=-0.950 ms=2000
+17:14:56 <<< evt j2 limit_min -0.7226 0
+17:14:56 <<< evt robot state ENABLED
+17:14:56 >>> stop
+17:14:56 <<< ok
+17:14:57 >>> enc
+17:14:57 <<< ok j1=8522 j2=319335 j3=8107
+17:14:58 >>> lim
+17:14:58 <<< # j1 min gpio=23 nombre="J1 inicio" pulsado=0 nivel=1 conectado=si
+17:14:58 <<< # j1 max gpio=22 nombre="J1 fin" pulsado=0 nivel=1 conectado=si
+17:14:58 <<< # j2 min gpio=21 nombre="J2 abajo" pulsado=1 nivel=0 conectado=si
+17:14:58 <<< # j2 max gpio=19 nombre="J2 arriba" pulsado=0 nivel=1 conectado=si
+17:14:58 <<< # j3 min gpio=18 nombre="J3 inicio" pulsado=0 nivel=1 conectado=si
+17:14:58 <<< # j3 max gpio=13 nombre="J3 fin" pulsado=0 nivel=1 conectado=si
+17:14:58 <<< ok pulsados=1 active_low=1
+17:14:59 >>> dis j2
+17:14:59 <<< ok
+17:14:59 <<< evt robot state DISABLED
+17:14:59 ### FIN por final de carrera. Cuentas de J2: -61669 -> 319335 (recorrido 381004) en 59 s
+17:15:00 >>> set j2 soft 1
+17:15:00 <<< ok soft=1
+17:15:01 >>> get j2
+17:15:01 <<< # kp=0.371  (ganancia proporcional [duty/unidad])
+17:15:01 <<< # ki=0.919  (ganancia integral [duty/(unidad·s)])
+17:15:01 <<< # kd=0.0146  (ganancia derivativa [duty·s/unidad])
+17:15:01 <<< # imax=0.15  (límite del término integral [duty])
+17:15:01 <<< # cpu=1485  (cuentas de encoder por unidad)
+17:15:01 <<< # maxduty=0.95  (PWM máximo)
+17:15:01 <<< # minduty=0.06  (compensación de fricción [duty])
+17:15:01 <<< # db=0.1  (zona muerta [unidad])
+17:15:01 <<< # vmax=3.6  (velocidad máxima [unidad/s])
+17:15:01 <<< # amax=20  (aceleración máxima [unidad/s²])
+17:15:01 <<< # ff=0  (feedforward de gravedad [duty])
+17:15:01 <<< # kv=0.22  (feedforward de velocidad [duty/(unidad/s)])
+17:15:01 <<< # kf=0.04  (feedforward de rozamiento seco [duty])
+17:15:01 <<< # ka=0  (feedforward de aceleración [duty/(unidad/s²)])
+17:15:01 <<< # homeduty=0.5  (PWM de aproximación al final)
+17:15:01 <<< # homeslow=0.4  (PWM de suelta y 2ª aproximación)
+17:15:01 <<< # homeoff=0  (posición en el borde del final de home)
+17:15:01 <<< # travel=257.4  (recorrido entre bordes de finales (cal))
+17:15:01 <<< # softmargin=2  (margen de los límites blandos)
+17:15:01 <<< # softmin=12  (límite blando inferior)
+17:15:01 <<< # softmax=241.6  (límite blando superior)
+17:15:01 <<< # stallduty=0.2  (|duty| a partir del que se vigila el calado)
+17:15:01 <<< # stallms=400  (tiempo de calado [ms])
+17:15:01 <<< # motdir=-1  (sentido del motor (1/-1))
+17:15:01 <<< # encdir=-1  (sentido del encoder (1/-1))
+17:15:01 <<< # homedir=-1  (-1 = home en MIN, 1 = en MAX)
+17:15:01 <<< # soft=1  (límites blandos activos (0/1))
+17:15:01 <<< # calibrated=1  (calibrado con cal (0/1))
+17:15:01 <<< # hometwice=1  (2ª aproximación lenta (0/1))
+17:15:01 <<< # faultbrake=0  (freno en vez de libre en fallo (0/1))
+17:15:01 <<< ok n=30
